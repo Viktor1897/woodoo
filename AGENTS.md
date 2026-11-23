@@ -7,6 +7,13 @@
 - Treat external references as inspiration for section types, content grouping, and action hierarchy. Create original styling, copy, and layouts for SIMPLE.
 - Update `/design-system` when adding or changing a shared pattern. Check the preview at narrow and wide widths and run lint, type checking, and the static build.
 
+# Static-only / No backend
+
+- This site is a static export (`output: "export"`) with no backend, database, or payment gateway.
+- Do not add online purchasing, checkout, payment buttons, or simulated order-submission flows for gift certificates, courses, or franchise inquiries.
+- Content must inform visitors and direct them to **call** (`tel:`), **write** (`mailto:` / studio contact), or visit a studio in person to buy or order.
+- **Exception**: Online appointment booking via **Booksy** (`booksy.com`) is the only supported online reservation flow.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

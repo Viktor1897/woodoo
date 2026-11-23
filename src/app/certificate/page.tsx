@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Button } from "@/components/ui";
+import { LOCATIONS } from "@/data/simple";
+import { Button, ButtonLink } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -39,7 +40,6 @@ export default function CertificatePage() {
   const [senderPhone, setSenderPhone] = useState("");
   const [recipientPhone, setRecipientPhone] = useState("");
   const [wish, setWish] = useState("");
-  const [paid, setPaid] = useState(false);
 
   const isPl = locale === "pl";
   const activeTheme = CARD_THEMES.find((t) => t.id === themeId) ?? CARD_THEMES[0];
@@ -48,15 +48,21 @@ export default function CertificatePage() {
     { id: 1, label: isPl ? "Design" : "Design" },
     { id: 2, label: isPl ? "Nominał" : "Amount" },
     { id: 3, label: isPl ? "Komu" : "Recipient" },
-    { id: 4, label: isPl ? "Płatność" : "Checkout" },
+    { id: 4, label: isPl ? "Kontakt" : "Contact" },
   ];
 
   const openBuilder = (selectedFormat: "digital" | "physical") => {
     setFormat(selectedFormat);
     setStep(1);
-    setPaid(false);
     setModalOpen(true);
   };
+
+  const mailtoSubject = encodeURIComponent(
+    `SIMPLE Gift Card: ${nominal} PLN (${format})`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Format: ${format}\nDesign: ${activeTheme.label}\nAmount: ${nominal} PLN\nRecipient: ${recipientName || "-"}\nSender phone: ${senderPhone || "-"}\nRecipient phone: ${recipientPhone || "-"}\nMessage: ${wish || "-"}`
+  );
 
   return (
     <div className={styles.page}>
@@ -205,8 +211,8 @@ export default function CertificatePage() {
                         ? "KOMU WYSYŁAMY"
                         : "RECIPIENT DETAILS"
                       : isPl
-                        ? "PODSUMOWANIE I PŁATNOŚĆ"
-                        : "CHECKOUT"}
+                        ? "ZAMÓW TELEFONICZNIE LUB E-MAILEM"
+                        : "CALL OR WRITE TO ORDER"}
               </h2>
 
               {step === 1 ? (
@@ -344,7 +350,7 @@ export default function CertificatePage() {
               </div>
             ) : null}
 
-            {/* Step 4: Overlapping Summary Card */}
+            {/* Step 4: Call or Write Summary Card (No online checkout) */}
             {step === 4 ? (
               <div className={styles.rightPanel}>
                 <div className={styles.summaryCard}>
@@ -360,13 +366,17 @@ export default function CertificatePage() {
                   {wish ? (
                     <p style={{ margin: 0, fontSize: "13px", color: "#535353" }}>{wish}</p>
                   ) : null}
-                  {paid ? (
-                    <p style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: "var(--color-accent)" }}>
-                      {isPl
-                        ? "Zamówienie przyjęte! Kod vouchera wysłano."
-                        : "Order confirmed! Voucher code sent."}
-                    </p>
-                  ) : null}
+                  <p style={{ margin: "0.25rem 0 0", fontSize: "13px", color: "#535353" }}>
+                    {isPl
+                      ? "Karty sprzedajemy bezpośrednio w salonach lub po kontakcie telefonicznym / e-mailowym:"
+                      : "Certificates are issued in-studio or by phone / email:"}
+                  </p>
+                  <a
+                    href={LOCATIONS[0].phoneHref}
+                    style={{ fontSize: "15px", fontWeight: 700, color: "#000000", textDecoration: "none" }}
+                  >
+                    {LOCATIONS[0].phone} ({LOCATIONS[0].name[locale]})
+                  </a>
                 </div>
               </div>
             ) : null}
@@ -376,8 +386,8 @@ export default function CertificatePage() {
             {step === 4 ? (
               <p className={styles.validityNote}>
                 {isPl
-                  ? "Przy zakupie dziś certyfikat jest ważny przez 12 miesięcy."
-                  : "Purchased today, valid for 12 months across all studios."}
+                  ? "Certyfikat jest ważny przez 12 miesięcy od daty zakupu w salonie."
+                  : "Valid for 12 months from studio purchase across all locations."}
               </p>
             ) : null}
 
@@ -386,9 +396,12 @@ export default function CertificatePage() {
                 {isPl ? "Dalej" : "Next"}
               </Button>
             ) : (
-              <Button bracketed onClick={() => setPaid(true)}>
-                {isPl ? "Zapłać" : "Pay now"}
-              </Button>
+              <ButtonLink
+                href={`mailto:hello@simplebarber.pl?subject=${mailtoSubject}&body=${mailtoBody}`}
+                bracketed
+              >
+                {isPl ? "Napisz e-mail" : "Write email"}
+              </ButtonLink>
             )}
           </div>
         </div>
