@@ -1,122 +1,225 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { VACANCY_ROLES } from "@/data/simple";
-import { Button, ButtonLink, Heading } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import styles from "@/components/subpages.module.css";
+import styles from "./vacancies.module.css";
 
 export default function VacanciesPage() {
   const { locale, openBooking } = useSimpleContext();
+  const [activeOffset, setActiveOffset] = useState(0);
   const isPl = locale === "pl";
+
+  const orderedRoles = [
+    ...VACANCY_ROLES.slice(activeOffset),
+    ...VACANCY_ROLES.slice(0, activeOffset),
+  ];
 
   return (
     <div className={styles.page}>
       <SiteHeader />
 
       <main>
-        <section className={styles.photoHero}>
+        {/* 1. Monochrome Hero */}
+        <section className={styles.hero}>
           <Image
             src="/assets/images/editorial/barber-2.jpg"
             alt="Careers at SIMPLE Barbershop"
             fill
             priority
             sizes="100vw"
-            className={styles.photoHeroImg}
-            style={{ filter: "grayscale(100%) contrast(1.06)" }}
+            className={styles.heroImg}
           />
-          <div className={styles.photoHeroScrim} aria-hidden="true" />
-          <div className={styles.photoHeroInner}>
+          <div className={styles.heroScrim} aria-hidden="true" />
+          <div className={styles.heroInner}>
             <div>
-              <p className={styles.eyebrow}>BUKOWSKA · MARCELIN · KATOWICKA</p>
-              <Heading as="h1" size="display">
+              <h1 className={styles.heroTitle}>
                 {isPl ? "KARIERA W SIMPLE" : "CAREERS AT SIMPLE"}
-              </Heading>
+              </h1>
+              <p className={styles.heroSub}>
+                Bukowska 78 · Marcelin · Katowicka 55B
+              </p>
             </div>
-            <Button bracketed onClick={() => openBooking()}>
-              {isPl ? "Wyślij CV +" : "Send CV +"}
-            </Button>
+            <button
+              type="button"
+              className={styles.resumePill}
+              onClick={() => openBooking()}
+            >
+              <span>{isPl ? "Wyślij CV" : "Send CV"}</span>
+              <span aria-hidden="true">+</span>
+            </button>
           </div>
         </section>
 
-        {/* Asymmetric 4-card bento grid */}
-        <section className={styles.section}>
+        {/* 2. Asymmetric 4-card Bento Grid matching reference */}
+        <section className={styles.bentoSection}>
           <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "REKRUTACJA DO WSZYSTKICH SALONÓW" : "HIRING ACROSS ALL STUDIOS"}
-            </Heading>
+            <div className={styles.bentoHeader}>
+              <h2 className={styles.bentoTitle}>
+                {isPl
+                  ? "REKRUTACJA DO WSZYSTKICH SALONÓW."
+                  : "HIRING ACROSS ALL STUDIOS."}
+              </h2>
+              <p className={styles.bentoSubtitle}>
+                {isPl
+                  ? "Jeśli nas wybierzesz, możesz mieć pewność — zostaniesz w SIMPLE na długo!"
+                  : "Choose us and know for certain — you'll stay with SIMPLE for the long run!"}
+              </p>
+            </div>
 
-            <div className={styles.grid2}>
-              <div className={styles.cardOrange}>
-                <span style={{ fontFamily: "var(--font-number)", fontSize: "0.8125rem", fontWeight: 700 }}>
-                  01 · GROWTH
-                </span>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "PEŁNE OBŁOŻENIE I ROZWÓJ" : "FULL BOOKS & CAREER PATH"}
-                </h2>
-                <p style={{ margin: 0 }}>
+            <div className={styles.bentoGrid}>
+              {/* Tall Left Card: Growth Chart */}
+              <article className={styles.cardGrowth}>
+                <div className={styles.growthVisualBox} aria-hidden="true">
+                  <div className={styles.growthBar1} />
+                  <div className={styles.growthBar2} />
+                  <div className={styles.growthBar3} />
+                  <svg
+                    viewBox="0 0 300 220"
+                    className={styles.growthArrowSvg}
+                    fill="none"
+                  >
+                    <path
+                      d="M 42 158 L 118 106 L 154 134 L 246 48"
+                      stroke="rgba(255,255,255,0.65)"
+                      strokeWidth="18"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M 212 44 L 250 44 L 250 82"
+                      stroke="rgba(255,255,255,0.65)"
+                      strokeWidth="18"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3 className={styles.cardGrowthTitle}>
                   {isPl
-                    ? "14 700+ opinii i stały napływ nowych klientów w Poznaniu."
-                    : "14,700+ verified reviews and steady daily foot traffic."}
-                </p>
-              </div>
+                    ? "ROZWÓJ OSOBISTY, KARIERY I ZAWODOWY"
+                    : "PERSONAL, CAREER & PROFESSIONAL GROWTH"}
+                </h3>
+              </article>
 
-              <div className={styles.card}>
-                <span className={styles.cardIndex}>02 · PAYOUTS</span>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "TERMINOWE WYPŁATY" : "ON-TIME PAYOUTS"}
-                </h2>
-                <p className={styles.cardText}>
-                  {isPl
-                    ? "Przejrzysty procent od usług, kosmetyków i 100% napiwków."
-                    : "Transparent service commission, retail bonus, and 100% of tips."}
-                </p>
-              </div>
+              {/* Top-Middle Card: Payouts */}
+              <article className={styles.cardPayouts}>
+                <div className={styles.payoutIconWrap} aria-hidden="true">
+                  <svg viewBox="0 0 80 48" width="76" height="44" fill="none">
+                    <rect
+                      x="6"
+                      y="10"
+                      width="68"
+                      height="28"
+                      rx="4"
+                      fill="#ECECEC"
+                      stroke="#555555"
+                      strokeWidth="2"
+                    />
+                    <circle cx="40" cy="24" r="7" stroke="#555555" strokeWidth="2" />
+                    <path d="M16 18H22M58 30H64" stroke="#555555" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className={styles.cardPayoutTitle}>
+                    {isPl ? "TERMINOWE WYPŁATY" : "ON-TIME PAYOUTS"}
+                  </h3>
+                  <p className={styles.cardPayoutSub}>
+                    {isPl
+                      ? "bez opóźnień i stabilny dochód"
+                      : "no delays and steady income"}
+                  </p>
+                </div>
+              </article>
 
-              <div className={styles.card}>
-                <span className={styles.cardIndex}>03 · WORKSPACE</span>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "KOMFORTOWE STANOWISKO" : "ERGONOMIC STATIONS"}
-                </h2>
-                <p className={styles.cardText}>
-                  {isPl
-                    ? "Profesjonalne fotele, oświetlenie dzienne i wsparcie recepcji."
-                    : "Architectural lighting, premium chairs, and dedicated front desk."}
-                </p>
-              </div>
-
-              <div className={styles.card} style={{ padding: 0, overflow: "hidden", minHeight: "220px", position: "relative" }}>
+              {/* Top-Right Card: Comfortable Workstation */}
+              <article className={styles.cardWorkspace}>
                 <Image
                   src="/assets/images/editorial/gallery-tools.jpg"
-                  alt="SIMPLE tools"
+                  alt={isPl ? "Komfortowe stanowisko pracy" : "Comfortable workstation"}
                   fill
-                  sizes="(max-width: 900px) 100vw, 45vw"
-                  style={{ objectFit: "cover" }}
+                  sizes="(max-width: 960px) 100vw, 33vw"
+                  className={styles.cardPhotoImg}
+                  style={{ filter: "grayscale(100%) contrast(1.08)" }}
                 />
-              </div>
+                <div className={styles.cardPhotoScrimTop} aria-hidden="true" />
+                <h3 className={styles.cardWorkspaceTitle}>
+                  {isPl
+                    ? "KOMFORTOWE STANOWISKO PRACY"
+                    : "COMFORTABLE WORKSTATION"}
+                </h3>
+              </article>
+
+              {/* Bottom-Right Wide Card: Friendly Modern Team */}
+              <article className={styles.cardTeam}>
+                <Image
+                  src="/assets/images/editorial/academy-session.jpg"
+                  alt={isPl ? "Przyjazny, nowoczesny zespół" : "Friendly modern team"}
+                  fill
+                  sizes="(max-width: 960px) 100vw, 66vw"
+                  className={styles.cardPhotoImg}
+                />
+                <div className={styles.cardPhotoScrimBottom} aria-hidden="true" />
+                <h3 className={styles.cardTeamTitle}>
+                  {isPl
+                    ? "PRZYJAZNY, NOWOCZESNY I ZGRANY ZESPÓŁ"
+                    : "FRIENDLY, MODERN & SUPPORTIVE TEAM"}
+                </h3>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* Vacancies List */}
-        <section className={styles.section}>
+        {/* 3. Open Roles Slider Row */}
+        <section className={styles.rolesSection}>
           <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "OTWARTE STANOWISKA" : "OPEN ROLES"}
-            </Heading>
-            <div className={styles.grid3}>
-              {VACANCY_ROLES.map((role) => (
-                <article key={role.id} className={styles.card}>
-                  <span className={styles.cardIndex}>
-                    {role.index} · {role.comp}
-                  </span>
-                  <h2 className={styles.cardTitle}>{role.title[locale]}</h2>
-                  <p className={styles.cardText}>{role.branch[locale]}</p>
-                  <p className={styles.cardText}>{role.summary[locale]}</p>
+            <div className={styles.rolesHeader}>
+              <h2 className={styles.rolesHeading}>
+                {isPl ? "OFERTY PRACY" : "VACANCIES"}
+              </h2>
+              <div className={styles.rolesArrows}>
+                <button
+                  type="button"
+                  className={styles.arrowBtn}
+                  aria-label="Previous role"
+                  onClick={() =>
+                    setActiveOffset((prev) =>
+                      prev === 0 ? VACANCY_ROLES.length - 1 : prev - 1
+                    )
+                  }
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  className={styles.arrowBtn}
+                  aria-label="Next role"
+                  onClick={() =>
+                    setActiveOffset((prev) => (prev + 1) % VACANCY_ROLES.length)
+                  }
+                >
+                  →
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.rolesGrid}>
+              {orderedRoles.map((role) => (
+                <article key={role.id} className={styles.roleCard}>
+                  <div>
+                    <span className={styles.roleIndex}>
+                      {role.index} · {role.comp}
+                    </span>
+                    <h3 className={styles.roleTitle}>{role.title[locale]}</h3>
+                    <p className={styles.roleBranch}>{role.branch[locale]}</p>
+                    <p className={styles.roleSummary}>{role.summary[locale]}</p>
+                  </div>
                   <ButtonLink href={role.slug} size="compact" bracketed>
-                    {isPl ? "Szczegóły" : "Role details"}
+                    {isPl ? "Szczegóły" : "Details"}
                   </ButtonLink>
                 </article>
               ))}
