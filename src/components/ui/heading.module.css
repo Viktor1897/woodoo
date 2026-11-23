@@ -2,16 +2,27 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-section);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
   line-height: var(--leading-heading);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
+.heading[data-uppercase="true"] {
+  text-transform: uppercase;
+}
+
 .heading[data-size="display"] {
   font-size: var(--text-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
 }
 
 .heading[data-size="title"] {
   font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }

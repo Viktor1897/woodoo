@@ -1,0 +1,732 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  overflow-x: clip;
+}
+
+.sectionInner {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.centeredTitle {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.centeredTitleMultiline {
+  text-align: center;
+  white-space: pre-line;
+  margin-bottom: 3rem;
+}
+
+.centeredSubcopy {
+  max-width: 38rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+  color: var(--color-text-body);
+  font-size: 1.0625rem;
+}
+
+.centeredAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+/* 1. Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  color: #ffffff;
+  background: #141414;
+  overflow: hidden;
+}
+
+.heroBg {
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding: 8rem var(--container-gutter) 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.heroBottomLeft {
+  max-width: 36rem;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+.heroBottomRight {
+  margin-left: auto;
+}
+
+.heroPromoCard {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-radius: 15px;
+  padding: 1.75rem 1.5rem;
+  max-width: 24rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.heroPromoText {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.heroPromoBtn {
+  width: 100%;
+}
+
+.heroGiftBadge {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #141414;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition-fast);
+}
+
+.heroGiftBadge:hover {
+  transform: translateY(-2px);
+}
+
+.heroGiftTop {
+  font-family: var(--font-wordmark);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.heroGiftSub {
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+/* 3. Gift Certificates 3D Perspective Stage */
+.certSection {
+  padding-block: clamp(4.5rem, 7vw, 8.5rem);
+}
+
+.certStage {
+  position: relative;
+  height: 440px;
+  max-width: 58rem;
+  margin-inline: auto;
+  perspective: 1200px;
+  display: grid;
+  place-items: center;
+}
+
+.certCardCenter,
+.certCardBackLeft,
+.certCardBackRight {
+  position: absolute;
+  width: min(76vw, 24rem);
+  aspect-ratio: 1.58 / 1;
+  border-radius: 15px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 420ms cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+}
+
+.certCardCenter {
+  z-index: 3;
+  background: #141414;
+  color: #ffffff;
+  transform: translateY(0) rotateY(0deg);
+}
+
+.certCardBackLeft {
+  z-index: 1;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid var(--color-border);
+  transform: translateX(-34%) translateY(16px) rotateY(28deg) scale(0.9);
+}
+
+.certCardBackRight {
+  z-index: 2;
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: translateX(34%) translateY(16px) rotateY(-28deg) scale(0.9);
+}
+
+.certStage:hover .certCardBackLeft {
+  transform: translateX(-52%) translateY(-8px) rotateY(35deg) scale(0.94);
+}
+
+.certStage:hover .certCardBackRight {
+  transform: translateX(52%) translateY(-8px) rotateY(-35deg) scale(0.94);
+}
+
+.certBrand {
+  font-family: var(--font-wordmark);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.certNominal {
+  font-family: var(--font-number);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+}
+
+.certMeta {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+@media (max-width: 768px) {
+  .certStage {
+    height: 300px;
+  }
+}
+
+/* 4. App Carousel */
+.appSection {
+  padding-block: clamp(4.5rem, 7vw, 8.5rem);
+}
+
+.appCarouselWrap,
+.promoCarouselWrap {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2rem;
+}
+
+.bgWordmark {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--font-wordmark);
+  font-size: clamp(5rem, 19vw, 18rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.appTrack,
+.promoTrack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-inline: var(--container-gutter);
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.appCard {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border-radius: 15px;
+  border: 1px solid var(--color-border);
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.appCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.appIndex {
+  font-family: var(--font-number);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.appTag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.appPhoneMock {
+  height: 180px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #141414 0%, #2a2a2a 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.appPhoneMetric {
+  font-family: var(--font-number);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.appCardTitle {
+  margin: 0 0 0.45rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.appCardSub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+}
+
+.appBadges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* 5. Glassmorphic Promos */
+.promoSection {
+  padding-block: clamp(4.5rem, 7vw, 8.5rem);
+}
+
+.promoGlassCard {
+  flex: 0 0 min(84vw, 460px);
+  scroll-snap-align: start;
+  background: var(--color-glass);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 15px;
+  padding: 2.75rem 2.5rem;
+  display: grid;
+  align-content: space-between;
+  gap: 1.25rem;
+}
+
+.promoBadge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.promoTitle {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: lowercase;
+}
+
+.promoSub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text-body);
+}
+
+.promoCodeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.promoCodeRow strong {
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-number);
+}
+
+.promoBtn {
+  width: fit-content;
+}
+
+/* 6. Academy / Sister-Brand Warm Taupe Banner (#674E47) */
+.academyStrip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 209px;
+  background: var(--color-taupe);
+  color: #ffffff;
+  text-decoration: none;
+  padding-inline: var(--container-gutter);
+}
+
+.academyStripLineTop,
+.academyStripLineBottom {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: rgba(227, 227, 227, 0.45);
+}
+
+.academyStripLineTop {
+  top: 20px;
+}
+
+.academyStripLineBottom {
+  bottom: 20px;
+}
+
+.academyStripInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.academyStripKicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+
+.academyStripTitle {
+  font-family: var(--font-wordmark);
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.academyStripCta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* 7. Branches Nearby + PoznanMap */
+.branchesSection {
+  padding-block: clamp(4.5rem, 7vw, 8.5rem);
+}
+
+.branchesControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.branchSearchInput {
+  flex: 1 1 18rem;
+  max-width: 26rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.branchesRightControls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cityBadge {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.viewToggle {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  padding: 0.2rem;
+}
+
+.viewToggleBtn {
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.viewToggleBtn[data-active="true"] {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.branchesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.branchCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 0.65rem;
+  align-content: space-between;
+}
+
+.branchCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.branchCardIndex {
+  font-family: var(--font-number);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.branchCardDistrict {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.branchCardTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.branchCardAddr,
+.branchCardNote,
+.branchCardHours {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+}
+
+.branchCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+/* PoznanMap styles */
+.mapShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.mapCanvas {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mapHeaderBar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mapSvg {
+  width: 100%;
+  height: auto;
+  color: var(--color-text);
+}
+
+.mapPinGroup {
+  cursor: pointer;
+}
+
+.mapPanel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 1.75rem;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.mapBranchSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mapBranchTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mapBranchTab[data-active="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.mapPanelBody {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.microMeta {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.mapPanelTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.mapPanelAddress,
+.mapPanelNote {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+}
+
+.mapSpecs {
+  margin: 0.5rem 0;
+  display: grid;
+  gap: 0.55rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.85rem;
+}
+
+.mapSpecs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.mapSpecs dt {
+  color: var(--color-text-muted);
+}
+
+.mapSpecs dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.inlineLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mapPanelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .branchesGrid,
+  .mapShell {
+    grid-template-columns: 1fr;
+  }
+
+  .heroGiftBadge {
+    display: none;
+  }
+}

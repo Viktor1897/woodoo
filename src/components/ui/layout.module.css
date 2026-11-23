@@ -10,8 +10,23 @@
   padding-block: var(--section-space);
 }
 
+.section[data-bordered="true"] {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
 .section[data-tone="muted"] {
   background: var(--color-section-muted);
+}
+
+.section[data-tone="dark"] {
+  --color-text: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-muted-on-dark);
+  --color-border: var(--color-border-dark);
+  --color-surface: var(--color-brand-dark-hover);
+  --color-action-secondary-border: var(--color-text-on-dark);
+  --color-action-secondary-text: var(--color-text-on-dark);
+  background: var(--color-brand-dark);
+  color: var(--color-text-on-dark);
 }
 
 .grid {

@@ -1,0 +1,401 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  overflow-x: clip;
+}
+
+.main {
+  padding-top: 100px;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 6vw, 7rem);
+}
+
+.sectionDark {
+  padding-block: clamp(3.5rem, 6vw, 7rem);
+  background: #141414;
+  color: #ffffff;
+}
+
+.pageHero {
+  padding-block: clamp(3.5rem, 6vw, 6.5rem) clamp(2.5rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-number);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lead {
+  max-width: 44rem;
+  margin: 1.25rem auto 0;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  color: var(--color-text-body);
+}
+
+.sectionTitleCenter {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Split / Grid Layouts */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 2rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.cardDark {
+  background: #1c1c1c;
+  border: 1px solid #2e2e2e;
+  border-radius: 15px;
+  padding: 2rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  color: #ffffff;
+}
+
+.cardOrange {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-radius: 15px;
+  padding: 2.25rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.cardIndex {
+  font-family: var(--font-number);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+}
+
+.cardDark .cardText {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Certificate Page */
+.certTypeCard {
+  position: relative;
+  aspect-ratio: 1.15 / 1;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.certTypeCard[data-active="true"] {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+
+.certTypeDigital {
+  background: #141414;
+  color: #ffffff;
+}
+
+.certTypePhysical {
+  background: #ffffff;
+  color: #000000;
+}
+
+.b2bBanner {
+  margin-top: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.builderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.pillBtn {
+  padding: 0.7rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.pillBtn[data-active="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.input {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-canvas);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.liveCertPreview {
+  border-radius: 15px;
+  padding: 2.25rem;
+  aspect-ratio: 1.58 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #141414;
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+
+.liveCertPreview[data-design="custom"] {
+  background: var(--color-accent);
+}
+
+/* Franchise Page */
+.giantLetters {
+  font-family: var(--font-wordmark);
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 0.95;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+.roiShell {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #ffffff;
+  background: #141414;
+}
+
+.roiBg {
+  object-fit: cover;
+  opacity: 0.32;
+}
+
+.roiGlass {
+  position: relative;
+  z-index: 2;
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 15px;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sliderField {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sliderHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.roiMetrics {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.roiBigNum {
+  margin: 0;
+  font-family: var(--font-number);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.marqueeRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.partnerPill {
+  padding: 0.9rem 1.75rem;
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Photo Hero (Vacancies, About, Branch Detail) */
+.photoHero {
+  position: relative;
+  min-height: 70svh;
+  display: flex;
+  align-items: flex-end;
+  color: #ffffff;
+  background: #141414;
+  overflow: hidden;
+}
+
+.photoHeroImg {
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.photoHeroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.photoHeroInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding: 7rem var(--container-gutter) 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Team / Portrait Cards */
+.portraitCard {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #141414;
+  color: #ffffff;
+}
+
+.portraitImg {
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: transform 320ms ease, filter 320ms ease;
+}
+
+.portraitCard:hover .portraitImg {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+.portraitOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.85) 100%);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.statBig {
+  font-family: var(--font-wordmark);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  color: rgba(0, 0, 0, 0.14);
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .grid2,
+  .grid3,
+  .grid4,
+  .builderGrid,
+  .roiGlass {
+    grid-template-columns: 1fr;
+  }
+}
