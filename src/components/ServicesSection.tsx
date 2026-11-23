@@ -9,7 +9,7 @@ import {
   type LocationItem,
   type ServiceCategory,
 } from "@/data/simple";
-import { Button, Heading } from "@/components/ui";
+import { Heading } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import styles from "./services-section.module.css";
 
@@ -18,8 +18,8 @@ interface ServicesSectionProps {
   titleOverride?: string;
 }
 
-export function ServicesSection({ branchId, titleOverride }: ServicesSectionProps) {
-  const { locale, openBooking } = useSimpleContext();
+export function ServicesSection({ titleOverride }: ServicesSectionProps) {
+  const { locale } = useSimpleContext();
   const [activeTab, setActiveTab] = useState<ServiceCategory>("haircuts");
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>("haircut");
   const [activeTooltip, setActiveTooltip] = useState<"barber" | "top" | "premium" | null>(
@@ -193,13 +193,6 @@ export function ServicesSection({ branchId, titleOverride }: ServicesSectionProp
                         <span className={styles.durationBadge}>{service.duration}</span>
                         <p className={styles.rowNote}>{service.note[locale]}</p>
                       </div>
-                      <Button
-                        size="compact"
-                        bracketed
-                        onClick={() => openBooking({ branchId })}
-                      >
-                        {t.hero.cta}
-                      </Button>
                     </div>
                   ) : null}
                 </div>

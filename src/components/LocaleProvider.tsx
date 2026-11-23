@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { COPY, LOCATIONS, type Locale, type LocationItem } from "@/data/simple";
-import { Button, ButtonLink } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import styles from "./site-chrome.module.css";
 
 export interface BookingContextData {
@@ -130,12 +130,6 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
                   </div>
                 );
               })}
-            </div>
-
-            <div className={styles.modalFooter}>
-              <Button variant="secondary" size="compact" onClick={() => setBooking(null)}>
-                {t.booking.close}
-              </Button>
             </div>
           </div>
         </div>
