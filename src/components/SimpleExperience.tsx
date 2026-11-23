@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APP_SLIDES, COPY, LOCATIONS, PROMOS, type LocationItem } from "@/data/simple";
 import { Button, ButtonLink, Heading } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
@@ -17,7 +17,46 @@ export function SimpleExperience() {
   const [locationView, setLocationView] = useState<"map" | "list">("map");
   const [activeMapBranch, setActiveMapBranch] = useState<LocationItem["id"]>("bukowska");
   const [branchQuery, setBranchQuery] = useState("");
+  const [certStageActive, setCertStageActive] = useState(false);
+  const [certFocusIndex, setCertFocusIndex] = useState<number | null>(null);
+  const certStageRef = useRef<HTMLDivElement | null>(null);
   const t = COPY[locale];
+
+  useEffect(() => {
+    const el = certStageRef.current;
+    if (!el) return;
+
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const isMobile = window.innerWidth < 851;
+        if (entry?.isIntersecting && isMobile) {
+          setCertStageActive(true);
+          let step = 0;
+          setCertFocusIndex(0);
+          intervalId = setInterval(() => {
+            step = (step + 1) % 3;
+            setCertFocusIndex(step);
+          }, 1200);
+        } else {
+          setCertStageActive(false);
+          setCertFocusIndex(null);
+          if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, []);
 
   const filteredLocations = LOCATIONS.filter((loc) => {
     const q = branchQuery.trim().toLowerCase();
@@ -76,28 +115,75 @@ export function SimpleExperience() {
         {/* 2. Services (7/4 numbered expanding image-tabs + 3-tier price table) */}
         <ServicesSection />
 
-        {/* 3. Gift Certificates (3D Perspective Fanned Cards) */}
+        {/* 3. Gift Certificates (Betone 3D Perspective Fanned Square Cards) */}
         <section className={styles.certSection} aria-labelledby="cert-heading">
           <div className={styles.sectionInner}>
             <Heading id="cert-heading" className={styles.centeredTitle}>
               {t.certificates.title}
             </Heading>
-            <p className={styles.centeredSubcopy}>{t.certificates.subtitle}</p>
 
-            <div className={styles.certStage}>
-              <div className={styles.certCardBackLeft}>
-                <span className={styles.certBrand}>SIMPLE.</span>
-                <span className={styles.certMeta}>POZNAŃ · GIFT</span>
+            <div
+              ref={certStageRef}
+              className={styles.certStage}
+              data-active={certStageActive ? "true" : "false"}
+            >
+              {/* Front card (nth-child 1) */}
+              <div
+                className={`${styles.certCard} ${styles.certCardFront}`}
+                data-focus={certFocusIndex === 0 ? "true" : "false"}
+              >
+                <div className={styles.certCardHeader}>
+                  <span className={styles.certBrand}>SIMPLE.</span>
+                  <span className={styles.certCityTag}>POZNAŃ</span>
+                </div>
+                <div className={styles.certCardArtwork}>
+                  <Image
+                    src="/assets/images/editorial/gallery-tools.jpg"
+                    alt="SIMPLE Gift Certificate"
+                    fill
+                    sizes="390px"
+                    className={styles.certArtImg}
+                  />
+                </div>
+                <div className={styles.certFrontGlass}>
+                  <span className={styles.certRecipient}>ALEKSANDER</span>
+                  <div className={styles.certFrontRow}>
+                    <span className={styles.certWish}>
+                      {locale === "pl" ? "NA DOWOLNE USŁUGI" : "FOR ANY SERVICE"}
+                    </span>
+                    <span className={styles.certNominal}>250 PLN</span>
+                  </div>
+                </div>
               </div>
-              <div className={styles.certCardCenter}>
-                <span className={styles.certBrand}>SIMPLE.</span>
-                <span className={styles.certNominal}>250 PLN</span>
-                <span className={styles.certMeta}>BUKOWSKA · MARCELIN · KATOWICKA</span>
+
+              {/* Middle card (nth-child 2) */}
+              <div
+                className={`${styles.certCard} ${styles.certCardMiddle}`}
+                data-focus={certFocusIndex === 1 ? "true" : "false"}
+              >
+                <div className={styles.certCardHeader}>
+                  <span className={styles.certBrand}>SIMPLE.</span>
+                  <span className={styles.certCityTag}>GIFT CARD</span>
+                </div>
+                <div className={styles.certMiddleBody}>
+                  <span className={styles.certNominalDark}>350 PLN</span>
+                  <span className={styles.certMetaDark}>BUKOWSKA · MARCELIN · KATOWICKA</span>
+                </div>
               </div>
-              <div className={styles.certCardBackRight}>
-                <span className={styles.certBrand}>SIMPLE.</span>
-                <span className={styles.certNominal}>500 PLN</span>
-                <span className={styles.certMeta}>VIP GROOMING</span>
+
+              {/* Back card (nth-child 3) */}
+              <div
+                className={`${styles.certCard} ${styles.certCardBack}`}
+                data-focus={certFocusIndex === 2 ? "true" : "false"}
+              >
+                <div className={styles.certCardHeader}>
+                  <span className={styles.certBrand}>SIMPLE.</span>
+                  <span className={styles.certCityTag}>VIP EDITION</span>
+                </div>
+                <div className={styles.certMiddleBody}>
+                  <span className={styles.certNominalDark}>500 PLN</span>
+                  <span className={styles.certMetaDark}>SIMPLE BARBERSHOP</span>
+                </div>
               </div>
             </div>
 

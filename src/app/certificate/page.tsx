@@ -1,221 +1,398 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import { Button, Heading } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import styles from "@/components/subpages.module.css";
+import styles from "./certificate.module.css";
 
-const NOMINALS = [150, 250, 350, 500];
+const CARD_THEMES = [
+  { id: "concrete", label: "Concrete", bg: "#5A5A5A", fg: "#FFFFFF", top: "4%", left: "46%" },
+  { id: "obsidian", label: "Obsidian", bg: "#141414", fg: "#FFFFFF", top: "24%", left: "86%" },
+  { id: "orange", label: "Safety Orange", bg: "#F95D09", fg: "#FFFFFF", top: "68%", left: "84%" },
+  { id: "paper", label: "Editorial", bg: "#FFFFFF", fg: "#141414", top: "86%", left: "46%" },
+  { id: "taupe", label: "Taupe", bg: "#674E47", fg: "#FFFFFF", top: "66%", left: "8%" },
+];
+
+const NOMINALS = [
+  { value: 150, top: "14%", left: "78%" },
+  { value: 250, top: "32%", left: "86%" },
+  { value: 350, top: "52%", left: "88%" },
+  { value: 500, top: "72%", left: "80%" },
+  { value: 750, top: "86%", left: "60%" },
+  { value: 1000, top: "86%", left: "32%" },
+];
+
+type Step = 1 | 2 | 3 | 4;
 
 export default function CertificatePage() {
   const { locale, openBooking } = useSimpleContext();
+  const [modalOpen, setModalOpen] = useState(false);
   const [format, setFormat] = useState<"digital" | "physical">("digital");
-  const [design, setDesign] = useState<"simple" | "custom">("simple");
-  const [nominal, setNominal] = useState<number>(250);
-  const [recipient, setRecipient] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState<Step>(1);
+  const [designMode, setDesignMode] = useState<"simple" | "custom">("simple");
+  const [themeId, setThemeId] = useState(CARD_THEMES[0].id);
+  const [nominal, setNominal] = useState(250);
+  const [recipientName, setRecipientName] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+  const [recipientPhone, setRecipientPhone] = useState("");
+  const [wish, setWish] = useState("");
+  const [paid, setPaid] = useState(false);
 
   const isPl = locale === "pl";
+  const activeTheme = CARD_THEMES.find((t) => t.id === themeId) ?? CARD_THEMES[0];
+
+  const steps: { id: Step; label: string }[] = [
+    { id: 1, label: isPl ? "Design" : "Design" },
+    { id: 2, label: isPl ? "Nominał" : "Amount" },
+    { id: 3, label: isPl ? "Komu" : "Recipient" },
+    { id: 4, label: isPl ? "Płatność" : "Checkout" },
+  ];
+
+  const openBuilder = (selectedFormat: "digital" | "physical") => {
+    setFormat(selectedFormat);
+    setStep(1);
+    setPaid(false);
+    setModalOpen(true);
+  };
 
   return (
     <div className={styles.page}>
       <SiteHeader />
 
       <main className={styles.main}>
-        <section className={styles.pageHero}>
-          <div className={styles.container}>
-            <p className={styles.eyebrow}>SIMPLE · POZNAŃ</p>
-            <Heading as="h1" size="display">
-              {isPl ? "KARTY PODARUNKOWE" : "GIFT CERTIFICATES"}
-            </Heading>
-            <p className={styles.lead}>
+        <div className={styles.gridWrap}>
+          <button
+            type="button"
+            className={styles.typeBtn}
+            onClick={() => openBuilder("digital")}
+          >
+            <div className={styles.typeCardMedia}>
+              <Image
+                src="/assets/images/editorial/gallery-fade.jpg"
+                alt={isPl ? "Elektroniczny certyfikat" : "Digital gift card"}
+                fill
+                sizes="(max-width: 1000px) 100vw, 480px"
+                className={styles.typeCardImg}
+              />
+              <span className={styles.typeCardScrim} aria-hidden="true" />
+              <div className={styles.typeCardBadge}>
+                <span className={styles.giftRedTag}>GIFT CARD</span>
+                <span className={styles.typeCardBrand}>SIMPLE.</span>
+              </div>
+            </div>
+            <span className={styles.typeLabel}>
+              {isPl ? "ELEKTRONICZNY" : "DIGITAL"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={styles.typeBtn}
+            onClick={() => openBuilder("physical")}
+          >
+            <div className={styles.typeCardMedia}>
+              <Image
+                src="/assets/images/editorial/gallery-interior.jpg"
+                alt={isPl ? "Fizyczny certyfikat" : "Physical gift card"}
+                fill
+                sizes="(max-width: 1000px) 100vw, 480px"
+                className={styles.typeCardImg}
+              />
+              <span className={styles.typeCardScrim} aria-hidden="true" />
+              <div className={styles.typeCardBadge}>
+                <span className={styles.giftRedTag}>GIFT CARD</span>
+                <span className={styles.typeCardBrand}>SIMPLE.</span>
+              </div>
+            </div>
+            <span className={styles.typeLabel}>
+              {isPl ? "FIZYCZNY" : "PHYSICAL"}
+            </span>
+          </button>
+
+          <div className={styles.b2bBlock}>
+            <p className={styles.b2bText}>
               {isPl
-                ? "Wybierz format elektroniczny z natychmiastową wysyłką lub elegancką kartę fizyczną do odbioru w każdym z trzech salonów."
-                : "Choose an instant digital certificate or a physical studio card available at all three Poznań locations."}
+                ? "SZUKASZ PREZENTÓW DLA ZESPOŁU? WYŚLIJ ZAPYTANIE, A OMÓWIMY SPECJALNE WARUNKI."
+                : "LOOKING FOR CORPORATE GIFTS? SEND A REQUEST FOR SPECIAL TEAM PRICING."}
             </p>
+            <Button bracketed onClick={() => openBooking()}>
+              {isPl ? "Omów warunki" : "Discuss terms"}
+            </Button>
           </div>
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.grid2}>
-              <button
-                type="button"
-                className={`${styles.certTypeCard} ${styles.certTypeDigital}`}
-                data-active={format === "digital" ? "true" : "false"}
-                onClick={() => setFormat("digital")}
-              >
-                <span className={styles.cardIndex}>01 · E-CARD</span>
-                <div>
-                  <h2 className={styles.cardTitle}>
-                    {isPl ? "ELEKTRONICZNY" : "DIGITAL"}
-                  </h2>
-                  <p className={styles.cardText} style={{ color: "rgba(255,255,255,0.75)", marginTop: "0.5rem" }}>
-                    {isPl
-                      ? "Wysłany na e-mail w 2 minuty. Ważny 12 miesięcy we wszystkich salonach."
-                      : "Delivered by email in 2 minutes. Valid 12 months at all studios."}
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                className={`${styles.certTypeCard} ${styles.certTypePhysical}`}
-                data-active={format === "physical" ? "true" : "false"}
-                onClick={() => setFormat("physical")}
-              >
-                <span className={styles.cardIndex}>02 · STUDIO CARD</span>
-                <div>
-                  <h2 className={styles.cardTitle}>
-                    {isPl ? "FIZYCZNY" : "PHYSICAL"}
-                  </h2>
-                  <p className={styles.cardText} style={{ marginTop: "0.5rem" }}>
-                    {isPl
-                      ? "Matowy karton w minimalistycznej kopercie. Odbiór na Bukowskiej, Marcelinie lub Katowickiej."
-                      : "Matte heavyweight card in an architectural sleeve. Pick up in-studio."}
-                  </p>
-                </div>
-              </button>
-            </div>
-
-            <div className={styles.b2bBanner}>
-              <div>
-                <p className={styles.eyebrow}>B2B · CORPORATE</p>
-                <h2 className={styles.cardTitle}>
-                  {isPl
-                    ? "ZAMÓWIENIA FIRMOWE I PREZENTY DLA ZESPOŁU"
-                    : "CORPORATE ORDERS & TEAM GIFTING"}
-                </h2>
-              </div>
-              <Button bracketed onClick={() => openBooking()}>
-                {isPl ? "Omów warunki" : "Discuss terms"}
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* 4-step Configurator */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "KONFIGURATOR KARTY" : "CERTIFICATE BUILDER"}
-            </Heading>
-
-            <div className={styles.builderGrid}>
-              <form
-                className={styles.card}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-              >
-                <div>
-                  <p className={styles.cardIndex}>01 · {isPl ? "DESIGN" : "DESIGN"}</p>
-                  <div className={styles.pillGroup} style={{ marginTop: "0.6rem" }}>
-                    <button
-                      type="button"
-                      className={styles.pillBtn}
-                      data-active={design === "simple" ? "true" : "false"}
-                      onClick={() => setDesign("simple")}
-                    >
-                      {isPl ? "Design SIMPLE" : "SIMPLE Design"}
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.pillBtn}
-                      data-active={design === "custom" ? "true" : "false"}
-                      onClick={() => setDesign("custom")}
-                    >
-                      {isPl ? "Wariant Orange" : "Orange Edition"}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <p className={styles.cardIndex}>02 · {isPl ? "NOMINAŁ" : "AMOUNT"}</p>
-                  <div className={styles.pillGroup} style={{ marginTop: "0.6rem" }}>
-                    {NOMINALS.map((val) => (
-                      <button
-                        key={val}
-                        type="button"
-                        className={styles.pillBtn}
-                        data-active={nominal === val ? "true" : "false"}
-                        onClick={() => setNominal(val)}
-                      >
-                        {val} PLN
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className={styles.cardIndex}>03 · {isPl ? "DLA KOGO" : "RECIPIENT"}</p>
-                  <div className={styles.grid2} style={{ marginTop: "0.6rem" }}>
-                    <input
-                      id="recipient-name"
-                      name="recipientName"
-                      type="text"
-                      required
-                      value={recipient}
-                      onChange={(e) => setRecipient(e.target.value)}
-                      placeholder={isPl ? "Imię obdarowanego" : "Recipient name"}
-                      className={styles.input}
-                    />
-                    <input
-                      id="recipient-email"
-                      name="recipientEmail"
-                      type="email"
-                      required
-                      placeholder={isPl ? "Twój e-mail" : "Your email"}
-                      className={styles.input}
-                    />
-                  </div>
-                </div>
-
-                <Button type="submit" bracketed>
-                  {isPl ? "Dalej · Zamów kartę" : "Next · Order certificate"}
-                </Button>
-
-                {submitted ? (
-                  <p className={styles.cardText} style={{ color: "var(--color-accent)", fontWeight: 600 }}>
-                    {isPl
-                      ? `Przygotowaliśmy zamówienie na kartę ${nominal} PLN (${format}). Skontaktujemy się e-mailowo, aby sfinalizować płatność.`
-                      : `Prepared your ${nominal} PLN (${format}) certificate order. Check your email to complete checkout.`}
-                  </p>
-                ) : null}
-              </form>
-
-              <div className={styles.liveCertPreview} data-design={design}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <strong style={{ fontFamily: "var(--font-wordmark)", fontSize: "1.35rem" }}>
-                    SIMPLE.
-                  </strong>
-                  <span style={{ fontSize: "0.75rem", letterSpacing: "0.14em" }}>
-                    {format.toUpperCase()}
-                  </span>
-                </div>
-
-                <div>
-                  <p style={{ margin: 0, fontFamily: "var(--font-number)", fontSize: "2.25rem", fontWeight: 700 }}>
-                    {nominal} PLN
-                  </p>
-                  <p style={{ margin: "0.35rem 0 0", opacity: 0.8 }}>
-                    {recipient ? recipient.toUpperCase() : isPl ? "IMIENNA KARTA" : "PERSONAL GIFT"}
-                  </p>
-                </div>
-
-                <span style={{ fontSize: "0.75rem", opacity: 0.75 }}>
-                  BUKOWSKA 78 · MARCELIN · KATOWICKA 55B
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
 
       <SiteFooter />
+
+      {/* Full-Screen 4-Step Configurator Modal */}
+      {modalOpen ? (
+        <div
+          className={styles.modal}
+          role="dialog"
+          aria-modal="true"
+          aria-label={isPl ? "Konfigurator certyfikatu" : "Certificate builder"}
+        >
+          <button
+            type="button"
+            className={styles.closeBtn}
+            aria-label={isPl ? "Zamknij" : "Close"}
+            onClick={() => setModalOpen(false)}
+          >
+            ×
+          </button>
+
+          {/* Mobile horizontal stepper */}
+          <div className={styles.mobileStepper}>
+            {steps.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={styles.stepBtn}
+                data-active={step === s.id ? "true" : "false"}
+                onClick={() => setStep(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+            <span
+              className={styles.mobileStepProgress}
+              style={{ transform: `translateX(${(step - 1) * 100}%)` }}
+            />
+          </div>
+
+          <div className={styles.modalBody}>
+            {/* Desktop vertical stepper */}
+            <div className={styles.stepper}>
+              {steps.map((s, idx) => (
+                <div key={s.id} style={{ display: "grid", justifyItems: "center", gap: "8px" }}>
+                  <button
+                    type="button"
+                    className={styles.stepBtn}
+                    data-active={step === s.id ? "true" : "false"}
+                    onClick={() => setStep(s.id)}
+                  >
+                    {s.label}
+                  </button>
+                  {idx < steps.length - 1 ? (
+                    <span
+                      className={styles.stepArrow}
+                      data-active={step > s.id ? "true" : "false"}
+                      aria-hidden="true"
+                    >
+                      ↓
+                    </span>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            {/* Central Preview Stage */}
+            <div className={styles.stageArea}>
+              <h2 className={styles.stageTitle}>
+                {step === 1
+                  ? isPl
+                    ? "WYBIERZ SWÓJ DESIGN"
+                    : "CHOOSE YOUR DESIGN"
+                  : step === 2
+                    ? isPl
+                      ? "WYBIERZ NOMINAŁ"
+                      : "CHOOSE AMOUNT"
+                    : step === 3
+                      ? isPl
+                        ? "KOMU WYSYŁAMY"
+                        : "RECIPIENT DETAILS"
+                      : isPl
+                        ? "PODSUMOWANIE I PŁATNOŚĆ"
+                        : "CHECKOUT"}
+              </h2>
+
+              {step === 1 ? (
+                <div className={styles.designToggle}>
+                  <button
+                    type="button"
+                    className={styles.designToggleBtn}
+                    data-active={designMode === "simple" ? "true" : "false"}
+                    onClick={() => setDesignMode("simple")}
+                  >
+                    {isPl ? "design SIMPLE" : "SIMPLE design"}
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.designToggleBtn}
+                    data-active={designMode === "custom" ? "true" : "false"}
+                    onClick={() => setDesignMode("custom")}
+                  >
+                    {isPl ? "własny wariant" : "custom style"}
+                  </button>
+                </div>
+              ) : null}
+
+              <div className={styles.stageCircle}>
+                <div
+                  className={styles.previewSquare}
+                  data-tilted={step === 3 ? "true" : "false"}
+                  style={{
+                    backgroundColor: activeTheme.bg,
+                    color: activeTheme.fg,
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <strong style={{ fontFamily: "var(--font-wordmark)", fontSize: "1rem" }}>
+                      SIMPLE.
+                    </strong>
+                    <span style={{ fontSize: "10px", letterSpacing: "0.14em", opacity: 0.75 }}>
+                      {format.toUpperCase()}
+                    </span>
+                  </div>
+                  <div>
+                    <p style={{ margin: 0, fontFamily: "var(--font-number)", fontSize: "1.4rem", fontWeight: 700 }}>
+                      {nominal} PLN
+                    </p>
+                    <p style={{ margin: "4px 0 0", fontSize: "11px", textTransform: "uppercase", opacity: 0.85 }}>
+                      {recipientName || (isPl ? "KARTA PODARUNKOWA" : "GIFT CARD")}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Step 1: Radial Swatch Wheel */}
+                {step === 1
+                  ? CARD_THEMES.map((theme) => (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        aria-label={theme.label}
+                        className={styles.swatchDot}
+                        data-active={theme.id === themeId ? "true" : "false"}
+                        style={{
+                          backgroundColor: theme.bg,
+                          top: theme.top,
+                          left: theme.left,
+                        }}
+                        onClick={() => setThemeId(theme.id)}
+                      />
+                    ))
+                  : null}
+
+                {/* Step 2: Radial Denomination Dial */}
+                {step === 2
+                  ? NOMINALS.map((n) => (
+                      <button
+                        key={n.value}
+                        type="button"
+                        className={styles.nominalDialBtn}
+                        data-active={nominal === n.value ? "true" : "false"}
+                        style={{ top: n.top, left: n.left }}
+                        onClick={() => setNominal(n.value)}
+                      >
+                        {nominal === n.value ? (
+                          <span className={styles.activeMarkDot} aria-hidden="true" />
+                        ) : null}
+                        <span>{n.value}</span>
+                      </button>
+                    ))
+                  : null}
+              </div>
+            </div>
+
+            {/* Step 3: Underline Form */}
+            {step === 3 ? (
+              <div className={styles.rightPanel}>
+                <input
+                  id="cert-recipient"
+                  name="recipientName"
+                  type="text"
+                  value={recipientName}
+                  onChange={(e) => setRecipientName(e.target.value)}
+                  placeholder={isPl ? "IMIĘ" : "NAME"}
+                  className={styles.underlineInput}
+                />
+                <input
+                  id="cert-sender-phone"
+                  name="senderPhone"
+                  type="tel"
+                  value={senderPhone}
+                  onChange={(e) => setSenderPhone(e.target.value)}
+                  placeholder={isPl ? "TELEFON NADAWCY" : "SENDER PHONE"}
+                  className={styles.underlineInput}
+                />
+                <input
+                  id="cert-recipient-phone"
+                  name="recipientPhone"
+                  type="tel"
+                  value={recipientPhone}
+                  onChange={(e) => setRecipientPhone(e.target.value)}
+                  placeholder={isPl ? "TELEFON ODBIORCY" : "RECIPIENT PHONE"}
+                  className={styles.underlineInput}
+                />
+                <input
+                  id="cert-wish"
+                  name="wish"
+                  type="text"
+                  value={wish}
+                  onChange={(e) => setWish(e.target.value)}
+                  placeholder={isPl ? "DODAJ ŻYCZENIA" : "ADD MESSAGE"}
+                  className={styles.underlineInput}
+                />
+                <p className={styles.helperNote}>
+                  {isPl
+                    ? "Certyfikat zostanie wysłany SMS-em oraz e-mailem."
+                    : "Certificate will be delivered via SMS and email."}
+                </p>
+              </div>
+            ) : null}
+
+            {/* Step 4: Overlapping Summary Card */}
+            {step === 4 ? (
+              <div className={styles.rightPanel}>
+                <div className={styles.summaryCard}>
+                  <p className={styles.summaryName}>
+                    {recipientName || (isPl ? "ALEKSANDER" : "ALEXANDER")}
+                  </p>
+                  <p className={styles.summaryPhone}>
+                    {recipientPhone || "+48 500 000 000"}
+                  </p>
+                  <p style={{ margin: 0, fontFamily: "var(--font-number)", fontWeight: 700, color: "var(--color-accent)" }}>
+                    {nominal} PLN · {format.toUpperCase()}
+                  </p>
+                  {wish ? (
+                    <p style={{ margin: 0, fontSize: "13px", color: "#535353" }}>{wish}</p>
+                  ) : null}
+                  {paid ? (
+                    <p style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: "var(--color-accent)" }}>
+                      {isPl
+                        ? "Zamówienie przyjęte! Kod vouchera wysłano."
+                        : "Order confirmed! Voucher code sent."}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div className={styles.modalFooter}>
+            {step === 4 ? (
+              <p className={styles.validityNote}>
+                {isPl
+                  ? "Przy zakupie dziś certyfikat jest ważny przez 12 miesięcy."
+                  : "Purchased today, valid for 12 months across all studios."}
+              </p>
+            ) : null}
+
+            {step < 4 ? (
+              <Button bracketed onClick={() => setStep((s) => (s + 1) as Step)}>
+                {isPl ? "Dalej" : "Next"}
+              </Button>
+            ) : (
+              <Button bracketed onClick={() => setPaid(true)}>
+                {isPl ? "Zapłać" : "Pay now"}
+              </Button>
+            )}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
