@@ -25,11 +25,6 @@
   color: #ffffff;
 }
 
-.pageHero {
-  padding-block: clamp(3.5rem, 6vw, 6.5rem) clamp(2.5rem, 4vw, 4rem);
-  text-align: center;
-}
-
 .eyebrow {
   margin: 0 0 1rem;
   font-family: var(--font-number);
@@ -90,16 +85,6 @@
   gap: 0.85rem;
   align-content: start;
   color: #ffffff;
-}
-
-.cardOrange {
-  background: var(--color-accent);
-  color: #ffffff;
-  border-radius: 15px;
-  padding: 2.25rem;
-  display: grid;
-  gap: 0.85rem;
-  align-content: start;
 }
 
 .cardIndex {
@@ -178,28 +163,6 @@
   align-items: start;
 }
 
-.pillGroup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.pillBtn {
-  padding: 0.7rem 1.25rem;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background: var(--color-canvas);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-.pillBtn[data-active="true"] {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: #ffffff;
-}
-
 .input {
   width: 100%;
   padding: 0.95rem 1.15rem;
@@ -224,93 +187,6 @@
 
 .liveCertPreview[data-design="custom"] {
   background: var(--color-accent);
-}
-
-/* Franchise Page */
-.giantLetters {
-  font-family: var(--font-wordmark);
-  font-size: clamp(3.5rem, 12vw, 10rem);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 0.95;
-  text-align: center;
-  margin: 0 0 1.5rem;
-}
-
-.roiShell {
-  position: relative;
-  border-radius: 15px;
-  overflow: hidden;
-  padding: clamp(2rem, 5vw, 4rem);
-  color: #ffffff;
-  background: #141414;
-}
-
-.roiBg {
-  object-fit: cover;
-  opacity: 0.32;
-}
-
-.roiGlass {
-  position: relative;
-  z-index: 2;
-  background: rgba(20, 20, 20, 0.65);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 15px;
-  padding: clamp(1.5rem, 3vw, 2.75rem);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
-  align-items: center;
-}
-
-.sliderField {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.sliderHeader {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.rangeInput {
-  width: 100%;
-  accent-color: var(--color-accent);
-}
-
-.roiMetrics {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.roiBigNum {
-  margin: 0;
-  font-family: var(--font-number);
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  color: var(--color-accent);
-}
-
-.marqueeRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.partnerPill {
-  padding: 0.9rem 1.75rem;
-  border-radius: 12px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Photo Hero (Vacancies, About, Branch Detail) */
@@ -394,8 +270,7 @@
   .grid2,
   .grid3,
   .grid4,
-  .builderGrid,
-  .roiGlass {
+  .builderGrid {
     grid-template-columns: 1fr;
   }
 }

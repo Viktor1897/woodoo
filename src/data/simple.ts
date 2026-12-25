@@ -77,15 +77,6 @@ export interface PromoItem {
   badge: Record<Locale, string>;
 }
 
-export interface AppSlideItem {
-  id: string;
-  index: string;
-  title: Record<Locale, string>;
-  subtitle: Record<Locale, string>;
-  screenTag: string;
-  screenMetric: string;
-}
-
 export interface ReviewItem {
   id: string;
   author: string;
@@ -460,64 +451,6 @@ export const PROMOS: PromoItem[] = [
   },
 ];
 
-export const APP_SLIDES: AppSlideItem[] = [
-  {
-    id: "all-branches",
-    index: "01",
-    title: { pl: "Wszystkie salony w jednym miejscu", en: "All 3 studios in one place" },
-    subtitle: {
-      pl: "Bukowska, Marcelin i Katowicka — sprawdzaj wolne terminy na żywo.",
-      en: "Bukowska, Marcelin & Katowicka — live chair availability.",
-    },
-    screenTag: "3 STUDIOS · POZNAŃ",
-    screenMetric: "09:00 – 21:00",
-  },
-  {
-    id: "fast-booking",
-    index: "02",
-    title: { pl: "Szybka rezerwacja w 20 sekund", en: "20-second online booking" },
-    subtitle: {
-      pl: "Wybierz poziom barbera, usługę i godzinę bez telefonów.",
-      en: "Pick your barber tier, service, and slot without calling.",
-    },
-    screenTag: "BOOKSY SYNC",
-    screenMetric: "3 CLICKS",
-  },
-  {
-    id: "loyalty",
-    index: "03",
-    title: { pl: "Zniżki i promocje dla stałych gości", en: "Member-only promos & perks" },
-    subtitle: {
-      pl: "Powiadomienia o wolnych okienkach i sezonowych pakietach.",
-      en: "Instant alerts for last-minute slots and seasonal bundles.",
-    },
-    screenTag: "SIMPLE CLUB",
-    screenMetric: "-20% FIRST",
-  },
-  {
-    id: "gift-balance",
-    index: "04",
-    title: { pl: "Karty podarunkowe pod ręką", en: "Digital gift card wallet" },
-    subtitle: {
-      pl: "Przechowuj elektroniczne vouchery i sprawdzaj saldo wizyt.",
-      en: "Store digital gift cards and check remaining balance anytime.",
-    },
-    screenTag: "GIFT BALANCE",
-    screenMetric: "250 PLN",
-  },
-  {
-    id: "reminders",
-    index: "05",
-    title: { pl: "Inteligentne przypomnienia", en: "Smart visit reminders" },
-    subtitle: {
-      pl: "Automatyczne przypomnienie o wizycie i rekomendacja kolejnego cięcia.",
-      en: "Timely visit alerts and suggested 3-week maintenance cadence.",
-    },
-    screenTag: "CALENDAR",
-    screenMetric: "5.0 ★ RATED",
-  },
-];
-
 export const REVIEWS: ReviewItem[] = [
   {
     id: "r1",
@@ -626,31 +559,11 @@ export const VACANCY_ROLES = [
   },
 ];
 
-export const FRANCHISE_TIERS = [
-  {
-    id: "poznan",
-    label: { pl: "Poznań / Aglomeracja", en: "Poznań / Metro" },
-    investment: "180 000 PLN",
-    royalty: "5%",
-    payback: "14–18",
-    chairs: "6–8",
-  },
-  {
-    id: "regional",
-    label: { pl: "Miasta 200k+", en: "Cities 200k+" },
-    investment: "220 000 PLN",
-    royalty: "5%",
-    payback: "16–22",
-    chairs: "8–10",
-  },
-];
-
 export const COPY = {
   pl: {
     nav: {
       branches: "salony",
       certificates: "karty podarunkowe",
-      franchise: "franczyza",
       academy: "akademia",
       vacancies: "kariera",
       about: "o nas",
@@ -681,11 +594,6 @@ export const COPY = {
       subtitle: "Elegancki prezent bez zgadywania — wersja cyfrowa w 2 minuty lub fizyczna w salonie.",
       cta: "Wybierz kartę",
     },
-    app: {
-      title: "POBIERZ NASZĄ\nAPLIKACJĘ",
-      appStore: "App Store",
-      googlePlay: "Google Play",
-    },
     promos: {
       title: "WŁĄCZ ZNIŻKĘ",
       copyCode: "Kod:",
@@ -709,7 +617,6 @@ export const COPY = {
       mapHint: "Kliknij punkt, aby wybrać salon",
     },
     footer: {
-      topFranchise: "FRANCZYZA",
       topCertificates: "KARTY PODARUNKOWE",
       topFeedback: "KONTAKT",
       topVacancies: "KARIERA",
@@ -734,7 +641,6 @@ export const COPY = {
     nav: {
       branches: "locations",
       certificates: "gift cards",
-      franchise: "franchise",
       academy: "academy",
       vacancies: "careers",
       about: "about",
@@ -765,11 +671,6 @@ export const COPY = {
       subtitle: "A sharp gift with zero guesswork — digital delivery in 2 minutes or physical card in-studio.",
       cta: "Choose certificate",
     },
-    app: {
-      title: "DOWNLOAD OUR\nMOBILE APP",
-      appStore: "App Store",
-      googlePlay: "Google Play",
-    },
     promos: {
       title: "ACTIVATE DISCOUNT",
       copyCode: "Code:",
@@ -793,7 +694,6 @@ export const COPY = {
       mapHint: "Select a pin to inspect studio",
     },
     footer: {
-      topFranchise: "FRANCHISE",
       topCertificates: "GIFT CARDS",
       topFeedback: "CONTACT",
       topVacancies: "CAREERS",

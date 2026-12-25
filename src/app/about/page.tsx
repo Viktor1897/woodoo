@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { BARBERS } from "@/data/simple";
-import { Button, ButtonLink, Heading } from "@/components/ui";
+import { Button, Heading } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -126,12 +126,6 @@ export default function AboutPage() {
                   </p>
                 </article>
               ))}
-            </div>
-
-            <div style={{ display: "flex", justifyContent: "center", marginTop: "3rem" }}>
-              <ButtonLink href="/franchise" bracketed>
-                {isPl ? "Chcesz otworzyć franczyzę?" : "Interested in a franchise?"}
-              </ButtonLink>
             </div>
           </div>
         </section>

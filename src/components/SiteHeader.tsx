@@ -77,13 +77,6 @@ export function SiteHeader() {
             >
               {t.nav.certificates}
             </Link>
-            <Link
-              href="/franchise"
-              className={styles.navLink}
-              data-active={pathname === "/franchise" ? "true" : "false"}
-            >
-              {t.nav.franchise}
-            </Link>
           </nav>
 
           <Link href="/" className={styles.wordmark} aria-label="SIMPLE Barbershop">
@@ -264,9 +257,6 @@ export function SiteHeader() {
             </Link>
             <Link href="/certificate" className={styles.mobileNavLink}>
               {t.nav.certificates}
-            </Link>
-            <Link href="/franchise" className={styles.mobileNavLink}>
-              {t.nav.franchise}
             </Link>
             <Link href="/academy" className={styles.mobileNavLink}>
               {t.nav.academy}

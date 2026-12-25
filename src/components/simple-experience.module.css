@@ -16,12 +16,6 @@
   margin-bottom: 1.5rem;
 }
 
-.centeredTitleMultiline {
-  text-align: center;
-  white-space: pre-line;
-  margin-bottom: 3rem;
-}
-
 .centeredSubcopy {
   max-width: 38rem;
   margin: 0 auto 3rem;
@@ -373,12 +367,8 @@
   opacity: 0.65;
 }
 
-/* 4. App Carousel */
-.appSection {
-  padding-block: clamp(4.5rem, 7vw, 8.5rem);
-}
+/* 4. Glassmorphic Promos */
 
-.appCarouselWrap,
 .promoCarouselWrap {
   position: relative;
   overflow: hidden;
@@ -401,7 +391,6 @@
   white-space: nowrap;
 }
 
-.appTrack,
 .promoTrack {
   position: relative;
   z-index: 2;
@@ -413,77 +402,6 @@
   scroll-snap-type: x mandatory;
 }
 
-.appCard {
-  flex: 0 0 320px;
-  scroll-snap-align: start;
-  background: #ffffff;
-  border-radius: 15px;
-  border: 1px solid var(--color-border);
-  padding: 1.75rem;
-  display: grid;
-  gap: 1.5rem;
-}
-
-.appCardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.appIndex {
-  font-family: var(--font-number);
-  font-size: 0.875rem;
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.appTag {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-}
-
-.appPhoneMock {
-  height: 180px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #141414 0%, #2a2a2a 100%);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  text-align: center;
-}
-
-.appPhoneMetric {
-  font-family: var(--font-number);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-accent);
-}
-
-.appCardTitle {
-  margin: 0 0 0.45rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.appCardSub {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--color-text-body);
-}
-
-.appBadges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2.5rem;
-}
-
-/* 5. Glassmorphic Promos */
 .promoSection {
   padding-block: clamp(4.5rem, 7vw, 8.5rem);
 }
@@ -547,7 +465,7 @@
   width: fit-content;
 }
 
-/* 6. Academy / Sister-Brand Warm Taupe Banner (#674E47) */
+/* 5. Academy / Sister-Brand Warm Taupe Banner (#674E47) */
 .academyStrip {
   position: relative;
   display: flex;
@@ -604,7 +522,7 @@
   margin-top: 0.25rem;
 }
 
-/* 7. Branches Nearby + PoznanMap */
+/* 6. Branches Nearby + PoznanMap */
 .branchesSection {
   padding-block: clamp(4.5rem, 7vw, 8.5rem);
 }

@@ -11,11 +11,8 @@ export function SiteFooter() {
 
   return (
     <footer className={styles.footer}>
-      {/* Top spread of 4 uppercase 22px bracketed links */}
+      {/* Top spread of 3 uppercase 22px bracketed links */}
       <div className={styles.footerTopBar}>
-        <Link href="/franchise" className={styles.footerTopLink}>
-          [ {t.footer.topFranchise} ]
-        </Link>
         <Link href="/certificate" className={styles.footerTopLink}>
           [ {t.footer.topCertificates} ]
         </Link>
@@ -55,9 +52,6 @@ export function SiteFooter() {
           <div className={styles.footerRow}>
             <Link href="/certificate" className={styles.footerMainLink}>
               {t.nav.certificates}
-            </Link>
-            <Link href="/franchise" className={styles.footerMainLink}>
-              {t.nav.franchise}
             </Link>
             <Link href="/academy" className={styles.footerMainLink}>
               {t.nav.academy}

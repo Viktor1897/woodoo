@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { APP_SLIDES, COPY, LOCATIONS, PROMOS, type LocationItem } from "@/data/simple";
+import { COPY, LOCATIONS, PROMOS, type LocationItem } from "@/data/simple";
 import { Button, ButtonLink, Heading } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import { PoznanMap } from "./PoznanMap";
@@ -195,60 +195,7 @@ export function SimpleExperience() {
           </div>
         </section>
 
-        {/* 4. Mobile App / Booking Carousel with oversized SIMPLE lettering */}
-        <section className={styles.appSection} aria-labelledby="app-heading">
-          <div className={styles.sectionInner}>
-            <Heading id="app-heading" className={styles.centeredTitleMultiline}>
-              {t.app.title}
-            </Heading>
-          </div>
-
-          <div className={styles.appCarouselWrap}>
-            <div className={styles.bgWordmark} aria-hidden="true">
-              SIMPLE
-            </div>
-            <div className={styles.appTrack}>
-              {APP_SLIDES.map((slide) => (
-                <article key={slide.id} className={styles.appCard}>
-                  <div className={styles.appCardTop}>
-                    <span className={styles.appIndex}>{slide.index}</span>
-                    <span className={styles.appTag}>{slide.screenTag}</span>
-                  </div>
-                  <div className={styles.appPhoneMock}>
-                    <span className={styles.appPhoneMetric}>{slide.screenMetric}</span>
-                  </div>
-                  <div className={styles.appCardFoot}>
-                    <h3 className={styles.appCardTitle}>{slide.title[locale]}</h3>
-                    <p className={styles.appCardSub}>{slide.subtitle[locale]}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.appBadges}>
-            <ButtonLink
-              href="https://booksy.com/pl-pl/"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="dark"
-              size="compact"
-            >
-              {t.app.appStore}
-            </ButtonLink>
-            <ButtonLink
-              href="https://booksy.com/pl-pl/"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="compact"
-            >
-              {t.app.googlePlay}
-            </ButtonLink>
-          </div>
-        </section>
-
-        {/* 5. Activate Discount — Glassmorphic Promo Cards over oversized SIMPLE wordmark */}
+        {/* 4. Activate Discount — Glassmorphic Promo Cards over oversized SIMPLE wordmark */}
         <section className={styles.promoSection} aria-labelledby="promo-heading">
           <div className={styles.sectionInner}>
             <Heading id="promo-heading" className={styles.centeredTitle}>
@@ -286,7 +233,7 @@ export function SimpleExperience() {
           </div>
         </section>
 
-        {/* 6. Full-Width Warm Taupe Sister/Academy Strip (#674E47 with 1px #E3E3E3 inset lines) */}
+        {/* 5. Full-Width Warm Taupe Sister/Academy Strip (#674E47 with 1px #E3E3E3 inset lines) */}
         <Link href="/academy" className={styles.academyStrip}>
           <span className={styles.academyStripLineTop} aria-hidden="true" />
           <span className={styles.academyStripInner}>
@@ -297,7 +244,7 @@ export function SimpleExperience() {
           <span className={styles.academyStripLineBottom} aria-hidden="true" />
         </Link>
 
-        {/* 7. Branches Nearby (Search + LISTA/MAPA toggle + Map/List) */}
+        {/* 6. Branches Nearby (Search + LISTA/MAPA toggle + Map/List) */}
         <section id="locations" className={styles.branchesSection} aria-labelledby="branches-heading">
           <div className={styles.sectionInner}>
             <Heading id="branches-heading" className={styles.centeredTitle}>
