@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { ACADEMY_COURSES, BARBERS } from "@/data/simple";
-import { Button, Heading } from "@/components/ui";
+import { ACADEMY_COURSES, BARBERS, mailtoHref } from "@/data/simple";
+import { ButtonLink, Heading } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import styles from "@/components/subpages.module.css";
 
 export default function AcademyPage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const isPl = locale === "pl";
   const leadMentor = BARBERS[0];
 
@@ -35,9 +35,9 @@ export default function AcademyPage() {
                 SIMPLE ACADEMY
               </Heading>
             </div>
-            <Button bracketed onClick={() => openBooking({ branchId: "katowicka" })}>
+            <ButtonLink bracketed href={mailtoHref("SIMPLE Academy")}>
               {isPl ? "Zapisz się na kurs" : "Apply for training"}
-            </Button>
+            </ButtonLink>
           </div>
         </section>
 
@@ -57,13 +57,13 @@ export default function AcademyPage() {
                   <p style={{ margin: "0.5rem 0 0", fontFamily: "var(--font-number)", fontWeight: 700 }}>
                     {course.price}
                   </p>
-                  <Button
+                  <ButtonLink
                     size="compact"
                     bracketed
-                    onClick={() => openBooking({ branchId: "katowicka" })}
+                    href={mailtoHref(`SIMPLE Academy: ${course.title[locale]}`)}
                   >
-                    {isPl ? "Rezerwuj miejsce" : "Reserve seat"}
-                  </Button>
+                    {isPl ? "Zapytaj o miejsce" : "Ask about a seat"}
+                  </ButtonLink>
                 </article>
               ))}
             </div>

@@ -337,9 +337,14 @@ export function SimpleExperience() {
               </div>
             </div>
 
-            {locationView === "map" ? (
+            {filteredLocations.length === 0 ? (
+              <p role="status" className={styles.branchesEmpty}>
+                {t.branches.noResults}
+              </p>
+            ) : locationView === "map" ? (
               <PoznanMap
                 locale={locale}
+                locations={filteredLocations}
                 activeId={activeMapBranch}
                 onSelect={setActiveMapBranch}
                 onBook={(branchId) => openBooking({ branchId })}

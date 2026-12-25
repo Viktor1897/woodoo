@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Syncopate, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { BASE_OPEN_GRAPH } from "@/lib/metadata";
 import "./globals.css";
 
 const inter = Inter({
@@ -41,14 +42,10 @@ export const metadata: Metadata = {
     "SIMPLE Academy",
   ],
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: "SIMPLE — Barbershop Poznań",
-    siteName: "SIMPLE Barbershop",
     description,
-    type: "website",
     url: "https://simplebarber.pl/",
-    locale: "pl_PL",
-    alternateLocale: ["en_US"],
-    images: ["/assets/images/editorial/hero-craft.jpg"],
   },
   icons: {
     icon: [

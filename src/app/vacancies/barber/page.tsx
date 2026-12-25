@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Button, Heading } from "@/components/ui";
+import { mailtoHref } from "@/data/simple";
+import { ButtonLink, Heading } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -24,7 +25,7 @@ const CONDITIONS = [
 ];
 
 export default function BarberVacancyPage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const isPl = locale === "pl";
 
   return (
@@ -46,9 +47,9 @@ export default function BarberVacancyPage() {
                     : "We're looking for craftspeople who value clean geometry, calm studio energy, and respect for every guest's time."}
                 </p>
                 <div style={{ marginTop: "2rem" }}>
-                  <Button bracketed onClick={() => openBooking()}>
+                  <ButtonLink bracketed href={mailtoHref("CV: Barber / Top Barber")}>
                     {isPl ? "Aplikuj teraz" : "Apply now"}
-                  </Button>
+                  </ButtonLink>
                 </div>
               </div>
 

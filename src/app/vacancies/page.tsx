@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { VACANCY_ROLES } from "@/data/simple";
+import { VACANCY_ROLES, mailtoHref } from "@/data/simple";
 import { ButtonLink } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import styles from "./vacancies.module.css";
 
 export default function VacanciesPage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const [activeOffset, setActiveOffset] = useState(0);
   const isPl = locale === "pl";
 
@@ -44,14 +44,10 @@ export default function VacanciesPage() {
                 Bukowska 78 · Marcelin · Katowicka 55B
               </p>
             </div>
-            <button
-              type="button"
-              className={styles.resumePill}
-              onClick={() => openBooking()}
-            >
+            <a href={mailtoHref("CV: SIMPLE Barbershop")} className={styles.resumePill}>
               <span>{isPl ? "Wyślij CV" : "Send CV"}</span>
               <span aria-hidden="true">+</span>
-            </button>
+            </a>
           </div>
         </section>
 
@@ -212,14 +208,20 @@ export default function VacanciesPage() {
                 <article key={role.id} className={styles.roleCard}>
                   <div>
                     <span className={styles.roleIndex}>
-                      {role.index} · {role.comp}
+                      {role.index} · {role.comp[locale]}
                     </span>
                     <h3 className={styles.roleTitle}>{role.title[locale]}</h3>
                     <p className={styles.roleBranch}>{role.branch[locale]}</p>
                     <p className={styles.roleSummary}>{role.summary[locale]}</p>
                   </div>
-                  <ButtonLink href={role.slug} size="compact" bracketed>
-                    {isPl ? "Szczegóły" : "Details"}
+                  <ButtonLink
+                    href={role.slug ?? mailtoHref(`CV: ${role.title[locale]}`)}
+                    size="compact"
+                    bracketed
+                  >
+                    {role.slug
+                      ? isPl ? "Szczegóły" : "Details"
+                      : isPl ? "Aplikuj" : "Apply"}
                   </ButtonLink>
                 </article>
               ))}

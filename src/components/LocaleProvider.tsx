@@ -9,6 +9,7 @@ import {
 } from "react";
 import { COPY, LOCATIONS, type Locale, type LocationItem } from "@/data/simple";
 import { ButtonLink } from "@/components/ui";
+import { ModalDialog } from "./ModalDialog";
 import styles from "./site-chrome.module.css";
 
 export interface BookingContextData {
@@ -41,15 +42,6 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  useEffect(() => {
-    if (!booking) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setBooking(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [booking]);
-
   const t = COPY[locale];
 
   return (
@@ -64,10 +56,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       {children}
 
       {booking ? (
-        <div
+        <ModalDialog
           className={styles.modalBackdrop}
-          role="dialog"
-          aria-modal="true"
+          onDismiss={() => setBooking(null)}
           aria-labelledby="booking-modal-title"
           onClick={(e) => {
             if (e.target === e.currentTarget) setBooking(null);
@@ -132,7 +123,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
               })}
             </div>
           </div>
-        </div>
+        </ModalDialog>
       ) : null}
     </LocaleContext.Provider>
   );

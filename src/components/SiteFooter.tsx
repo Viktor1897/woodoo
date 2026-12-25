@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { COPY } from "@/data/simple";
+import { COPY, SOCIAL_LINKS, mailtoHref } from "@/data/simple";
 import { useSimpleContext } from "./LocaleProvider";
 import styles from "./site-chrome.module.css";
 
 export function SiteFooter() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const t = COPY[locale];
 
   return (
@@ -19,13 +19,9 @@ export function SiteFooter() {
         <Link href="/certificate" className={styles.footerTopLink}>
           [ {t.footer.topCertificates} ]
         </Link>
-        <button
-          type="button"
-          className={styles.footerTopBtn}
-          onClick={() => openBooking()}
-        >
+        <a href={mailtoHref(`SIMPLE: ${t.footer.topFeedback}`)} className={styles.footerTopLink}>
           [ {t.footer.topFeedback} ]
-        </button>
+        </a>
         <Link href="/vacancies" className={styles.footerTopLink}>
           [ {t.footer.topVacancies} ]
         </Link>
@@ -42,26 +38,18 @@ export function SiteFooter() {
 
         <div className={styles.footerLinksCol}>
           <div className={styles.footerRow}>
-            <button
-              type="button"
-              className={styles.footerFeedbackLink}
-              onClick={() => openBooking()}
-            >
+            <a href={mailtoHref(`SIMPLE: ${t.footer.writeOwner}`)} className={styles.footerFeedbackLink}>
               <span>[ {t.footer.writeOwner} ]</span>
               <span className={styles.qBadge} aria-hidden="true">
                 ?
               </span>
-            </button>
-            <button
-              type="button"
-              className={styles.footerFeedbackLink}
-              onClick={() => openBooking()}
-            >
+            </a>
+            <a href={mailtoHref(`SIMPLE: ${t.footer.qualityControl}`)} className={styles.footerFeedbackLink}>
               <span>[ {t.footer.qualityControl} ]</span>
               <span className={styles.qBadge} aria-hidden="true">
                 ?
               </span>
-            </button>
+            </a>
           </div>
 
           <div className={styles.footerRow}>
@@ -84,7 +72,7 @@ export function SiteFooter() {
 
           <div className={styles.footerRow}>
             <a
-              href="https://instagram.com"
+              href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.footerSocialLink}
@@ -92,7 +80,7 @@ export function SiteFooter() {
               instagram
             </a>
             <a
-              href="https://facebook.com"
+              href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.footerSocialLink}
@@ -100,7 +88,7 @@ export function SiteFooter() {
               facebook
             </a>
             <a
-              href="https://booksy.com/pl-pl/"
+              href={SOCIAL_LINKS.booksy}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.footerSocialLink}

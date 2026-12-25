@@ -1,0 +1,14 @@
+/* Zero-specificity reset so each dialog's own class controls its appearance */
+:where(.dialog) {
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  border: 0;
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: transparent;
+}

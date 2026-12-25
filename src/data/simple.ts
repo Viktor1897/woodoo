@@ -1,5 +1,20 @@
 export type Locale = "pl" | "en";
 
+export const CONTACT_EMAIL = "simple.barber.info@gmail.com";
+
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/simple_barbershop_poznan/",
+  facebook: "https://www.facebook.com/simplebarberpoz/",
+  /** Booksy widget covering all three studios */
+  booksy: "https://booksy.com/pl-pl/instant-experiences/widget/126679,204346,332928",
+} as const;
+
+export function mailtoHref(subject: string, body?: string) {
+  const query = [`subject=${encodeURIComponent(subject)}`];
+  if (body) query.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${CONTACT_EMAIL}?${query.join("&")}`;
+}
+
 export type ServiceCategory = "haircuts" | "beard" | "combos" | "extras";
 
 export interface ServiceItem {
@@ -312,7 +327,7 @@ export const LOCATIONS: LocationItem[] = [
     rating: "5.0 ★",
     reviewsCount: { pl: "4 700+ opinii", en: "4,700+ reviews" },
     hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
-    booksyUrl: "https://booksy.com/pl-pl/",
+    booksyUrl: "https://simplebarber.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Bukowska+78,+Poznan",
     note: {
       pl: "Darmowy parking przy lokalu · 8 stanowisk",
@@ -337,7 +352,7 @@ export const LOCATIONS: LocationItem[] = [
     rating: "5.0 ★",
     reviewsCount: { pl: "5 000+ opinii", en: "5,000+ reviews" },
     hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
-    booksyUrl: "https://booksy.com/pl-pl/",
+    booksyUrl: "https://simplebarber2.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Swierzawska+4,+Poznan",
     note: {
       pl: "Strefa biurowa Business Garden · Wygodny dojazd",
@@ -365,7 +380,7 @@ export const LOCATIONS: LocationItem[] = [
     rating: "5.0 ★",
     reviewsCount: { pl: "5 000+ opinii", en: "5,000+ reviews" },
     hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
-    booksyUrl: "https://booksy.com/pl-pl/",
+    booksyUrl: "https://simplebarber3.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Katowicka+55B,+Poznan",
     note: {
       pl: "Salon główny + sala szkoleniowa SIMPLE Academy",
@@ -579,7 +594,7 @@ export const VACANCY_ROLES = [
     index: "01",
     title: { pl: "Barber / Top Barber", en: "Barber / Top Barber" },
     branch: { pl: "Bukowska · Marcelin · Katowicka", en: "Bukowska · Marcelin · Katowicka" },
-    comp: "50% + napiwki / tips",
+    comp: { pl: "50% + napiwki", en: "50% + tips" },
     summary: {
       pl: "Szukamy osób z minimum rocznym doświadczeniem za fotelem lub absolwentów SIMPLE Academy gotowych na pełne obłożenie.",
       en: "For barbers with 1+ year behind the chair or SIMPLE Academy graduates ready for a full book.",
@@ -587,11 +602,11 @@ export const VACANCY_ROLES = [
   },
   {
     id: "administrator",
-    slug: "/vacancies/barber",
+    slug: null,
     index: "02",
     title: { pl: "Administrator Salonu", en: "Studio Administrator" },
     branch: { pl: "Bukowska 78 / Katowicka 55B", en: "Bukowska 78 / Katowicka 55B" },
-    comp: "5 200 – 6 400 PLN netto",
+    comp: { pl: "5 200 – 6 400 PLN netto", en: "5,200 – 6,400 PLN net" },
     summary: {
       pl: "Zarządzanie kalendarzem Booksy, powitanie gości, kawa speciality oraz dbanie o rytm i estetykę studia.",
       en: "Managing the Booksy schedule, welcoming guests, speciality coffee service, and keeping studio standards sharp.",
@@ -599,11 +614,11 @@ export const VACANCY_ROLES = [
   },
   {
     id: "manager",
-    slug: "/vacancies/barber",
+    slug: null,
     index: "03",
     title: { pl: "Dyrektor / Manager", en: "Studio Manager" },
     branch: { pl: "Poznań · Sieć SIMPLE", en: "Poznań · SIMPLE Network" },
-    comp: "Podstawa + % od obrotu",
+    comp: { pl: "Podstawa + % od obrotu", en: "Base + % of revenue" },
     summary: {
       pl: "Prowadzenie zespołu 8–12 osób, kontrola jakości usług, rekrutacja oraz wyniki operacyjne punktu.",
       en: "Leading a team of 8–12 specialists, quality assurance, hiring, and studio P&L performance.",
@@ -633,7 +648,7 @@ export const FRANCHISE_TIERS = [
 export const COPY = {
   pl: {
     nav: {
-      branches: "filiały",
+      branches: "salony",
       certificates: "karty podarunkowe",
       franchise: "franczyza",
       academy: "akademia",
@@ -683,6 +698,7 @@ export const COPY = {
     branches: {
       title: "SALONY W POBLIŻU",
       searchPlaceholder: "Wpisz dzielnicę lub ulicę",
+      noResults: "Brak salonów pasujących do wyszukiwania.",
       cityLabel: "POZNAŃ",
       listToggle: "LISTA",
       mapToggle: "MAPA",
@@ -766,6 +782,7 @@ export const COPY = {
     branches: {
       title: "STUDIOS NEARBY",
       searchPlaceholder: "Search district or street",
+      noResults: "No studios match your search.",
       cityLabel: "POZNAŃ",
       listToggle: "LIST",
       mapToggle: "MAP",
@@ -778,7 +795,7 @@ export const COPY = {
     footer: {
       topFranchise: "FRANCHISE",
       topCertificates: "GIFT CARDS",
-      topFeedback: "FEEDBACK",
+      topFeedback: "CONTACT",
       topVacancies: "CAREERS",
       hours: "daily 09:00 – 21:00",
       writeOwner: "message the owner",

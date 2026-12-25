@@ -80,6 +80,7 @@
   color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }

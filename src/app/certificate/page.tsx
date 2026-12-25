@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { LOCATIONS } from "@/data/simple";
+import { LOCATIONS, mailtoHref } from "@/data/simple";
 import { Button, ButtonLink } from "@/components/ui";
+import { ModalDialog } from "@/components/ModalDialog";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -29,11 +30,12 @@ const NOMINALS = [
 type Step = 1 | 2 | 3 | 4;
 
 export default function CertificatePage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const [modalOpen, setModalOpen] = useState(false);
   const [format, setFormat] = useState<"digital" | "physical">("digital");
   const [step, setStep] = useState<Step>(1);
   const [designMode, setDesignMode] = useState<"simple" | "custom">("simple");
+  const [customDesign, setCustomDesign] = useState("");
   const [themeId, setThemeId] = useState(CARD_THEMES[0].id);
   const [nominal, setNominal] = useState(250);
   const [recipientName, setRecipientName] = useState("");
@@ -57,11 +59,10 @@ export default function CertificatePage() {
     setModalOpen(true);
   };
 
-  const mailtoSubject = encodeURIComponent(
-    `SIMPLE Gift Card: ${nominal} PLN (${format})`
-  );
-  const mailtoBody = encodeURIComponent(
-    `Format: ${format}\nDesign: ${activeTheme.label}\nAmount: ${nominal} PLN\nRecipient: ${recipientName || "-"}\nSender phone: ${senderPhone || "-"}\nRecipient phone: ${recipientPhone || "-"}\nMessage: ${wish || "-"}`
+  const design = designMode === "custom" ? `Custom: ${customDesign || "-"}` : activeTheme.label;
+  const orderHref = mailtoHref(
+    `SIMPLE Gift Card: ${nominal} PLN (${format})`,
+    `Format: ${format}\nDesign: ${design}\nAmount: ${nominal} PLN\nRecipient: ${recipientName || "-"}\nSender phone: ${senderPhone || "-"}\nRecipient phone: ${recipientPhone || "-"}\nMessage: ${wish || "-"}`
   );
 
   return (
@@ -69,6 +70,9 @@ export default function CertificatePage() {
       <SiteHeader />
 
       <main className={styles.main}>
+        <h1 className={styles.visuallyHidden}>
+          {isPl ? "Karty podarunkowe SIMPLE" : "SIMPLE gift cards"}
+        </h1>
         <div className={styles.gridWrap}>
           <button
             type="button"
@@ -124,9 +128,12 @@ export default function CertificatePage() {
                 ? "SZUKASZ PREZENTÓW DLA ZESPOŁU? WYŚLIJ ZAPYTANIE, A OMÓWIMY SPECJALNE WARUNKI."
                 : "LOOKING FOR CORPORATE GIFTS? SEND A REQUEST FOR SPECIAL TEAM PRICING."}
             </p>
-            <Button bracketed onClick={() => openBooking()}>
+            <ButtonLink
+              bracketed
+              href={mailtoHref(isPl ? "Karty podarunkowe dla firm" : "Corporate gift cards")}
+            >
               {isPl ? "Omów warunki" : "Discuss terms"}
-            </Button>
+            </ButtonLink>
           </div>
         </div>
       </main>
@@ -135,10 +142,9 @@ export default function CertificatePage() {
 
       {/* Full-Screen 4-Step Configurator Modal */}
       {modalOpen ? (
-        <div
+        <ModalDialog
           className={styles.modal}
-          role="dialog"
-          aria-modal="true"
+          onDismiss={() => setModalOpen(false)}
           aria-label={isPl ? "Konfigurator certyfikatu" : "Certificate builder"}
         >
           <button
@@ -264,7 +270,7 @@ export default function CertificatePage() {
                 </div>
 
                 {/* Step 1: Radial Swatch Wheel */}
-                {step === 1
+                {step === 1 && designMode === "simple"
                   ? CARD_THEMES.map((theme) => (
                       <button
                         key={theme.id}
@@ -303,6 +309,27 @@ export default function CertificatePage() {
               </div>
             </div>
 
+            {/* Step 1: Custom design brief */}
+            {step === 1 && designMode === "custom" ? (
+              <div className={styles.rightPanel}>
+                <input
+                  id="cert-custom-design"
+                  name="customDesign"
+                  type="text"
+                  value={customDesign}
+                  onChange={(e) => setCustomDesign(e.target.value)}
+                  placeholder={isPl ? "OPISZ SWÓJ POMYSŁ" : "DESCRIBE YOUR IDEA"}
+                  aria-label={isPl ? "Opisz swój pomysł" : "Describe your idea"}
+                  className={styles.underlineInput}
+                />
+                <p className={styles.helperNote}>
+                  {isPl
+                    ? "Opis dołączymy do wiadomości, a szczegóły ustalimy po kontakcie."
+                    : "Your description is added to the email; we agree the details with you."}
+                </p>
+              </div>
+            ) : null}
+
             {/* Step 3: Underline Form */}
             {step === 3 ? (
               <div className={styles.rightPanel}>
@@ -313,6 +340,7 @@ export default function CertificatePage() {
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
                   placeholder={isPl ? "IMIĘ" : "NAME"}
+                  aria-label={isPl ? "Imię" : "Name"}
                   className={styles.underlineInput}
                 />
                 <input
@@ -322,6 +350,7 @@ export default function CertificatePage() {
                   value={senderPhone}
                   onChange={(e) => setSenderPhone(e.target.value)}
                   placeholder={isPl ? "TELEFON NADAWCY" : "SENDER PHONE"}
+                  aria-label={isPl ? "Telefon nadawcy" : "Sender phone"}
                   className={styles.underlineInput}
                 />
                 <input
@@ -331,6 +360,7 @@ export default function CertificatePage() {
                   value={recipientPhone}
                   onChange={(e) => setRecipientPhone(e.target.value)}
                   placeholder={isPl ? "TELEFON ODBIORCY" : "RECIPIENT PHONE"}
+                  aria-label={isPl ? "Telefon odbiorcy" : "Recipient phone"}
                   className={styles.underlineInput}
                 />
                 <input
@@ -340,12 +370,17 @@ export default function CertificatePage() {
                   value={wish}
                   onChange={(e) => setWish(e.target.value)}
                   placeholder={isPl ? "DODAJ ŻYCZENIA" : "ADD MESSAGE"}
+                  aria-label={isPl ? "Dodaj życzenia" : "Add message"}
                   className={styles.underlineInput}
                 />
                 <p className={styles.helperNote}>
-                  {isPl
-                    ? "Certyfikat zostanie wysłany SMS-em oraz e-mailem."
-                    : "Certificate will be delivered via SMS and email."}
+                  {format === "digital"
+                    ? isPl
+                      ? "Certyfikat zostanie wysłany SMS-em oraz e-mailem."
+                      : "Certificate will be delivered via SMS and email."
+                    : isPl
+                      ? "Kartę odbierzesz w wybranym salonie."
+                      : "Pick the card up at any of our studios."}
                 </p>
               </div>
             ) : null}
@@ -355,11 +390,11 @@ export default function CertificatePage() {
               <div className={styles.rightPanel}>
                 <div className={styles.summaryCard}>
                   <p className={styles.summaryName}>
-                    {recipientName || (isPl ? "ALEKSANDER" : "ALEXANDER")}
+                    {recipientName || (isPl ? "KARTA PODARUNKOWA" : "GIFT CARD")}
                   </p>
-                  <p className={styles.summaryPhone}>
-                    {recipientPhone || "+48 500 000 000"}
-                  </p>
+                  {recipientPhone ? (
+                    <p className={styles.summaryPhone}>{recipientPhone}</p>
+                  ) : null}
                   <p style={{ margin: 0, fontFamily: "var(--font-number)", fontWeight: 700, color: "var(--color-accent)" }}>
                     {nominal} PLN · {format.toUpperCase()}
                   </p>
@@ -397,14 +432,14 @@ export default function CertificatePage() {
               </Button>
             ) : (
               <ButtonLink
-                href={`mailto:hello@simplebarber.pl?subject=${mailtoSubject}&body=${mailtoBody}`}
+                href={orderHref}
                 bracketed
               >
                 {isPl ? "Napisz e-mail" : "Write email"}
               </ButtonLink>
             )}
           </div>
-        </div>
+        </ModalDialog>
       ) : null}
     </div>
   );

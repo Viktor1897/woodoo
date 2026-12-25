@@ -6,6 +6,7 @@ import styles from "./simple-experience.module.css";
 
 interface PoznanMapProps {
   locale: Locale;
+  locations?: LocationItem[];
   activeId: LocationItem["id"];
   onSelect: (id: LocationItem["id"]) => void;
   onBook: (locationId: LocationItem["id"]) => void;
@@ -17,6 +18,7 @@ interface PoznanMapProps {
 
 export function PoznanMap({
   locale,
+  locations = LOCATIONS,
   activeId,
   onSelect,
   onBook,
@@ -25,7 +27,7 @@ export function PoznanMap({
   bookLabel,
   directionsLabel,
 }: PoznanMapProps) {
-  const activeLocation = LOCATIONS.find((loc) => loc.id === activeId) ?? LOCATIONS[0];
+  const activeLocation = locations.find((loc) => loc.id === activeId) ?? locations[0];
 
   return (
     <div className={styles.mapShell}>
@@ -38,7 +40,7 @@ export function PoznanMap({
         <svg
           viewBox="0 0 100 72"
           className={styles.mapSvg}
-          role="img"
+          role="group"
           aria-label={
             locale === "pl"
               ? "Schematyczna mapa trzech lokalizacji SIMPLE w Poznaniu"
@@ -100,7 +102,7 @@ export function PoznanMap({
           </text>
 
           {/* Interactive location pins */}
-          {LOCATIONS.map((loc) => {
+          {locations.map((loc) => {
             const isActive = loc.id === activeLocation.id;
             return (
               <g
@@ -152,7 +154,7 @@ export function PoznanMap({
 
       <aside className={styles.mapPanel} aria-live="polite">
         <div className={styles.mapBranchSwitcher}>
-          {LOCATIONS.map((loc) => (
+          {locations.map((loc) => (
             <button
               key={loc.id}
               type="button"

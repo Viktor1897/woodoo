@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COPY, LOCATIONS } from "@/data/simple";
+import { COPY, LOCATIONS, SOCIAL_LINKS } from "@/data/simple";
 import { Button } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import styles from "./site-chrome.module.css";
@@ -177,6 +177,9 @@ export function SiteHeader() {
               </div>
 
               <div className={styles.branchesList}>
+                {filteredBranches.length === 0 ? (
+                  <p role="status">{t.branches.noResults}</p>
+                ) : null}
                 {filteredBranches.map((loc) => (
                   <Link
                     key={loc.id}
@@ -256,7 +259,7 @@ export function SiteHeader() {
             <Link href="/" className={styles.mobileNavLink}>
               home
             </Link>
-            <Link href="/locations/bukowska" className={styles.mobileNavLink}>
+            <Link href="/#locations" className={styles.mobileNavLink}>
               {t.nav.branches} (01–03)
             </Link>
             <Link href="/certificate" className={styles.mobileNavLink}>
@@ -288,10 +291,10 @@ export function SiteHeader() {
             </Button>
             <p className={styles.mobileHours}>{t.footer.hours}</p>
             <div className={styles.mobileSocials}>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
                 instagram
               </a>
-              <a href="https://booksy.com/pl-pl/" target="_blank" rel="noopener noreferrer">
+              <a href={SOCIAL_LINKS.booksy} target="_blank" rel="noopener noreferrer">
                 booksy
               </a>
             </div>

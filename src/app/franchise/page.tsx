@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FRANCHISE_TIERS } from "@/data/simple";
-import { Button, Heading } from "@/components/ui";
+import { FRANCHISE_TIERS, mailtoHref } from "@/data/simple";
+import { ButtonLink, Heading } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -18,7 +18,7 @@ const OPENING_STEPS = [
 ];
 
 export default function FranchisePage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const [tierId, setTierId] = useState(FRANCHISE_TIERS[0].id);
   const [chairs, setChairs] = useState(7);
   const [occupancy, setOccupancy] = useState(72);
@@ -28,7 +28,7 @@ export default function FranchisePage() {
   const activeTier = FRANCHISE_TIERS.find((t) => t.id === tierId) ?? FRANCHISE_TIERS[0];
 
   const monthlyRevenue = Math.round(chairs * 24 * 10 * (occupancy / 100) * 105);
-  const monthlyProfit = Math.max(12000, Math.round(monthlyRevenue * 0.34 - rent));
+  const monthlyProfit = Math.round(monthlyRevenue * 0.34 - rent);
 
   return (
     <div className={styles.page}>
@@ -144,6 +144,7 @@ export default function FranchisePage() {
                     </div>
                     <input
                       type="range"
+                      aria-label={isPl ? "Liczba stanowisk" : "Barber chairs"}
                       min={4}
                       max={12}
                       value={chairs}
@@ -159,6 +160,7 @@ export default function FranchisePage() {
                     </div>
                     <input
                       type="range"
+                      aria-label={isPl ? "Obłożenie kalendarza" : "Occupancy rate"}
                       min={45}
                       max={95}
                       value={occupancy}
@@ -174,6 +176,7 @@ export default function FranchisePage() {
                     </div>
                     <input
                       type="range"
+                      aria-label={isPl ? "Czynsz miesięczny" : "Monthly rent"}
                       min={5000}
                       max={20000}
                       step={500}
@@ -193,9 +196,12 @@ export default function FranchisePage() {
                     <p className={styles.eyebrow}>{isPl ? "SZACOWANY ZYSK NETTO / MSC" : "EST. MONTHLY NET PROFIT"}</p>
                     <p className={styles.roiBigNum}>{monthlyProfit.toLocaleString("pl-PL")} PLN</p>
                   </div>
-                  <Button bracketed onClick={() => openBooking()}>
+                  <ButtonLink
+                    bracketed
+                    href={mailtoHref(isPl ? "Franczyza SIMPLE" : "SIMPLE franchise")}
+                  >
                     {isPl ? "Otrzymaj prezentację" : "Request pitch deck"}
-                  </Button>
+                  </ButtonLink>
                 </div>
               </div>
             </div>

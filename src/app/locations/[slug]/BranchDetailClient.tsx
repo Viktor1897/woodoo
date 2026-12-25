@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { BARBERS, COPY, type LocationItem } from "@/data/simple";
 import { Button, Heading } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
@@ -13,6 +14,7 @@ import styles from "@/components/subpages.module.css";
 
 export function BranchDetailClient({ location }: { location: LocationItem }) {
   const { locale, openBooking } = useSimpleContext();
+  const [activeMapBranch, setActiveMapBranch] = useState(location.id);
   const isPl = locale === "pl";
   const t = COPY[locale];
   const branchBarbers = BARBERS.filter((b) => b.branchId === location.id);
@@ -81,7 +83,9 @@ export function BranchDetailClient({ location }: { location: LocationItem }) {
                 <h2 className={styles.cardTitle}>{location.name[locale]}</h2>
                 <p className={styles.cardText}>{location.loungeNote[locale]}</p>
                 <p className={styles.cardText}>
-                  <strong>{location.phone}</strong> · {location.hours[locale]}
+                  <a href={location.phoneHref}>
+                    <strong>{location.phone}</strong>
+                  </a> · {location.hours[locale]}
                 </p>
                 <Button
                   size="compact"
@@ -147,8 +151,8 @@ export function BranchDetailClient({ location }: { location: LocationItem }) {
             <div className={expStyles.sectionInner} style={{ paddingInline: 0 }}>
               <PoznanMap
                 locale={locale}
-                activeId={location.id}
-                onSelect={() => {}}
+                activeId={activeMapBranch}
+                onSelect={setActiveMapBranch}
                 onBook={(branchId) => openBooking({ branchId })}
                 hint={t.branches.mapHint}
                 riverLabel={t.branches.river}
