@@ -12,36 +12,34 @@ import styles from "@/components/subpages.module.css";
 const TEXT = {
   pl: {
     title: "Kariera",
-    lead: "Szukamy ludzi do wszystkich trzech salonów w\u00a0Poznaniu: Bukowska, Marcelin i\u00a0Katowicka.",
+    lead: "Szukamy barberów i\u00a0administratorów do salonów SIMPLE w\u00a0Poznaniu.",
     cta: "Wyślij CV",
     imageAlt: "Barber z zespołu SIMPLE",
     roles: "Oferty pracy",
     details: "Zobacz ofertę",
-    apply: "Aplikuj",
     why: "Jak się u\u00a0nas pracuje",
     whyImageAlt: "Nożyczki, grzebień i brzytwa na kamiennym blacie",
     whyItems: [
-      { figure: "01", title: "Szkolenia i\u00a0jasna ścieżka awansu" },
-      { figure: "02", title: "Wypłata zawsze w\u00a0terminie" },
-      { figure: "03", title: "Wygodne, dobrze wyposażone stanowisko" },
-      { figure: "04", title: "Zgrany, życzliwy zespół" },
+      { figure: "01", title: "Życzliwe i\u00a0wyrozumiałe kierownictwo" },
+      { figure: "02", title: "Wesoły zespół bez snobizmu" },
+      { figure: "03", title: "Integracje i\u00a0imprezy firmowe" },
+      { figure: "04", title: "Pomoc w\u00a0legalizacji dla obcokrajowców" },
     ],
   },
   en: {
     title: "Careers",
-    lead: "We are hiring for all three barbershops in Poznań: Bukowska, Marcelin and Katowicka.",
+    lead: "We are hiring barbers and administrators for the SIMPLE barbershops in Poznań.",
     cta: "Send your CV",
     imageAlt: "A barber from the SIMPLE team",
     roles: "Open roles",
     details: "See the role",
-    apply: "Apply",
     why: "What it is like to work here",
     whyImageAlt: "Scissors, comb and razor on a stone counter",
     whyItems: [
-      { figure: "01", title: "Training and a clear path to promotion" },
-      { figure: "02", title: "Pay that always arrives on time" },
-      { figure: "03", title: "A comfortable, well-equipped station" },
-      { figure: "04", title: "A friendly, close-knit team" },
+      { figure: "01", title: "Kind and understanding management" },
+      { figure: "02", title: "A cheerful team without snobbery" },
+      { figure: "03", title: "Team building and company events" },
+      { figure: "04", title: "Help with legalisation for foreigners" },
     ],
   },
 };
@@ -77,21 +75,15 @@ export default function VacanciesPage() {
           <ul className={styles.roles}>
             {VACANCY_ROLES.map((role) => (
               <li key={role.id} className={styles.role}>
+                <Heading as="h3" size="title">
+                  {role.title[locale]}
+                </Heading>
                 <div>
-                  <Heading as="h3" size="title">
-                    {role.title[locale]}
-                  </Heading>
-                  <p className={styles.muted}>{role.branch[locale]}</p>
-                </div>
-                <div>
-                  <p className={styles.pay}>{role.comp[locale]}</p>
+                  <p className={styles.pay}>{role.pay[locale]}</p>
                   <p>{role.summary[locale]}</p>
                 </div>
-                <ButtonLink
-                  variant="dark"
-                  href={role.slug ?? mailtoHref(`CV: ${role.title[locale]}`)}
-                >
-                  {role.slug ? t.details : t.apply}
+                <ButtonLink variant="dark" href={`/vacancies/${role.id}`}>
+                  {t.details}
                 </ButtonLink>
               </li>
             ))}

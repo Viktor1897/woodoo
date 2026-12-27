@@ -29,7 +29,7 @@ export function SimpleExperience() {
                 alt={t.hero.imageAlt}
                 fill
                 preload
-                sizes="100vw"
+                sizes="(min-width: 1520px) 1520px, 100vw"
               />
             </div>
           </div>

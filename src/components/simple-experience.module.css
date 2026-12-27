@@ -4,7 +4,7 @@
 
 .shot {
   position: relative;
-  block-size: min(43vw, 45rem);
+  block-size: 43vw;
   overflow: hidden;
 }
 
@@ -45,6 +45,17 @@
 
 .sectionTitle {
   margin-block-end: var(--space-10);
+}
+
+/* On wide screens the photo stops growing one gutter outside the content,
+   so the menu lying on it does not touch its edges */
+@media (min-width: 1520px) {
+  .shot {
+    --shot-width: calc(var(--container-width) + 2 * var(--container-gutter));
+    inline-size: var(--shot-width);
+    block-size: calc(var(--shot-width) * 0.43);
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 900px) {

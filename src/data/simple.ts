@@ -516,41 +516,132 @@ export const ACADEMY_COURSES = [
   },
 ] as const;
 
-export const VACANCY_ROLES = [
+export interface VacancyRole {
+  id: "barber" | "administrator";
+  title: Localized;
+  pay: Localized;
+  summary: Localized;
+  image: string;
+  imagePosition?: string;
+  imageAlt: Localized;
+  benefits: Record<Locale, string[]>;
+  requirements: Record<Locale, string[]>;
+}
+
+export const VACANCY_ROLES: VacancyRole[] = [
   {
     id: "barber",
-    slug: "/vacancies/barber",
-    title: { pl: "Barber / Top Barber", en: "Barber / Top Barber" },
-    branch: { pl: "Bukowska, Marcelin, Katowicka", en: "Bukowska, Marcelin, Katowicka" },
-    comp: { pl: "50% + napiwki", en: "50% + tips" },
+    title: { pl: "Barber", en: "Barber" },
+    pay: { pl: "Stabilne zarobki od 5 000 PLN", en: "Stable pay from PLN 5,000" },
     summary: {
-      pl: "Dla osób z co najmniej rocznym doświadczeniem przy fotelu i dla absolwentów SIMPLE Academy.",
-      en: "For barbers with at least a year behind the chair and for SIMPLE Academy graduates.",
+      pl: "Cotygodniowe wypłaty, regularne szkolenia i\u00a0wsparcie mentora.",
+      en: "Weekly pay, regular training and a mentor by your side.",
+    },
+    image: "/assets/images/editorial/barber-1.jpg",
+    imagePosition: "50% 20%",
+    imageAlt: { pl: "Barber z zespołu SIMPLE", en: "A barber from the SIMPLE team" },
+    benefits: {
+      pl: [
+        "Stabilne zarobki od 5 000 PLN",
+        "Cotygodniowe wypłaty",
+        "Życzliwe i\u00a0wyrozumiałe kierownictwo",
+        "Rozwój zawodowy i\u00a0osobisty",
+        "Regularne szkolenia i\u00a0wsparcie mentora",
+        "Wesoły zespół bez snobizmu",
+        "Integracje, imprezy firmowe i\u00a0silne środowisko zawodowe",
+        "Pomoc w\u00a0legalizacji dla obcokrajowców",
+      ],
+      en: [
+        "Stable pay from PLN 5,000",
+        "Weekly pay",
+        "Kind and understanding management",
+        "Career and personal growth",
+        "Regular training and mentoring",
+        "A cheerful team without snobbery",
+        "Team building, company events and a strong professional community",
+        "Help with legalisation for foreigners",
+      ],
+    },
+    requirements: {
+      pl: [
+        "Szanujesz i\u00a0doceniasz współpracowników",
+        "Lubisz ludzi",
+        "Bierzesz odpowiedzialność za swoją pracę",
+        "Codziennie przekraczasz własne oczekiwania",
+        "Stawiasz dyscyplinę na pierwszym miejscu",
+        "Dbasz o\u00a0klientów",
+        "Chcesz rozwijać się zawodowo",
+      ],
+      en: [
+        "You respect and value your colleagues",
+        "You like people",
+        "You take responsibility for your work",
+        "You exceed your own expectations every day",
+        "You put discipline first",
+        "You take care of clients",
+        "You want to grow professionally",
+      ],
     },
   },
   {
     id: "administrator",
-    slug: null,
-    title: { pl: "Recepcja salonu", en: "Front desk" },
-    branch: { pl: "Bukowska 78, Katowicka 55B", en: "Bukowska 78, Katowicka 55B" },
-    comp: { pl: "5 200–6 400 PLN netto", en: "PLN 5,200–6,400 net" },
+    title: { pl: "Administrator", en: "Administrator" },
+    pay: { pl: "Stabilne zarobki od 4 000 PLN", en: "Stable pay from PLN 4,000" },
     summary: {
-      pl: "Prowadzenie kalendarza Booksy, witanie gości, parzenie kawy i dbanie o porządek w salonie.",
-      en: "Running the Booksy calendar, welcoming guests, making coffee and keeping the barbershop tidy.",
+      pl: "Regularne wypłaty, elastyczny grafik i\u00a0karta MultiSport.",
+      en: "Regular pay, flexible hours and a MultiSport card.",
+    },
+    image: "/assets/images/editorial/gallery-interior.jpg",
+    imageAlt: {
+      pl: "Wnętrze salonu: fotele barberskie przy betonowej ścianie",
+      en: "Barbershop interior: barber chairs by a concrete wall",
+    },
+    benefits: {
+      pl: [
+        "Stabilne zarobki od 4 000 PLN",
+        "Regularne wypłaty",
+        "Życzliwe i\u00a0wyrozumiałe kierownictwo",
+        "Wesoły zespół bez snobizmu",
+        "Integracje i\u00a0imprezy firmowe",
+        "Pomoc w\u00a0legalizacji dla obcokrajowców",
+        "Karta MultiSport",
+        "Elastyczny grafik pracy",
+      ],
+      en: [
+        "Stable pay from PLN 4,000",
+        "Regular pay",
+        "Kind and understanding management",
+        "A cheerful team without snobbery",
+        "Team building and company events",
+        "Help with legalisation for foreigners",
+        "MultiSport card",
+        "Flexible working hours",
+      ],
+    },
+    requirements: {
+      pl: [
+        "Lubisz ludzi",
+        "Szanujesz i\u00a0doceniasz współpracowników",
+        "Nie marudzisz z\u00a0byle powodu",
+        "Bierzesz odpowiedzialność za swoją pracę",
+        "Codziennie przekraczasz własne oczekiwania",
+        "Stawiasz dyscyplinę na pierwszym miejscu",
+        "Dbasz o\u00a0klientów",
+        "Chcesz rozwijać się zawodowo",
+      ],
+      en: [
+        "You like people",
+        "You respect and value your colleagues",
+        "You don't complain over little things",
+        "You take responsibility for your work",
+        "You exceed your own expectations every day",
+        "You put discipline first",
+        "You take care of clients",
+        "You want to grow professionally",
+      ],
     },
   },
-  {
-    id: "manager",
-    slug: null,
-    title: { pl: "Manager salonu", en: "Barbershop manager" },
-    branch: { pl: "Poznań", en: "Poznań" },
-    comp: { pl: "Podstawa + % od obrotu", en: "Base + % of revenue" },
-    summary: {
-      pl: "Prowadzenie zespołu 8–12 osób, jakość usług, rekrutacja i wyniki salonu.",
-      en: "Leading a team of 8–12 people, service quality, hiring and the barbershop's results.",
-    },
-  },
-] as const;
+];
 
 export const COPY = {
   pl: {
