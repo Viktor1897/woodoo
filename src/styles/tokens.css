@@ -37,7 +37,7 @@
   --text-lead: 1.125rem;
   --text-title: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
   --text-section: clamp(2.5rem, 5.2vw, 4.75rem);
-  --text-display: clamp(2.625rem, 5.7vw, 6rem);
+  --text-display: clamp(min(2.625rem, 11vw), 5.7vw, 6rem);
   --text-name: clamp(2rem, 3.3vw, 3.125rem);
   --text-figure: clamp(1.875rem, 4.2vw, 3.75rem);
   --weight-regular: 400;

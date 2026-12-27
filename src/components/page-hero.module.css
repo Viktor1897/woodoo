@@ -55,15 +55,17 @@
   }
 }
 
-@media (max-width: 900px) {
+/* Tablets keep two columns: stacked, the photo would turn into a thin strip */
+@media (max-width: 640px) {
   .frame {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .photo {
     order: -1;
+    inline-size: 100%;
     min-block-size: 0;
-    block-size: 18.75rem;
+    aspect-ratio: 5 / 4;
   }
 
   .body {

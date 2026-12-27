@@ -47,7 +47,7 @@ export function PageHero({
             src={image.src}
             alt={image.alt}
             fill
-            sizes="(max-width: 900px) 100vw, (min-width: 1520px) 600px, 42vw"
+            sizes="(max-width: 640px) 100vw, (min-width: 1520px) 600px, 42vw"
             preload={as === "h1"}
             style={{ objectPosition: image.position }}
           />

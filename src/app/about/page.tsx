@@ -14,7 +14,7 @@ const TEXT = {
   pl: {
     title: "O nas",
     lead: "Trzy salony w\u00a0Poznaniu i\u00a0własna akademia barberska. W\u00a0branży jesteśmy od 2016 roku.",
-    imageAlt: "Szyld SIMPLE nad wejściem do salonu",
+    imageAlt: "Neon SIMPLE nad zieloną ścianą w\u00a0salonie",
     facts: "SIMPLE w\u00a0liczbach",
     factItems: [
       { figure: "3", title: "Salony w\u00a0Poznaniu", text: "Bukowska 78, Świerzawska 4, Katowicka 55B" },
@@ -35,7 +35,7 @@ const TEXT = {
   en: {
     title: "About us",
     lead: "Three barbershops in Poznań and our own barber academy. We have been in the trade since 2016.",
-    imageAlt: "The SIMPLE sign above the barbershop entrance",
+    imageAlt: "The SIMPLE neon sign above a green wall in the barbershop",
     facts: "SIMPLE in numbers",
     factItems: [
       { figure: "3", title: "Barbershops in Poznań", text: "Bukowska 78, Świerzawska 4, Katowicka 55B" },
@@ -73,8 +73,9 @@ export default function AboutPage() {
             </Button>
           }
           image={{
-            src: "/assets/images/photos/storefront-sign.jpg",
+            src: "/assets/images/photos/neon-sign.jpg",
             alt: t.imageAlt,
+            position: "50% 12%",
           }}
         />
 

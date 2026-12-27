@@ -462,9 +462,12 @@ export const VACANCY_ROLES: VacancyRole[] = [
       pl: "Cotygodniowe wypłaty, regularne szkolenia i\u00a0wsparcie mentora.",
       en: "Weekly pay, regular training and a mentor by your side.",
     },
-    image: "/assets/images/photos/team-wladek.jpg",
-    imagePosition: "50% 25%",
-    imageAlt: { pl: "Władek, barber w SIMPLE", en: "Władek, a barber at SIMPLE" },
+    image: "/assets/images/photos/academy-class.jpg",
+    imagePosition: "60% 30%",
+    imageAlt: {
+      pl: "Dwóch barberów przy pracy: jeden strzyże maszynką, drugi się przygląda",
+      en: "Two barbers at work: one is cutting with clippers while the other watches",
+    },
     benefits: {
       pl: [
         "Stabilne zarobki od 5 000 PLN",
