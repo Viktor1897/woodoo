@@ -45,11 +45,6 @@ export function SiteFooter() {
           </div>
 
           <Wordmark className={styles.wordmark} aria-hidden="true" />
-
-          <div className={styles.legal}>
-            <Link href="/about">{t.footer.terms}</Link>
-            <Link href="/about">{t.footer.privacy}</Link>
-          </div>
         </Container>
       </footer>
       <FloatingBar />

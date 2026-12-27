@@ -645,8 +645,6 @@ export const COPY = {
       contact: "Kontakt",
       hours: "codziennie 09:00–21:00",
       follow: "Obserwuj",
-      terms: "regulamin",
-      privacy: "polityka prywatności",
     },
     booking: {
       title: "Wybierz salon",
@@ -730,8 +728,6 @@ export const COPY = {
       contact: "Contact",
       hours: "daily 09:00–21:00",
       follow: "Follow us",
-      terms: "terms",
-      privacy: "privacy policy",
     },
     booking: {
       title: "Choose a barbershop",

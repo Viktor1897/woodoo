@@ -52,13 +52,6 @@
   line-height: 0.8;
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) 1.75rem;
-  font-size: 0.875rem;
-}
-
 @media (max-width: 900px) {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
