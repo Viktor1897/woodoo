@@ -13,7 +13,7 @@ import styles from "@/components/subpages.module.css";
 const TEXT = {
   pl: {
     lead: "Uczymy barberów przy Katowickiej 55B w\u00a0Poznaniu. Dużo praktyki na modelach i\u00a0grupy do 3 osób.",
-    cta: "Zapisz się na kurs",
+    cta: "Przejdź na stronę akademii",
     courses: "Kursy",
     duration: "Czas trwania",
     group: "Grupa",
@@ -47,7 +47,7 @@ const TEXT = {
   },
   en: {
     lead: "We train barbers at Katowicka 55B in Poznań. Plenty of practice on live models and groups of up to 3.",
-    cta: "Apply for a course",
+    cta: "Visit the academy website",
     courses: "Courses",
     duration: "Duration",
     group: "Group",
