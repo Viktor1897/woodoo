@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { BASE_PATH } from "@/lib/base-path";
 import { BASE_OPEN_GRAPH } from "@/lib/metadata";
 import "./globals.css";
 
@@ -35,12 +36,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/assets/images/favicons/icon.svg", type: "image/svg+xml" },
+      { url: `${BASE_PATH}/favicon.ico` },
+      { url: `${BASE_PATH}/assets/images/favicons/icon.svg`, type: "image/svg+xml" },
     ],
-    apple: "/assets/images/favicons/apple.png",
+    apple: `${BASE_PATH}/assets/images/favicons/apple.png`,
   },
-  manifest: "/manifest.webmanifest",
+  manifest: `${BASE_PATH}/manifest.webmanifest`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

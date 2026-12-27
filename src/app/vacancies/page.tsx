@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { VACANCY_ROLES, mailtoHref } from "@/data/simple";
 import { ButtonLink, Heading, RuledList, Section } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteImage } from "@/components/SiteImage";
 import styles from "@/components/subpages.module.css";
 
 const TEXT = {
@@ -14,11 +14,11 @@ const TEXT = {
     title: "Kariera",
     lead: "Szukamy barberów i\u00a0administratorów do salonów SIMPLE w\u00a0Poznaniu.",
     cta: "Wyślij CV",
-    imageAlt: "Barber z zespołu SIMPLE",
+    imageAlt: "Barber strzyże klienta, obok drugi gość z\u00a0ciepłym ręcznikiem na twarzy",
     roles: "Oferty pracy",
     details: "Zobacz ofertę",
     why: "Jak się u\u00a0nas pracuje",
-    whyImageAlt: "Nożyczki, grzebień i brzytwa na kamiennym blacie",
+    whyImageAlt: "Szyld SIMPLE nad wejściem do salonu",
     whyItems: [
       { figure: "01", title: "Życzliwe i\u00a0wyrozumiałe kierownictwo" },
       { figure: "02", title: "Wesoły zespół bez snobizmu" },
@@ -30,11 +30,11 @@ const TEXT = {
     title: "Careers",
     lead: "We are hiring barbers and administrators for the SIMPLE barbershops in Poznań.",
     cta: "Send your CV",
-    imageAlt: "A barber from the SIMPLE team",
+    imageAlt: "A barber cutting hair while another guest relaxes under a hot towel",
     roles: "Open roles",
     details: "See the role",
     why: "What it is like to work here",
-    whyImageAlt: "Scissors, comb and razor on a stone counter",
+    whyImageAlt: "The SIMPLE sign above the barbershop entrance",
     whyItems: [
       { figure: "01", title: "Kind and understanding management" },
       { figure: "02", title: "A cheerful team without snobbery" },
@@ -62,9 +62,9 @@ export default function VacanciesPage() {
             </ButtonLink>
           }
           image={{
-            src: "/assets/images/editorial/barber-2.jpg",
+            src: "/assets/images/photos/hot-towel.jpg",
             alt: t.imageAlt,
-            position: "50% 20%",
+            position: "50% 45%",
           }}
         />
 
@@ -93,8 +93,8 @@ export default function VacanciesPage() {
         <Section tone="muted" aria-labelledby="why-heading">
           <div className={styles.split}>
             <div className={styles.photo}>
-              <Image
-                src="/assets/images/editorial/gallery-tools.jpg"
+              <SiteImage
+                src="/assets/images/photos/storefront-sign.jpg"
                 alt={t.whyImageAlt}
                 fill
                 sizes="(max-width: 900px) 100vw, 50vw"

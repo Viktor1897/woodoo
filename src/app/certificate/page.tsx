@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { COPY, GIFT_AMOUNTS, LOCATIONS, mailtoHref } from "@/data/simple";
 import {
@@ -18,6 +17,7 @@ import { ModalDialog } from "@/components/ModalDialog";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteImage } from "@/components/SiteImage";
 import styles from "./certificate.module.css";
 
 const THEMES = [
@@ -101,9 +101,9 @@ const TEXT = {
 
 type Format = "digital" | "physical";
 
-const FORMATS: { id: Format; image: string }[] = [
-  { id: "digital", image: "/assets/images/editorial/gallery-fade.jpg" },
-  { id: "physical", image: "/assets/images/editorial/gallery-tools.jpg" },
+const FORMATS: { id: Format; image: string; position?: string }[] = [
+  { id: "digital", image: "/assets/images/photos/neon-sign.jpg", position: "50% 12%" },
+  { id: "physical", image: "/assets/images/photos/storefront-sign.jpg" },
 ];
 
 export default function CertificatePage() {
@@ -173,12 +173,13 @@ export default function CertificatePage() {
                 onClick={() => openBuilder(item.id)}
               >
                 <span className={styles.formatPhoto}>
-                  <Image
+                  <SiteImage
                     src={item.image}
                     alt=""
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
                     preload={item.id === "digital"}
+                    style={{ objectPosition: item.position }}
                   />
                 </span>
                 <span className={styles.formatName}>{t.formats[item.id]}</span>

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { COPY, PROMOS } from "@/data/simple";
 import { Button, ButtonLink, Container, Heading, RuledList, Section } from "@/components/ui";
 import { GiftSection } from "./GiftSection";
@@ -10,6 +9,7 @@ import { SalonsSection } from "./SalonsSection";
 import { ServicesSection } from "./ServicesSection";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { SiteImage } from "./SiteImage";
 import styles from "./simple-experience.module.css";
 
 export function SimpleExperience() {
@@ -24,7 +24,7 @@ export function SimpleExperience() {
         <section className={styles.hero} data-theme="dark" aria-labelledby="hero-heading">
           <div className={styles.shot}>
             <div className={styles.shotFrame}>
-              <Image
+              <SiteImage
                 src="/assets/images/background.jpg"
                 alt={t.hero.imageAlt}
                 fill
@@ -82,9 +82,9 @@ export function SimpleExperience() {
             </ButtonLink>
           }
           image={{
-            src: "/assets/images/editorial/academy-session.jpg",
+            src: "/assets/images/photos/academy-class.jpg",
             alt: t.academy.imageAlt,
-            position: "62% 50%",
+            position: "50% 30%",
           }}
         />
       </main>

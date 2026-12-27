@@ -7,6 +7,11 @@ to start the development server. Run `npm run lint`, `npm run typecheck`, and
 `npm run build` to verify the site. The production build writes static files to
 `out/`.
 
+Every push to `poc_beton` is checked, built and published to GitHub Pages by
+`.github/workflows/deploy-pages.yml`. The site is served from a folder there, so
+the workflow sets `NEXT_PUBLIC_BASE_PATH`. Use `SiteImage` instead of
+`next/image`: it adds that folder to image paths.
+
 The homepage lives in `src/app/page.tsx`. Site metadata lives in
 `src/app/layout.tsx`. The original favicon set, manifest, and social preview
 image keep their public URLs. Additional original photos can be recovered from

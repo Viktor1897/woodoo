@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui";
+import { SiteImage } from "./SiteImage";
 import styles from "./page-hero.module.css";
 
 type PageHeroProps = {
@@ -43,7 +43,7 @@ export function PageHero({
           </div>
         </div>
         <div className={styles.photo}>
-          <Image
+          <SiteImage
             src={image.src}
             alt={image.alt}
             fill

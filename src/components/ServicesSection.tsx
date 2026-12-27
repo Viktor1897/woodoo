@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import {
   COPY,
@@ -11,6 +10,7 @@ import {
 } from "@/data/simple";
 import { Heading, Section } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
+import { SiteImage } from "./SiteImage";
 import styles from "./services-section.module.css";
 
 const LEVELS: { id: BarberLevel; name: string }[] = [
@@ -43,7 +43,7 @@ export function ServicesSection() {
           >
             <span className={styles.index}>{tab.index}</span>
             <span className={styles.picture}>
-              <Image
+              <SiteImage
                 src={tab.image}
                 alt=""
                 fill

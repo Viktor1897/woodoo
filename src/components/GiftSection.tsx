@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { COPY, GIFT_AMOUNTS, mailtoHref } from "@/data/simple";
 import {
@@ -13,6 +12,7 @@ import {
   Wordmark,
 } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
+import { SiteImage } from "./SiteImage";
 import styles from "./gift-section.module.css";
 
 export function GiftSection() {
@@ -31,11 +31,12 @@ export function GiftSection() {
             <Wordmark />
           </div>
           <div className={styles.front}>
-            <Image
-              src="/assets/images/editorial/gallery-tools.jpg"
+            <SiteImage
+              src="/assets/images/photos/neon-sign.jpg"
               alt=""
               fill
               sizes="(max-width: 900px) 76vw, 430px"
+              style={{ objectPosition: "50% 10%" }}
             />
             <div className={styles.strip}>
               <Wordmark />

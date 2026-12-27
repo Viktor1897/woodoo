@@ -1,28 +1,26 @@
 "use client";
 
-import Image from "next/image";
-import { BARBERS, COPY, type LocationItem } from "@/data/simple";
+import { COPY, type LocationItem } from "@/data/simple";
 import { ButtonLink, Heading, Section } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { PageHero } from "@/components/PageHero";
-import { People } from "@/components/People";
 import { SalonDetails } from "@/components/SalonDetails";
 import { SalonMap } from "@/components/SalonMap";
 import { ServicesSection } from "@/components/ServicesSection";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteImage } from "@/components/SiteImage";
 import salonStyles from "@/components/salons.module.css";
 import styles from "@/components/subpages.module.css";
 
 const TEXT = {
-  pl: { about: "O\u00a0salonie", team: "Zespół", contact: "Jak do nas trafić" },
-  en: { about: "About this barbershop", team: "The team", contact: "How to find us" },
+  pl: { about: "O\u00a0salonie", contact: "Jak do nas trafić" },
+  en: { about: "About this barbershop", contact: "How to find us" },
 };
 
 export function BranchDetailClient({ location }: { location: LocationItem }) {
   const { locale } = useSimpleContext();
   const t = TEXT[locale];
-  const team = BARBERS.filter((barber) => barber.branchId === location.id);
 
   return (
     <>
@@ -48,7 +46,11 @@ export function BranchDetailClient({ location }: { location: LocationItem }) {
               {COPY[locale].book}
             </ButtonLink>
           }
-          image={{ src: location.heroImage, alt: location.heroImageAlt[locale] }}
+          image={{
+            src: location.heroImage,
+            alt: location.heroImageAlt[locale],
+            position: location.heroPosition,
+          }}
         />
 
         <ServicesSection />
@@ -56,11 +58,12 @@ export function BranchDetailClient({ location }: { location: LocationItem }) {
         <Section aria-labelledby="about-heading">
           <div className={styles.split}>
             <div className={styles.photo}>
-              <Image
+              <SiteImage
                 src={location.loungeImage}
                 alt={location.loungeImageAlt[locale]}
                 fill
                 sizes="(max-width: 900px) 100vw, 50vw"
+                style={{ objectPosition: location.loungePosition }}
               />
             </div>
             <div className={styles.content}>
@@ -68,13 +71,6 @@ export function BranchDetailClient({ location }: { location: LocationItem }) {
               <p className={styles.lead}>{location.loungeNote[locale]}</p>
             </div>
           </div>
-        </Section>
-
-        <Section aria-labelledby="team-heading">
-          <Heading id="team-heading" className={styles.title}>
-            {t.team}
-          </Heading>
-          <People barbers={team} locale={locale} />
         </Section>
 
         <Section aria-labelledby="contact-heading">

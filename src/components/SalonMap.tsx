@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { COPY, type Locale, type LocationItem } from "@/data/simple";
+import { SiteImage } from "./SiteImage";
 import styles from "./salons.module.css";
 
 /* Positions are in percent of poznan-map.svg. "room" is how wide the map must be to fit the label. */
@@ -27,7 +27,7 @@ export function SalonMap({ locale, locations, activeId, onSelect }: SalonMapProp
   return (
     <div className={styles.map} role="group" aria-label={t.mapLabel}>
       <div className={styles.mapInner}>
-        <Image src="/assets/images/poznan-map.svg" alt="" fill sizes="60vw" />
+        <SiteImage src="/assets/images/poznan-map.svg" alt="" fill sizes="60vw" />
         {DISTRICTS.map((district) => (
           <span
             key={district.name}

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "SIMPLE Academy, kursy barberskie",
   description:
-    "Kursy barberskie w Poznaniu przy ul. Katowickiej 55B: barber od zera, skin fade broda i brzytwa. Praktyka na żywych modelach.",
+    "Kursy barberskie w Poznaniu przy ul. Katowickiej 55B: barber od zera w grupie lub indywidualnie oraz Level up dla pracujących barberów. 90% praktyki.",
   path: "/academy",
 });
 
