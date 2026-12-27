@@ -66,10 +66,8 @@ export function GiftSection() {
             <ButtonLink variant="ghost" href="/certificate">
               {t.design}
             </ButtonLink>
-            <ButtonLink variant="ghost" href="/#locations">
-              {t.visit}
-            </ButtonLink>
           </ActionGroup>
+          <p className={styles.visit}>{t.visit}</p>
         </div>
       </div>
     </Section>

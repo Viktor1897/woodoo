@@ -615,7 +615,7 @@ export const COPY = {
       order: "Zamów e-mailem",
       design: "wybierz wygląd karty",
       subject: "Karta podarunkowa",
-      visit: "albo kup w\u00a0salonie",
+      visit: "Kartę kupisz też od ręki w\u00a0każdym salonie.",
     },
     promos: { title: "Zniżki" },
     academy: {
@@ -698,7 +698,7 @@ export const COPY = {
       order: "Order by email",
       design: "choose a card design",
       subject: "Gift card",
-      visit: "or buy one in person",
+      visit: "You can also buy a card at any of our barbershops.",
     },
     promos: { title: "Discounts" },
     academy: {
