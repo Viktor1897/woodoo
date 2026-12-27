@@ -4,71 +4,151 @@ import {
   Button,
   ButtonLink,
   Card,
+  Choice,
+  ChoiceGroup,
   Eyebrow,
   Grid,
   Heading,
+  RuledList,
   Section,
+  SpecList,
+  TextField,
+  Wordmark,
 } from "@/components/ui";
 import styles from "./preview.module.css";
 
 export const metadata: Metadata = {
-  title: "Design System | SIMPLE Barbershop",
+  title: "Design system | SIMPLE Barbershop",
   robots: { index: false, follow: false },
 };
+
+const COLORS = [
+  { token: "--color-canvas", use: "Page background" },
+  { token: "--color-section-muted", use: "Discounts, cards" },
+  { token: "--color-graphite", use: "Text, buttons, dark panels" },
+  { token: "--color-text-muted", use: "Secondary text" },
+  { token: "--color-taupe", use: "Academy only" },
+  { token: "--color-accent", use: "Booking and the active map pin only" },
+];
 
 export default function DesignSystemPreview() {
   return (
     <main lang="en">
-      <Section id="start" aria-labelledby="preview-title">
+      <Section aria-labelledby="preview-title">
         <div className={styles.flow}>
-          <Eyebrow index="00">SIMPLE Barbershop · Architectural System</Eyebrow>
+          <Wordmark />
           <Heading as="h1" size="display" id="preview-title">
-            Design System
+            Design system
           </Heading>
           <p>
-            Industrial brutalist-minimalist primitives for SIMPLE Barbershop Poznań: concrete-gray
-            canvas (#F5F5F5 / #FFFFFF), architectural charcoal (#141414), warm taupe (#674E47), and
-            high-visibility safety orange (#F95D09) with 15px rounded bracketed CTAs.
+            Concrete, graphite and one orange. Archivo in two widths. Corners are 4px on controls
+            and square everywhere else.
           </p>
-          <ActionGroup>
-            <ButtonLink href="#blocks" bracketed>
-              View surfaces
-            </ButtonLink>
-            <ButtonLink href="#dark-tone" variant="secondary">
-              Dark tone
-            </ButtonLink>
-            <ButtonLink href="#actions" variant="dark">
-              Dark action
-            </ButtonLink>
-          </ActionGroup>
         </div>
       </Section>
 
-      <Section tone="muted" bordered id="blocks" aria-labelledby="blocks-title">
+      <Section id="colors" aria-labelledby="colors-title">
         <div className={styles.flow}>
-          <Eyebrow index="01">Surfaces &amp; Grid</Eyebrow>
-          <Heading id="blocks-title">Sections and architectural cards</Heading>
+          <Heading id="colors-title">Colors</Heading>
+          <Grid className={styles.colors}>
+            {COLORS.map((color) => (
+              <div key={color.token}>
+                <div className={styles.swatch} style={{ background: `var(${color.token})` }} />
+                <strong>{color.token}</strong>
+                <p>{color.use}</p>
+              </div>
+            ))}
+          </Grid>
+        </div>
+      </Section>
+
+      <Section id="type" aria-labelledby="type-title">
+        <div className={styles.flow}>
+          <Heading id="type-title">Headings</Heading>
+          <Heading as="h3" size="name">
+            Katowicka
+          </Heading>
+          <p>name: wide lettering for salons and the academy, never for sentences</p>
+          <Heading as="h3" size="title">
+            Strzyżenie męskie
+          </Heading>
+          <p>title: rows, cards and people</p>
+          <Eyebrow index="01">Grunwald / Jeżyce</Eyebrow>
+        </div>
+      </Section>
+
+      <Section tone="muted" id="actions" aria-labelledby="actions-title">
+        <div className={styles.flow}>
+          <Heading id="actions-title">Buttons and links</Heading>
+          <ActionGroup>
+            <Button bracketed popoverTarget="action-example">
+              Booking only
+            </Button>
+            <Button variant="dark" bracketed>
+              Main action
+            </Button>
+            <ButtonLink href="#colors" variant="secondary">
+              Secondary link
+            </ButtonLink>
+            <ButtonLink href="#colors" variant="ghost">
+              Text link
+            </ButtonLink>
+            <Button variant="dark" size="compact">
+              Compact
+            </Button>
+            <Button disabled>Disabled</Button>
+          </ActionGroup>
+          <div popover="auto" id="action-example" className={styles.popover}>
+            <div className={styles.flow}>
+              <p>A button performs an action, a link goes to another place.</p>
+              <Button popoverTarget="action-example" popoverTargetAction="hide" variant="dark">
+                Close
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="controls" aria-labelledby="controls-title">
+        <div className={styles.flow}>
+          <Heading id="controls-title">Choices and fields</Heading>
+          <ChoiceGroup aria-label="Amount">
+            <Choice selected={false}>150</Choice>
+            <Choice selected>250</Choice>
+            <Choice selected={false}>350</Choice>
+          </ChoiceGroup>
+          <TextField label="Recipient's name" name="example" className={styles.field} />
+        </div>
+      </Section>
+
+      <Section id="lists" aria-labelledby="lists-title">
+        <div className={styles.flow}>
+          <Heading id="lists-title">Lists and cards</Heading>
+          <RuledList
+            items={[
+              { figure: "−20%", title: "First visit", text: "For new guests" },
+              { figure: "−15%", title: "Students", text: "Mon–Thu 09:00–15:00" },
+            ]}
+          />
+          <RuledList
+            size="compact"
+            items={[
+              { figure: "01", title: "Flexible shifts" },
+              { figure: "02", title: "Free parking" },
+            ]}
+          />
           <Grid>
             <Card>
-              <Eyebrow index="01">Services</Eyebrow>
               <Heading as="h3" size="title">
-                Pricing tiers
+                Card with facts
               </Heading>
-              <p>Hairline-bordered tabular layout for Barber, Top Barber, and Premium Barber.</p>
-            </Card>
-            <Card>
-              <Eyebrow index="02">Locations</Eyebrow>
-              <Heading as="h3" size="title">
-                Three studios
-              </Heading>
-              <p>Bukowska 78, Świerzawska 4 (Marcelin), and Katowicka 55B (Academy).</p>
-            </Card>
-            <Card>
-              <Eyebrow index="03">Team</Eyebrow>
-              <Heading as="h3" size="title">
-                Editorial portraits
-              </Heading>
-              <p>Sharp 0px frames with direct booking triggers and zero drop shadows.</p>
+              <SpecList
+                items={[
+                  { term: "Phone", value: "786 677 659" },
+                  { term: "Hours", value: "09:00–21:00" },
+                ]}
+              />
+              <Button variant="dark">Action</Button>
             </Card>
           </Grid>
         </div>
@@ -76,44 +156,25 @@ export default function DesignSystemPreview() {
 
       <Section tone="dark" id="dark-tone" aria-labelledby="dark-title">
         <div className={styles.flow}>
-          <Eyebrow index="02">Dark Anchor Tone · #141414</Eyebrow>
-          <Heading id="dark-title">Architectural charcoal</Heading>
-          <p>
-            Used for dark contrast sections and overlays. Hairline borders switch automatically to
-            #2E2E2E.
-          </p>
+          <Heading id="dark-title">Dark tone</Heading>
+          <p>data-theme=&quot;dark&quot; switches the semantic colors for everything inside.</p>
           <ActionGroup>
-            <Button bracketed>Book Online</Button>
-            <ButtonLink href="#actions" variant="secondary">
-              Secondary on dark
-            </ButtonLink>
+            <Button bracketed>Booking only</Button>
+            <Button variant="secondary">Secondary</Button>
           </ActionGroup>
+          <SpecList items={[{ term: "Phone", value: "786 677 659" }]} />
         </div>
       </Section>
 
-      <Section bordered id="actions" aria-labelledby="actions-title">
+      <Section tone="academy" id="academy-tone" aria-labelledby="academy-title">
         <div className={styles.flow}>
-          <Eyebrow index="03">Interactive Controls</Eyebrow>
-          <Heading id="actions-title">Buttons and links</Heading>
+          <Heading id="academy-title">Academy tone</Heading>
+          <p>For SIMPLE Academy blocks only.</p>
           <ActionGroup>
-            <Button popoverTarget="action-example">Primary CTA</Button>
-            <ButtonLink href="#start" variant="secondary">
-              Secondary link
-            </ButtonLink>
-            <Button variant="dark">Pine green</Button>
-            <ButtonLink href="#start" variant="ghost">
-              Ghost link
-            </ButtonLink>
-            <Button disabled>Disabled</Button>
+            <Button variant="secondary" bracketed>
+              See courses
+            </Button>
           </ActionGroup>
-          <div popover="auto" id="action-example" className={styles.popover}>
-            <div className={styles.flow}>
-              <p>A button performs an action, while a link navigates to another destination.</p>
-              <Button popoverTarget="action-example" popoverTargetAction="hide" variant="secondary">
-                Close
-              </Button>
-            </div>
-          </div>
         </div>
       </Section>
     </main>

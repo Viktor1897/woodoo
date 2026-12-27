@@ -1,82 +1,121 @@
 :root {
-  /* Core Neutral Palette — Betone Concrete & Pure White */
+  /* Concrete, white and graphite */
   --color-canvas: #f5f5f5;
   --color-section-muted: #ebebeb;
-  --color-surface: #ffffff;
-  --color-glass: rgba(244, 244, 244, 0.62);
-  --color-glass-header: rgba(255, 255, 255, 0.6);
-  --color-text: #000000;
-  --color-text-body: #333333;
-  --color-text-muted: #646464;
-  --color-text-subtle: #535353;
-  --color-text-faint: #8b8b8b;
-  --color-border: #e3e3e3;
-  --color-border-strong: #000000;
+  --color-surface: #ebebeb;
+  --color-text: #141414;
+  --color-text-muted: #535353;
+  --color-border: #c9c9c9;
+  --color-border-strong: #141414;
+  --color-map: #dfdfdc;
+  --color-glass: rgba(235, 235, 235, 0.8);
+  --color-glass-border: rgba(20, 20, 20, 0.16);
+  --color-backdrop: rgba(20, 20, 20, 0.6);
 
-  /* Brand Anchors — Architectural Charcoal & Warm Taupe Strip */
-  --color-brand-dark: #141414;
-  --color-brand-dark-hover: #242424;
+  /* Fixed brand colors, the same in every theme */
+  --color-graphite: #141414;
+  --color-graphite-soft: #464646;
+  --color-white: #ffffff;
+  /* Academy only */
   --color-taupe: #674e47;
-  --color-text-on-dark: #ffffff;
-  --color-text-muted-on-dark: #b8b8b8;
-  --color-border-dark: #2e2e2e;
-
-  /* Surgical Accent — High-Visibility Safety Orange */
+  /* Booking actions and the active map pin only. White text on it fails contrast. */
   --color-accent: #f95d09;
   --color-accent-hover: #e05004;
-  --color-on-accent: #ffffff;
+  --color-on-accent: #141414;
 
-  /* Semantic Action & Focus Tokens */
+  /* Actions and focus */
   --color-action: var(--color-accent);
   --color-action-hover: var(--color-accent-hover);
   --color-on-action: var(--color-on-accent);
-  --color-focus: var(--color-accent);
+  --color-focus: #141414;
 
-  /* Typography */
-  --font-display: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-number: var(--font-syncopate), sans-serif;
-  --font-wordmark: var(--font-unbounded), sans-serif;
-  --text-micro: 0.75rem;
+  /* Typography: one variable family, the wide cut is for names and numbers */
+  --font-body: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-micro: 0.8125rem;
   --text-small: 0.9375rem;
   --text-body: 1rem;
-  --text-lead: clamp(1.125rem, 1rem + 0.65vw, 1.875rem);
-  --text-title: clamp(1.25rem, 1rem + 0.85vw, 1.875rem);
-  --text-section: clamp(2rem, 1.35rem + 2.4vw, 3.75rem);
-  --text-display: clamp(2.35rem, 1.25rem + 4.4vw, 4.75rem);
+  --text-lead: 1.125rem;
+  --text-title: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-section: clamp(2.5rem, 5.2vw, 4.75rem);
+  --text-display: clamp(2.625rem, 5.7vw, 6rem);
+  --text-name: clamp(2rem, 3.3vw, 3.125rem);
+  --text-figure: clamp(1.875rem, 4.2vw, 3.75rem);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-  --leading-display: 1.02;
-  --leading-heading: 1.1;
-  --leading-body: 1.5;
-  --tracking-display: -0.025em;
+  --weight-wide: 800;
+  --width-wide: 125%;
+  --leading-display: 1.04;
+  --leading-heading: 1.04;
+  --leading-title: 1.25;
+  --leading-body: 1.45;
   --tracking-heading: -0.02em;
-  --tracking-micro: 0.08em;
+  --word-spacing-heading: 0.1em;
 
-  /* Spacing & Layout */
+  /* Spacing and layout */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --section-space: clamp(4.5rem, 3rem + 6vw, 11rem);
-  --container-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --space-20: 5rem;
+  --section-space: 7.5rem;
+  --container-gutter: 2.5rem;
   --container-width: 90rem;
   --measure: 58ch;
   --column-min: 17rem;
+  --header-height: 5.5rem;
+  /* After the page has scrolled */
+  --header-height-compact: 4.5rem;
 
-  /* Architectural Geometry & Controls */
-  --radius-control: 15px;
-  --radius-surface: 15px;
+  /* Geometry and controls */
+  --radius-control: 4px;
+  --radius-bar: 12px;
   --border-width: 1px;
-  --focus-width: 2px;
+  --focus-width: 3px;
   --focus-offset: 3px;
   --target-size: 2.75rem;
-  --disabled-opacity: 0.5;
-  --transition-fast: 180ms linear;
+  --control-size: 3.5rem;
+  --transition-fast: 180ms ease;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-space: 4.5rem;
+    --header-height-compact: 3.75rem;
+    --container-gutter: 1rem;
+  }
+}
+
+/* Dark surfaces: re-declare the semantic colors, components keep the same CSS */
+[data-theme="dark"],
+[data-theme="academy"] {
+  --color-canvas: var(--color-graphite);
+  --color-text: #ffffff;
+  --color-text-muted: #c4c4c4;
+  --color-border: #4a4a4a;
+  --color-border-strong: rgba(255, 255, 255, 0.5);
+  --color-action-hover: #ffffff;
+  --color-focus: #f95d09;
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
+
+[data-theme="academy"] {
+  --color-canvas: var(--color-taupe);
+  --color-text-muted: #e6dedb;
+  --color-border: #8c746d;
+  --color-focus: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+  }
 }

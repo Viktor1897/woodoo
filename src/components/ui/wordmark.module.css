@@ -1,0 +1,8 @@
+:where(.wordmark) {
+  font-size: 1.75rem;
+  font-stretch: var(--width-wide);
+  font-weight: var(--weight-wide);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1;
+  white-space: nowrap;
+}

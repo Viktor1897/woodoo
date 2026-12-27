@@ -1,107 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { COPY, SOCIAL_LINKS, mailtoHref } from "@/data/simple";
+import { CONTACT_EMAIL, COPY, SOCIAL_LINKS } from "@/data/simple";
+import { Container, Wordmark } from "@/components/ui";
+import { FloatingBar } from "./FloatingBar";
 import { useSimpleContext } from "./LocaleProvider";
-import styles from "./site-chrome.module.css";
+import styles from "./site-footer.module.css";
 
 export function SiteFooter() {
   const { locale } = useSimpleContext();
   const t = COPY[locale];
 
   return (
-    <footer className={styles.footer}>
-      {/* Top spread of 3 uppercase 22px bracketed links */}
-      <div className={styles.footerTopBar}>
-        <Link href="/certificate" className={styles.footerTopLink}>
-          [ {t.footer.topCertificates} ]
-        </Link>
-        <a href={mailtoHref(`SIMPLE: ${t.footer.topFeedback}`)} className={styles.footerTopLink}>
-          [ {t.footer.topFeedback} ]
-        </a>
-        <Link href="/vacancies" className={styles.footerTopLink}>
-          [ {t.footer.topVacancies} ]
-        </Link>
-      </div>
-
-      {/* Bottom 2-column row */}
-      <div className={styles.footerBottom}>
-        <div className={styles.footerBrandCol}>
-          <Link href="/" className={styles.footerLogo}>
-            SIMPLE.
-          </Link>
-          <p className={styles.footerHours}>{t.footer.hours}</p>
-        </div>
-
-        <div className={styles.footerLinksCol}>
-          <div className={styles.footerRow}>
-            <a href={mailtoHref(`SIMPLE: ${t.footer.writeOwner}`)} className={styles.footerFeedbackLink}>
-              <span>[ {t.footer.writeOwner} ]</span>
-              <span className={styles.qBadge} aria-hidden="true">
-                ?
-              </span>
-            </a>
-            <a href={mailtoHref(`SIMPLE: ${t.footer.qualityControl}`)} className={styles.footerFeedbackLink}>
-              <span>[ {t.footer.qualityControl} ]</span>
-              <span className={styles.qBadge} aria-hidden="true">
-                ?
-              </span>
-            </a>
+    <>
+      <footer className={styles.footer}>
+        <Container className={styles.inner}>
+          <div className={styles.columns}>
+            <div className={styles.column}>
+              <p className={styles.title}>{t.footer.contact}</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
+                {CONTACT_EMAIL}
+              </a>
+              <p>{t.footer.hours}</p>
+            </div>
+            <div className={styles.column}>
+              <p className={styles.title}>SIMPLE</p>
+              <Link href="/certificate">{t.nav.certificates}</Link>
+              <Link href="/academy">{t.nav.academy}</Link>
+              <Link href="/vacancies">{t.nav.vacancies}</Link>
+              <Link href="/about">{t.nav.about}</Link>
+            </div>
+            <div className={styles.column}>
+              <p className={styles.title}>{t.footer.follow}</p>
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
+                instagram
+              </a>
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer">
+                facebook
+              </a>
+              <a href={SOCIAL_LINKS.booksy} target="_blank" rel="noopener noreferrer">
+                booksy
+              </a>
+            </div>
           </div>
 
-          <div className={styles.footerRow}>
-            <Link href="/certificate" className={styles.footerMainLink}>
-              {t.nav.certificates}
-            </Link>
-            <Link href="/academy" className={styles.footerMainLink}>
-              {t.nav.academy}
-            </Link>
-            <Link href="/vacancies" className={styles.footerMainLink}>
-              {t.nav.vacancies}
-            </Link>
-            <Link href="/about" className={styles.footerMainLink}>
-              {t.nav.about}
-            </Link>
-          </div>
+          <Wordmark className={styles.wordmark} aria-hidden="true" />
 
-          <div className={styles.footerRow}>
-            <a
-              href={SOCIAL_LINKS.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.footerSocialLink}
-            >
-              instagram
-            </a>
-            <a
-              href={SOCIAL_LINKS.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.footerSocialLink}
-            >
-              facebook
-            </a>
-            <a
-              href={SOCIAL_LINKS.booksy}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.footerSocialLink}
-            >
-              booksy
-            </a>
+          <div className={styles.legal}>
+            <Link href="/about">{t.footer.terms}</Link>
+            <Link href="/about">{t.footer.privacy}</Link>
           </div>
-
-          <div className={styles.footerRow}>
-            <Link href="/about" className={styles.footerLegalLink}>
-              {t.footer.offer}
-            </Link>
-            <Link href="/about" className={styles.footerLegalLink}>
-              {t.footer.privacy}
-            </Link>
-            <span className={styles.footerLegalLink}>{t.footer.credit}</span>
-          </div>
-        </div>
-      </div>
-    </footer>
+        </Container>
+      </footer>
+      <FloatingBar />
+    </>
   );
 }

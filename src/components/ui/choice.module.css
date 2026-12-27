@@ -1,0 +1,44 @@
+.choice {
+  min-inline-size: 5.75rem;
+  min-block-size: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.choice:hover {
+  background: var(--color-section-muted);
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-canvas);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .choice {
+    min-inline-size: 0;
+  }
+}

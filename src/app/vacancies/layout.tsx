@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Kariera",
   description:
-    "Oferty pracy w SIMPLE Barbershop w Poznaniu: barber, administrator salonu i manager.",
+    "Oferty pracy w SIMPLE Barbershop w Poznaniu: barber, recepcja i manager salonu.",
   path: "/vacancies",
 });
 

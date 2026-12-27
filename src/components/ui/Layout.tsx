@@ -19,20 +19,18 @@ export function ActionGroup({ className, ...props }: LayoutProps) {
 
 export function Section({
   tone = "default",
-  bordered = false,
   className,
   children,
   ...props
 }: ComponentPropsWithoutRef<"section"> & {
-  tone?: "default" | "muted" | "dark";
-  bordered?: boolean;
+  tone?: "default" | "muted" | "dark" | "academy";
 }) {
   return (
     <section
       {...props}
       className={[styles.section, className].filter(Boolean).join(" ")}
       data-tone={tone}
-      data-bordered={bordered ? "true" : undefined}
+      data-theme={tone === "dark" || tone === "academy" ? tone : undefined}
     >
       <Container>{children}</Container>
     </section>

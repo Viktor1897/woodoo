@@ -1,0 +1,190 @@
+/* Keeps the strip's place in the page, so nothing jumps when it shrinks */
+.header {
+  block-size: var(--header-height);
+}
+
+.header[data-tone="overlay"] {
+  block-size: 0;
+}
+
+.strip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.header[data-tone="overlay"] .strip {
+  background: transparent;
+}
+
+.header .strip[data-scrolled="true"] {
+  --color-focus: var(--color-graphite);
+  background: var(--color-glass);
+  backdrop-filter: blur(24px);
+  color: var(--color-graphite);
+}
+
+.strip[data-scrolled="true"] .inner {
+  min-block-size: var(--header-height-compact);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  inline-size: min(calc(100% - 2 * var(--container-gutter)), var(--container-width));
+  min-block-size: var(--header-height);
+  margin-inline: auto;
+  transition: min-block-size var(--transition-fast);
+}
+
+.nav,
+.navEnd {
+  display: flex;
+  gap: 0 1.75rem;
+}
+
+.navEnd {
+  justify-content: flex-end;
+}
+
+.nav a,
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.textButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.textButton,
+.menuToggle {
+  min-inline-size: var(--target-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.textButton {
+  justify-content: flex-end;
+  font-weight: var(--weight-medium);
+}
+
+/* The button is wider than its two letters, keep the visible gap even */
+.navEnd .textButton {
+  margin-inline-start: -1.25rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  text-decoration: none;
+}
+
+.menuToggle {
+  display: none;
+  justify-self: end;
+  min-block-size: var(--target-size);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 1100px) {
+  .nav,
+  .navEnd {
+    column-gap: 1.125rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nav,
+  .navEnd {
+    display: none;
+  }
+
+  .menuToggle {
+    display: block;
+  }
+}
+
+/* Full-screen menu */
+.menu {
+  position: fixed;
+  inset: 0;
+  padding: 0 var(--container-gutter) var(--space-6);
+  overflow-y: auto;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menuTop,
+.menuMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuTop {
+  min-block-size: var(--header-height);
+}
+
+.menuNav {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: var(--space-8);
+}
+
+.menuNav a {
+  display: flex;
+  align-items: center;
+  min-block-size: clamp(3.25rem, 8svh, 4.25rem);
+  border-block-start: var(--border-width) solid var(--color-border);
+  font-size: 1.875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.menuNav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.menuFoot {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: auto;
+}
+
+.menuLocales {
+  display: flex;
+}
+
+.menuLocales [aria-pressed="true"] {
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}

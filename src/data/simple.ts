@@ -1,11 +1,13 @@
 export type Locale = "pl" | "en";
 
+type Localized = Record<Locale, string>;
+
 export const CONTACT_EMAIL = "simple.barber.info@gmail.com";
 
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/simple_barbershop_poznan/",
   facebook: "https://www.facebook.com/simplebarberpoz/",
-  /** Booksy widget covering all three studios */
+  /** Booksy widget covering all three barbershops */
   booksy: "https://booksy.com/pl-pl/instant-experiences/widget/126679,204346,332928",
 } as const;
 
@@ -15,27 +17,29 @@ export function mailtoHref(subject: string, body?: string) {
   return `mailto:${CONTACT_EMAIL}?${query.join("&")}`;
 }
 
+/** Gift card amounts in PLN */
+export const GIFT_AMOUNTS = [150, 250, 350, 500, 750, 1000] as const;
+
 export type ServiceCategory = "haircuts" | "beard" | "combos" | "extras";
 
 export interface ServiceItem {
   id: string;
   category: ServiceCategory;
-  name: Record<Locale, string>;
-  note: Record<Locale, string>;
+  name: Localized;
+  note: Localized;
   duration: string;
-  prices: {
-    barber?: number;
-    top?: number;
-    premium?: number;
-    flat?: number;
-  };
+  /** One number means the same price at every level */
+  prices: number | Record<BarberLevel, number>;
 }
+
+export type BarberLevel = "barber" | "top" | "premium";
 
 export interface ServiceTabMeta {
   id: ServiceCategory;
   index: string;
-  title: Record<Locale, string>;
+  title: Localized;
   image: string;
+  imagePosition: string;
 }
 
 export interface BarberProfile {
@@ -44,37 +48,38 @@ export interface BarberProfile {
   tier: "Premium Barber" | "Top Barber" | "Barber";
   branchId: "bukowska" | "marcelin" | "katowicka";
   branchName: string;
-  specialty: Record<Locale, string>;
+  specialty: Localized;
   image: string;
-  imageAlt: Record<Locale, string>;
+  imageAlt: Localized;
 }
 
 export interface LocationItem {
   id: "bukowska" | "marcelin" | "katowicka";
   index: string;
-  name: Record<Locale, string>;
+  name: string;
   district: string;
   address: string;
   phone: string;
   phoneHref: string;
-  rating: string;
-  reviewsCount: Record<Locale, string>;
-  hours: Record<Locale, string>;
+  rating: Localized;
+  hours: Localized;
   booksyUrl: string;
   mapsUrl: string;
-  note: Record<Locale, string>;
+  note: Localized;
   heroImage: string;
+  heroImageAlt: Localized;
   loungeImage: string;
-  loungeNote: Record<Locale, string>;
-  mapCoord: { x: number; y: number };
+  loungeImageAlt: Localized;
+  loungeNote: Localized;
+  /** Position on poznan-map.svg, in percent of its width and height */
+  mapCoord: { x: number; y: number; label: "right" | "below" };
 }
 
 export interface PromoItem {
   id: string;
-  title: Record<Locale, string>;
-  subtitle: Record<Locale, string>;
-  code?: string;
-  badge: Record<Locale, string>;
+  value: string;
+  title: Localized;
+  terms: Localized;
 }
 
 export interface ReviewItem {
@@ -90,25 +95,29 @@ export const SERVICE_TABS: ServiceTabMeta[] = [
     id: "haircuts",
     index: "01",
     title: { pl: "Strzyżenia", en: "Haircuts" },
-    image: "/assets/images/editorial/gallery-fade.jpg",
+    image: "/assets/images/editorial/hero-craft.jpg",
+    imagePosition: "36% 50%",
   },
   {
     id: "beard",
     index: "02",
-    title: { pl: "Broda i golenie", en: "Beard & Shave" },
+    title: { pl: "Broda", en: "Beard" },
     image: "/assets/images/editorial/barber-3.jpg",
+    imagePosition: "55% 30%",
   },
   {
     id: "combos",
     index: "03",
-    title: { pl: "Kompleksy", en: "Combos" },
+    title: { pl: "Pakiety", en: "Packages" },
     image: "/assets/images/editorial/gallery-interior.jpg",
+    imagePosition: "60% 60%",
   },
   {
     id: "extras",
     index: "04",
     title: { pl: "Pielęgnacja", en: "Grooming" },
     image: "/assets/images/editorial/gallery-tools.jpg",
+    imagePosition: "35% 50%",
   },
 ];
 
@@ -116,10 +125,10 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "haircut",
     category: "haircuts",
-    name: { pl: "Strzyżenie męskie", en: "Men's Haircut" },
+    name: { pl: "Strzyżenie męskie", en: "Men's haircut" },
     note: {
       pl: "Konsultacja, mycie, cięcie dopasowane do kształtu głowy, stylizacja",
-      en: "Consultation, wash, tailored scissor & clipper cut, practical styling",
+      en: "Consultation, wash, a cut shaped to your head, styling",
     },
     duration: "45 min",
     prices: { barber: 80, top: 100, premium: 120 },
@@ -127,10 +136,10 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "boys-haircut",
     category: "haircuts",
-    name: { pl: "Strzyżenie chłopca (4–11 lat)", en: "Boy's Haircut (4–11 y.o.)" },
+    name: { pl: "Strzyżenie chłopca (4–11 lat)", en: "Boy's haircut (ages 4–11)" },
     note: {
-      pl: "Spokojne, dokładne cięcie dla młodszych klientów",
-      en: "Patient, clean cut tailored for younger clients",
+      pl: "Spokojne, dokładne strzyżenie dla młodszych klientów",
+      en: "A calm, careful cut for younger clients",
     },
     duration: "35 min",
     prices: { barber: 70, top: 80, premium: 90 },
@@ -138,43 +147,43 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "clipper-cut",
     category: "haircuts",
-    name: { pl: "Strzyżenie maszynką (1 długość)", en: "Clipper Cut (1 guard)" },
+    name: { pl: "Strzyżenie maszynką, 1 długość", en: "Clipper cut, one length" },
     note: {
-      pl: "Jedna długość na całej głowie, precyzyjne wykończenie konturów",
-      en: "Uniform single-guard cut with clean hairline detailing",
+      pl: "Jedna długość na całej głowie, równo wykończone kontury",
+      en: "One length all over with a clean hairline",
     },
     duration: "25 min",
-    prices: { flat: 60 },
+    prices: 60,
   },
   {
     id: "beard-trim",
     category: "beard",
-    name: { pl: "Strzyżenie brody", en: "Beard Trim" },
+    name: { pl: "Strzyżenie brody", en: "Beard trim" },
     note: {
       pl: "Modelowanie kształtu, kontur brzytwą, gorący ręcznik i pielęgnacja skóry",
-      en: "Shape & proportion work, razor edge finish, hot towel & skin care",
+      en: "Shaping, razor line-up, hot towel and skin care",
     },
     duration: "30 min",
-    prices: { flat: 60 },
+    prices: 60,
   },
   {
     id: "beard-grey-blending",
     category: "beard",
-    name: { pl: "Odsiwianie brody", en: "Beard Grey Blending" },
+    name: { pl: "Odsiwianie brody", en: "Beard grey blending" },
     note: {
       pl: "Wyrównanie koloru zarostu w chłodnym, naturalnym tonie",
-      en: "Even, natural-toned pigment balance for facial hair",
+      en: "Evens out the colour in a cool, natural tone",
     },
     duration: "20 min",
-    prices: { flat: 60 },
+    prices: 60,
   },
   {
     id: "haircut-beard",
     category: "combos",
-    name: { pl: "Strzyżenie + broda", en: "Haircut + Beard" },
+    name: { pl: "Strzyżenie + broda", en: "Haircut + beard" },
     note: {
-      pl: "Pełny pakiet: włosy, geometria brody, gorący ręcznik, kontur brzytwą",
-      en: "Complete session: haircut, beard geometry, hot towel, straight-razor line-up",
+      pl: "Strzyżenie włosów i brody, gorący ręcznik, kontur brzytwą",
+      en: "Haircut, beard trim, hot towel and razor line-up",
     },
     duration: "75 min",
     prices: { barber: 120, top: 145, premium: 170 },
@@ -182,10 +191,10 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "father-son",
     category: "combos",
-    name: { pl: "Ojciec + Syn", en: "Father + Son" },
+    name: { pl: "Ojciec + syn", en: "Father + son" },
     note: {
-      pl: "Dwie równoległe wizyty lub jedna sesja z wybranym barberem",
-      en: "Two back-to-back or parallel cuts with your chosen barber",
+      pl: "Dwa strzyżenia: równolegle lub jedno po drugim u wybranego barbera",
+      en: "Two haircuts, side by side or one after the other with your chosen barber",
     },
     duration: "80 min",
     prices: { barber: 140, top: 170, premium: 200 },
@@ -193,49 +202,43 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "hair-grey-blending",
     category: "extras",
-    name: { pl: "Odsiwianie włosów", en: "Hair Grey Blending" },
+    name: { pl: "Odsiwianie włosów", en: "Hair grey blending" },
     note: {
       pl: "Naturalne tonowanie siwizny bez efektu odrostu",
-      en: "Subtle tonal blending with a natural grow-out",
+      en: "Subtle toning of grey hair that grows out without a visible line",
     },
     duration: "25 min",
-    prices: { flat: 60 },
+    prices: 60,
   },
   {
     id: "black-mask",
     category: "extras",
-    name: {
-      pl: "Oczyszczanie twarzy — czarna maska",
-      en: "Facial Cleansing — Black Mask",
-    },
+    name: { pl: "Oczyszczanie twarzy, czarna maska", en: "Black mask facial" },
     note: {
-      pl: "Głębokie oczyszczenie porów i odświeżenie skóry twarzy",
-      en: "Deep pore cleansing and matte skin refresh",
+      pl: "Głębokie oczyszczenie porów i odświeżenie skóry",
+      en: "Deep pore cleansing that refreshes the skin",
     },
     duration: "25 min",
-    prices: { flat: 60 },
+    prices: 60,
   },
   {
     id: "waxing",
     category: "extras",
-    name: { pl: "Woskowanie — 1 strefa", en: "Waxing — 1 zone" },
-    note: {
-      pl: "Nos, uszy lub brwi — szybki i precyzyjny zabieg",
-      en: "Nose, ears, or brows — quick, clean removal",
-    },
+    name: { pl: "Woskowanie, 1 strefa", en: "Waxing, one area" },
+    note: { pl: "Nos, uszy lub brwi", en: "Nose, ears or brows" },
     duration: "10 min",
-    prices: { flat: 20 },
+    prices: 20,
   },
   {
     id: "eye-patches",
     category: "extras",
-    name: { pl: "Płatki pod oczy", en: "Under-Eye Patches" },
+    name: { pl: "Płatki pod oczy", en: "Under-eye patches" },
     note: {
-      pl: "Chłodzące płatki redukujące zmęczenie podczas strzyżenia",
-      en: "Cooling hydro-patches applied during your cut",
+      pl: "Chłodzące płatki, które nakładamy podczas strzyżenia",
+      en: "Cooling patches applied during your haircut",
     },
     duration: "15 min",
-    prices: { flat: 20 },
+    prices: 20,
   },
 ];
 
@@ -247,13 +250,13 @@ export const BARBERS: BarberProfile[] = [
     branchId: "katowicka",
     branchName: "Katowicka 55B",
     specialty: {
-      pl: "Cięcia nożyczkowe · Edukator SIMPLE Academy",
-      en: "Scissor architecture · SIMPLE Academy Lead",
+      pl: "Strzyżenie nożyczkami, edukator SIMPLE Academy",
+      en: "Scissor cuts, SIMPLE Academy educator",
     },
     image: "/assets/images/editorial/barber-1.jpg",
     imageAlt: {
-      pl: "Tomasz Kowalczyk — Premium Barber w SIMPLE Katowicka",
-      en: "Tomasz Kowalczyk — Premium Barber at SIMPLE Katowicka",
+      pl: "Tomasz Kowalczyk, Premium Barber w salonie Katowicka",
+      en: "Tomasz Kowalczyk, Premium Barber at Katowicka",
     },
   },
   {
@@ -263,13 +266,13 @@ export const BARBERS: BarberProfile[] = [
     branchId: "bukowska",
     branchName: "Bukowska 78",
     specialty: {
-      pl: "Klasyczne formy · Średnie i długie włosy",
-      en: "Classic structure · Medium & longer hair",
+      pl: "Klasyczne fryzury, średnie i długie włosy",
+      en: "Classic cuts, medium and long hair",
     },
     image: "/assets/images/editorial/barber-2.jpg",
     imageAlt: {
-      pl: "Artem Melnyk — Top Barber w SIMPLE Bukowska",
-      en: "Artem Melnyk — Top Barber at SIMPLE Bukowska",
+      pl: "Artem Melnyk, Top Barber w salonie Bukowska",
+      en: "Artem Melnyk, Top Barber at Bukowska",
     },
   },
   {
@@ -277,15 +280,15 @@ export const BARBERS: BarberProfile[] = [
     name: "Marek Zieliński",
     tier: "Premium Barber",
     branchId: "marcelin",
-    branchName: "Marcelin · Świerzawska 4",
+    branchName: "Marcelin, Świerzawska 4",
     specialty: {
-      pl: "Geometria brody · Kontur brzytwą",
-      en: "Beard geometry · Straight-razor detailing",
+      pl: "Modelowanie brody, kontur brzytwą",
+      en: "Beard shaping, razor line-ups",
     },
     image: "/assets/images/editorial/barber-3.jpg",
     imageAlt: {
-      pl: "Marek Zieliński — Premium Barber w SIMPLE Marcelin",
-      en: "Marek Zieliński — Premium Barber at SIMPLE Marcelin",
+      pl: "Marek Zieliński, Premium Barber w salonie Marcelin",
+      en: "Marek Zieliński, Premium Barber at Marcelin",
     },
   },
   {
@@ -295,13 +298,13 @@ export const BARBERS: BarberProfile[] = [
     branchId: "bukowska",
     branchName: "Bukowska 78",
     specialty: {
-      pl: "Skin fade · Nowoczesne krótkie formy",
-      en: "Skin fades · Sharp short silhouettes",
+      pl: "Skin fade, krótkie nowoczesne fryzury",
+      en: "Skin fades, short modern cuts",
     },
     image: "/assets/images/editorial/barber-4.jpg",
     imageAlt: {
-      pl: "Dawid Nowak — Top Barber w SIMPLE Bukowska",
-      en: "Dawid Nowak — Top Barber at SIMPLE Bukowska",
+      pl: "Dawid Nowak, Top Barber w salonie Bukowska",
+      en: "Dawid Nowak, Top Barber at Bukowska",
     },
   },
 ];
@@ -310,144 +313,137 @@ export const LOCATIONS: LocationItem[] = [
   {
     id: "bukowska",
     index: "01",
-    name: { pl: "Bukowska", en: "Bukowska" },
+    name: "Bukowska",
     district: "Grunwald / Jeżyce",
     address: "ul. Bukowska 78, 60-396 Poznań",
-    phone: "+48 786 677 659",
+    phone: "786 677 659",
     phoneHref: "tel:+48786677659",
-    rating: "5.0 ★",
-    reviewsCount: { pl: "4 700+ opinii", en: "4,700+ reviews" },
-    hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
+    rating: { pl: "5,0 ★ · 4 700+ opinii", en: "5.0 ★ · 4,700+ reviews" },
+    hours: { pl: "codziennie 09:00–21:00", en: "daily 09:00–21:00" },
     booksyUrl: "https://simplebarber.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Bukowska+78,+Poznan",
     note: {
-      pl: "Darmowy parking przy lokalu · 8 stanowisk",
-      en: "Free on-site parking · 8 chairs",
+      pl: "Darmowy parking przy lokalu, 8 stanowisk",
+      en: "Free parking on site, 8 chairs",
     },
     heroImage: "/assets/images/editorial/gallery-interior.jpg",
-    loungeImage: "/assets/images/editorial/hero-craft.jpg",
-    loungeNote: {
-      pl: "Przestronna strefa betonowo-stalowa na Grunwaldzie. Espresso speciality, 8 stanowisk i szybki wjazd z ulicy Bukowskiej.",
-      en: "Spacious concrete-and-steel studio in Grunwald. Speciality espresso, 8 stations, and direct access from Bukowska.",
+    heroImageAlt: {
+      pl: "Wnętrze salonu: fotele barberskie przy betonowej ścianie",
+      en: "Barbershop interior: barber chairs by a concrete wall",
     },
-    mapCoord: { x: 34, y: 45 },
+    loungeImage: "/assets/images/editorial/hero-craft.jpg",
+    loungeImageAlt: {
+      pl: "Barber strzyże klienta nożyczkami",
+      en: "A barber cutting a client's hair with scissors",
+    },
+    loungeNote: {
+      pl: "Przestronny salon z betonu i stali na Grunwaldzie. Dobre espresso, 8 stanowisk i wjazd na parking prosto z ulicy Bukowskiej.",
+      en: "A spacious concrete and steel barbershop in Grunwald. Good espresso, 8 chairs and parking you enter straight from Bukowska Street.",
+    },
+    mapCoord: { x: 35.34, y: 45.61, label: "right" },
   },
   {
     id: "marcelin",
     index: "02",
-    name: { pl: "Marcelin", en: "Marcelin" },
+    name: "Marcelin",
     district: "Marcelin",
     address: "ul. Świerzawska 4, 60-321 Poznań",
-    phone: "+48 512 184 961",
+    phone: "512 184 961",
     phoneHref: "tel:+48512184961",
-    rating: "5.0 ★",
-    reviewsCount: { pl: "5 000+ opinii", en: "5,000+ reviews" },
-    hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
+    rating: { pl: "5,0 ★ · 5 000+ opinii", en: "5.0 ★ · 5,000+ reviews" },
+    hours: { pl: "codziennie 09:00–21:00", en: "daily 09:00–21:00" },
     booksyUrl: "https://simplebarber2.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Swierzawska+4,+Poznan",
     note: {
-      pl: "Strefa biurowa Business Garden · Wygodny dojazd",
-      en: "Next to Business Garden · Easy parking access",
+      pl: "Obok Business Garden, wygodny dojazd",
+      en: "Next to Business Garden, easy to reach by car",
     },
     heroImage: "/assets/images/editorial/gallery-fade.jpg",
-    loungeImage: "/assets/images/editorial/gallery-tools.jpg",
-    loungeNote: {
-      pl: "Salon zaprojektowany pod szybkie wizyty przed pracą lub po spotkaniach w Business Garden. Cisza, światło dzienne i bezproblemowy parking.",
-      en: "Designed for punctual sessions before work or between meetings at Business Garden. Natural daylight and effortless parking.",
+    heroImageAlt: {
+      pl: "Barber wykańcza skin fade maszynką",
+      en: "A barber finishing a skin fade with clippers",
     },
-    mapCoord: { x: 20, y: 54 },
+    loungeImage: "/assets/images/editorial/gallery-tools.jpg",
+    loungeImageAlt: {
+      pl: "Nożyczki, grzebień i brzytwa na kamiennym blacie",
+      en: "Scissors, comb and razor on a stone counter",
+    },
+    loungeNote: {
+      pl: "Wygodny przed pracą i po spotkaniach w Business Garden. Cisza, światło dzienne i łatwe parkowanie.",
+      en: "Handy before work or after meetings at Business Garden. Quiet, full of daylight and easy to park at.",
+    },
+    mapCoord: { x: 19.98, y: 49.83, label: "below" },
   },
   {
     id: "katowicka",
     index: "03",
-    name: {
-      pl: "Katowicka (Barbershop & Academy)",
-      en: "Katowicka (Barbershop & Academy)",
-    },
+    name: "Katowicka",
     district: "Rataje / Malta",
     address: "ul. Katowicka 55B, 61-131 Poznań",
-    phone: "+48 789 659 655",
+    phone: "789 659 655",
     phoneHref: "tel:+48789659655",
-    rating: "5.0 ★",
-    reviewsCount: { pl: "5 000+ opinii", en: "5,000+ reviews" },
-    hours: { pl: "Pon–Nd 09:00–21:00", en: "Mon–Sun 09:00–21:00" },
+    rating: { pl: "5,0 ★ · 5 000+ opinii", en: "5.0 ★ · 5,000+ reviews" },
+    hours: { pl: "codziennie 09:00–21:00", en: "daily 09:00–21:00" },
     booksyUrl: "https://simplebarber3.booksy.com/",
     mapsUrl: "https://maps.google.com/?q=Katowicka+55B,+Poznan",
     note: {
-      pl: "Salon główny + sala szkoleniowa SIMPLE Academy",
-      en: "Flagship barbershop + SIMPLE Academy training studio",
+      pl: "Salon główny i sala szkoleniowa SIMPLE Academy",
+      en: "Our main barbershop and the SIMPLE Academy classroom",
     },
-    heroImage: "/assets/images/editorial/academy-session.jpg",
-    loungeImage: "/assets/images/editorial/gallery-interior.jpg",
+    heroImage: "/assets/images/background.jpg",
+    heroImageAlt: {
+      pl: "Salon przy Katowickiej 55B wieczorem: podświetlony szyld i widok na stanowiska przez witrynę",
+      en: "The barbershop at Katowicka 55B in the evening: a lit sign and the chairs seen through the window",
+    },
+    loungeImage: "/assets/images/editorial/academy-session.jpg",
+    loungeImageAlt: {
+      pl: "Szkolenie w SIMPLE Academy: instruktor pokazuje cięcie dwóm kursantom",
+      en: "A SIMPLE Academy class: an instructor shows a cut to two students",
+    },
     loungeNote: {
-      pl: "Nasz flagowy salon nad Maltą oraz siedziba SIMPLE Academy. Miejsce, gdzie powstają autorskie techniki cięcia nożyczkowego.",
-      en: "Our flagship studio near Malta Lake and home to SIMPLE Academy, where our signature scissor techniques are taught.",
+      pl: "Nasz największy adres nad Maltą i siedziba SIMPLE Academy. W jednym miejscu strzyżemy i uczymy barberów.",
+      en: "Our main address near Lake Malta and the home of SIMPLE Academy. We cut hair and train barbers under one roof.",
     },
-    mapCoord: { x: 74, y: 56 },
+    mapCoord: { x: 80.01, y: 54.41, label: "below" },
   },
 ];
 
 export const PROMOS: PromoItem[] = [
   {
     id: "first-cut",
-    title: {
-      pl: "-20% na pierwszą wizytę",
-      en: "-20% on your first haircut",
+    value: "−20%",
+    title: { pl: "Pierwsza wizyta", en: "First visit" },
+    terms: {
+      pl: "Dla nowych gości, z kodem SIMPLE20",
+      en: "For new guests, with code SIMPLE20",
     },
-    subtitle: {
-      pl: "Dla nowych gości w dowolnym z trzech salonów SIMPLE w Poznaniu.",
-      en: "For first-time guests across all three SIMPLE studios in Poznań.",
-    },
-    code: "SIMPLE20",
-    badge: { pl: "Nowy klient", en: "New guest" },
   },
   {
     id: "first-care",
-    title: {
-      pl: "-20% na pierwszy zabieg pielęgnacji twarzy",
-      en: "-20% on first facial grooming",
+    value: "−20%",
+    title: { pl: "Pierwszy zabieg pielęgnacji twarzy", en: "First facial treatment" },
+    terms: {
+      pl: "Jako dodatek do strzyżenia włosów lub brody",
+      en: "When added to a haircut or beard trim",
     },
-    subtitle: {
-      pl: "Czarna maska i gorący ręcznik jako dodatek do strzyżenia lub brody.",
-      en: "Black mask & hot towel ritual paired with any haircut or beard trim.",
-    },
-    badge: { pl: "Pielęgnacja", en: "Grooming" },
   },
   {
     id: "birthday",
-    title: {
-      pl: "-15% zniżki w tygodniu urodzinowym",
-      en: "-15% birthday week privilege",
+    value: "−15%",
+    title: { pl: "Tydzień urodzin", en: "Birthday week" },
+    terms: {
+      pl: "3 dni przed urodzinami i 3 dni po, z dokumentem",
+      en: "3 days before and after your birthday, with ID",
     },
-    subtitle: {
-      pl: "Ważne 3 dni przed i 3 dni po dacie urodzin po okazaniu dokumentu.",
-      en: "Valid 3 days before and after your birthday with a valid ID.",
-    },
-    badge: { pl: "Urodziny", en: "Birthday" },
   },
   {
     id: "student",
-    title: {
-      pl: "Strefa studencka -15% pn–czw",
-      en: "Student rate -15% Mon–Thu",
+    value: "−15%",
+    title: { pl: "Studenci", en: "Students" },
+    terms: {
+      pl: "Strzyżenie pn.–czw. 09:00–15:00, z ważną legitymacją",
+      en: "Haircuts Mon–Thu 09:00–15:00, with a valid student ID",
     },
-    subtitle: {
-      pl: "Strzyżenie w godzinach 09:00–15:00 z ważną legitymacją studencką.",
-      en: "Haircuts between 09:00–15:00 with a valid student ID card.",
-    },
-    badge: { pl: "Student", en: "Student" },
-  },
-  {
-    id: "review-gift",
-    title: {
-      pl: "Prezent za opinię na Google Maps",
-      en: "Gift for a Google Maps review",
-    },
-    subtitle: {
-      pl: "Pokaż opinię w recepcji i odbierz darmowe woskowanie lub płatki pod oczy.",
-      en: "Show your review at the front desk for complimentary waxing or eye patches.",
-    },
-    badge: { pl: "Opinia", en: "Review" },
   },
 ];
 
@@ -488,230 +484,243 @@ export const ACADEMY_COURSES = [
   {
     id: "foundation",
     index: "01",
-    duration: { pl: "4 tygodnie · 120h", en: "4 weeks · 120h" },
-    price: "6 500 PLN",
-    title: { pl: "Barber od zera", en: "Foundation Barbering" },
+    duration: { pl: "4 tygodnie, 120 h", en: "4 weeks, 120 h" },
+    price: 6500,
+    title: { pl: "Barber od zera", en: "Barbering from scratch" },
     summary: {
-      pl: "Kompleksowy kurs startowy na prawdziwych modelach: anatomia głowy, praca nożyczkami, fade oraz podstawy geometrii brody.",
-      en: "Complete beginner intensive on live models: cranial anatomy, scissor work, fades, and beard geometry fundamentals.",
+      pl: "Kurs dla początkujących: praca nożyczkami, fade i podstawy modelowania brody. Ćwiczysz na żywych modelach.",
+      en: "A beginner course: scissor work, fades and the basics of beard shaping. You practise on live models.",
     },
   },
   {
     id: "scissor-fade",
     index: "02",
-    duration: { pl: "5 dni · 40h", en: "5 days · 40h" },
-    price: "2 900 PLN",
-    title: { pl: "Geometria & Skin Fade", en: "Geometry & Skin Fade" },
+    duration: { pl: "5 dni, 40 h", en: "5 days, 40 h" },
+    price: 2900,
+    title: { pl: "Forma i skin fade", en: "Shape and skin fade" },
     summary: {
-      pl: "Zaawansowane szkolenie dla praktykujących barberów: płynne przejścia bez widocznych linii i naturalne odrastanie formy.",
-      en: "Advanced workshop for working barbers: seamless transitions and cuts engineered to grow out cleanly.",
+      pl: "Szkolenie dla pracujących barberów: płynne przejścia bez widocznych linii i fryzury, które ładnie odrastają.",
+      en: "For working barbers: smooth transitions with no visible lines, and cuts that grow out well.",
     },
   },
   {
     id: "beard-razor",
     index: "03",
-    duration: { pl: "2 dni · 16h", en: "2 days · 16h" },
-    price: "1 600 PLN",
-    title: { pl: "Broda, rytuał & brzytwa", en: "Beard & Straight Razor" },
+    duration: { pl: "2 dni, 16 h", en: "2 days, 16 h" },
+    price: 1600,
+    title: { pl: "Broda i brzytwa", en: "Beard and straight razor" },
     summary: {
-      pl: "Precyzyjne modelowanie zarostu pod kształt żuchwy, praca z gorącym ręcznikiem oraz bezpieczne golenie konturu brzytwą.",
-      en: "Precision beard architecture matched to jawline structure, hot-towel rituals, and straight-razor detailing.",
+      pl: "Modelowanie zarostu pod kształt żuchwy, praca z gorącym ręcznikiem i bezpieczne golenie konturu brzytwą.",
+      en: "Shaping a beard to the jawline, working with hot towels and safe razor line-ups.",
     },
   },
-];
+] as const;
 
 export const VACANCY_ROLES = [
   {
     id: "barber",
     slug: "/vacancies/barber",
-    index: "01",
     title: { pl: "Barber / Top Barber", en: "Barber / Top Barber" },
-    branch: { pl: "Bukowska · Marcelin · Katowicka", en: "Bukowska · Marcelin · Katowicka" },
+    branch: { pl: "Bukowska, Marcelin, Katowicka", en: "Bukowska, Marcelin, Katowicka" },
     comp: { pl: "50% + napiwki", en: "50% + tips" },
     summary: {
-      pl: "Szukamy osób z minimum rocznym doświadczeniem za fotelem lub absolwentów SIMPLE Academy gotowych na pełne obłożenie.",
-      en: "For barbers with 1+ year behind the chair or SIMPLE Academy graduates ready for a full book.",
+      pl: "Dla osób z co najmniej rocznym doświadczeniem przy fotelu i dla absolwentów SIMPLE Academy.",
+      en: "For barbers with at least a year behind the chair and for SIMPLE Academy graduates.",
     },
   },
   {
     id: "administrator",
     slug: null,
-    index: "02",
-    title: { pl: "Administrator Salonu", en: "Studio Administrator" },
-    branch: { pl: "Bukowska 78 / Katowicka 55B", en: "Bukowska 78 / Katowicka 55B" },
-    comp: { pl: "5 200 – 6 400 PLN netto", en: "5,200 – 6,400 PLN net" },
+    title: { pl: "Recepcja salonu", en: "Front desk" },
+    branch: { pl: "Bukowska 78, Katowicka 55B", en: "Bukowska 78, Katowicka 55B" },
+    comp: { pl: "5 200–6 400 PLN netto", en: "PLN 5,200–6,400 net" },
     summary: {
-      pl: "Zarządzanie kalendarzem Booksy, powitanie gości, kawa speciality oraz dbanie o rytm i estetykę studia.",
-      en: "Managing the Booksy schedule, welcoming guests, speciality coffee service, and keeping studio standards sharp.",
+      pl: "Prowadzenie kalendarza Booksy, witanie gości, parzenie kawy i dbanie o porządek w salonie.",
+      en: "Running the Booksy calendar, welcoming guests, making coffee and keeping the barbershop tidy.",
     },
   },
   {
     id: "manager",
     slug: null,
-    index: "03",
-    title: { pl: "Dyrektor / Manager", en: "Studio Manager" },
-    branch: { pl: "Poznań · Sieć SIMPLE", en: "Poznań · SIMPLE Network" },
+    title: { pl: "Manager salonu", en: "Barbershop manager" },
+    branch: { pl: "Poznań", en: "Poznań" },
     comp: { pl: "Podstawa + % od obrotu", en: "Base + % of revenue" },
     summary: {
-      pl: "Prowadzenie zespołu 8–12 osób, kontrola jakości usług, rekrutacja oraz wyniki operacyjne punktu.",
-      en: "Leading a team of 8–12 specialists, quality assurance, hiring, and studio P&L performance.",
+      pl: "Prowadzenie zespołu 8–12 osób, jakość usług, rekrutacja i wyniki salonu.",
+      en: "Leading a team of 8–12 people, service quality, hiring and the barbershop's results.",
     },
   },
-];
+] as const;
 
 export const COPY = {
   pl: {
     nav: {
+      home: "SIMPLE Barbershop, strona główna",
+      primary: "Menu główne",
+      secondary: "Menu dodatkowe",
       branches: "salony",
+      services: "usługi i ceny",
       certificates: "karty podarunkowe",
       academy: "akademia",
       vacancies: "kariera",
       about: "o nas",
-      bookOnline: "Zarezerwuj",
-      menuOpen: "Menu",
-      menuClose: "Zamknij",
+      menuOpen: "menu",
+      menuClose: "zamknij",
+      switchLocale: "English version",
+      quickAccess: "Szybki dostęp",
+      quickBranches: "salony",
+      quickBook: "rezerwuj",
     },
+    book: "Zarezerwuj",
     hero: {
-      title: "MĘSKIE STRZYŻENIE BEZ ZBĘDNYCH SŁÓW",
-      subtitle: "w Poznaniu · 3 lokalizacje · 5.0 ★",
-      promoLine: "pierwsze strzyżenie -20% dla nowych gości",
-      cta: "Zarezerwuj",
+      title: "Męskie strzyżenie bez\u00a0zbędnych słów",
+      imageAlt:
+        "Salon SIMPLE przy Katowickiej 55B wieczorem: podświetlony szyld i widok na stanowiska przez witrynę",
+      places: "Bukowska, Marcelin, Katowicka.",
+      subtitle: "3 salony w\u00a0Poznaniu, codziennie",
+      promoBefore: "Pierwsza wizyta",
+      promoAfter: "z\u00a0kodem SIMPLE20",
     },
     services: {
-      title: "USŁUGI",
-      regionActive: "POZNAŃ",
-      regionSecond: "3 STUDIA",
-      tierBarber: "Barber",
-      tierTop: "Top Barber",
-      tierPremium: "Premium Barber",
-      tierFlat: "Stała cena",
-      tooltipBarber: "Precyzyjne cięcie według standardu SIMPLE, 1–2 lata doświadczenia.",
-      tooltipTop: "Doświadczony specjalista, zaawansowane formy i geometria brody.",
-      tooltipPremium: "Edukator lub lider zespołu, najbardziej złożone fryzury.",
+      title: "Usługi i\u00a0ceny",
+      levels: "Poziom barbera",
+      priceHeader: "Cena w\u00a0PLN",
+      levelNotes: {
+        barber: "1–2 lata doświadczenia",
+        top: "zaawansowane formy, modelowanie brody",
+        premium: "edukator lub lider zespołu",
+      },
     },
-    certificates: {
-      title: "KARTY PODARUNKOWE",
-      subtitle: "Elegancki prezent bez zgadywania — wersja cyfrowa w 2 minuty lub fizyczna w salonie.",
-      cta: "Wybierz kartę",
+    gift: {
+      title: "Karta podarunkowa",
+      text: "Na dowolną usługę w\u00a0każdym z\u00a0trzech salonów. Cyfrowa lub fizyczna, ważna 12\u00a0miesięcy.",
+      amounts: "Kwota karty w PLN",
+      order: "Zamów e-mailem",
+      design: "wybierz wygląd karty",
+      subject: "Karta podarunkowa",
+      visit: "albo kup w\u00a0salonie",
     },
-    promos: {
-      title: "WŁĄCZ ZNIŻKĘ",
-      copyCode: "Kod:",
-    },
-    academyStrip: {
-      kicker: "SIMPLE ACADEMY · KATOWICKA 55B",
-      title: "SIMPLE ACADEMY",
+    promos: { title: "Zniżki" },
+    academy: {
+      text: "Kursy barberskie przy Katowickiej 55B: barber od zera, skin fade, broda i\u00a0brzytwa. Praktyka na żywych modelach.",
       cta: "Zobacz kursy",
+      imageAlt: "Szkolenie w SIMPLE Academy: instruktor pokazuje cięcie dwóm kursantom",
     },
     branches: {
-      title: "SALONY W POBLIŻU",
+      title: "Nasze salony",
       searchPlaceholder: "Wpisz dzielnicę lub ulicę",
-      noResults: "Brak salonów pasujących do wyszukiwania.",
-      cityLabel: "POZNAŃ",
-      listToggle: "LISTA",
-      mapToggle: "MAPA",
-      openBranch: "Zobacz salon",
-      book: "Zarezerwuj",
-      directions: "Dojazd",
-      river: "WARTA",
+      noResults: "Nie mamy salonu pod tym adresem.",
+      showAll: "Pokaż wszystkie salony",
+      cityLabel: "Poznań",
+      view: "Widok salonów",
+      list: "Lista",
+      map: "Mapa",
+      choose: "Wybierz salon",
+      mapLabel: "Mapa salonów SIMPLE w Poznaniu",
       mapHint: "Kliknij punkt, aby wybrać salon",
+      openBranch: "Strona salonu",
+      directions: "Dojazd",
+      phone: "Telefon",
+      hours: "Godziny",
+      rating: "Ocena",
     },
     footer: {
-      topCertificates: "KARTY PODARUNKOWE",
-      topFeedback: "KONTAKT",
-      topVacancies: "KARIERA",
-      hours: "codziennie 09:00 – 21:00",
-      writeOwner: "napisz do właściciela",
-      qualityControl: "kontrola jakości",
-      offer: "regulamin",
+      contact: "Kontakt",
+      hours: "codziennie 09:00–21:00",
+      follow: "Obserwuj",
+      terms: "regulamin",
       privacy: "polityka prywatności",
-      credit: "SIMPLE Barbershop Poznań",
     },
     booking: {
-      title: "Rezerwacja online",
-      subtitle: "Wybierz salon w Poznaniu, aby przejść bezpośrednio do kalendarza Booksy.",
-      close: "Zamknij",
-      forBarber: "Wybrany specjalista:",
-      chooseBranch: "Wybierz lokalizację",
-      goToBooksy: "Otwórz kalendarz Booksy",
-      callPrefix: "Lub zadzwoń:",
+      title: "Wybierz salon",
+      subtitle: "Wolne terminy zobaczysz w\u00a0kalendarzu Booksy.",
+      close: "zamknij",
+      call: "Wolisz zadzwonić?",
     },
   },
   en: {
     nav: {
+      home: "SIMPLE Barbershop, home page",
+      primary: "Main menu",
+      secondary: "Secondary menu",
       branches: "locations",
+      services: "services & prices",
       certificates: "gift cards",
       academy: "academy",
       vacancies: "careers",
-      about: "about",
-      bookOnline: "Book now",
-      menuOpen: "Menu",
-      menuClose: "Close",
+      about: "about us",
+      menuOpen: "menu",
+      menuClose: "close",
+      switchLocale: "Wersja polska",
+      quickAccess: "Quick access",
+      quickBranches: "locations",
+      quickBook: "book",
     },
+    book: "Book now",
     hero: {
-      title: "MEN'S GROOMING WITHOUT SMALL TALK",
-      subtitle: "in Poznań · 3 studios · 5.0 ★",
-      promoLine: "first haircut -20% for new guests",
-      cta: "Book now",
+      title: "Men's haircuts without the\u00a0small talk",
+      imageAlt:
+        "The SIMPLE barbershop at Katowicka 55B in the evening: a lit sign and the chairs seen through the window",
+      places: "Bukowska, Marcelin, Katowicka.",
+      subtitle: "3 barbershops in Poznań, open daily",
+      promoBefore: "First visit",
+      promoAfter: "with code SIMPLE20",
     },
     services: {
-      title: "SERVICES",
-      regionActive: "POZNAŃ",
-      regionSecond: "3 STUDIOS",
-      tierBarber: "Barber",
-      tierTop: "Top Barber",
-      tierPremium: "Premium Barber",
-      tierFlat: "Flat rate",
-      tooltipBarber: "Clean execution to SIMPLE standards, 1–2 years behind the chair.",
-      tooltipTop: "Senior specialist for tailored silhouettes and beard geometry.",
-      tooltipPremium: "Lead educator or senior master for complex scissor architecture.",
+      title: "Services and prices",
+      levels: "Barber level",
+      priceHeader: "Price in PLN",
+      levelNotes: {
+        barber: "1–2 years of experience",
+        top: "advanced cuts, beard shaping",
+        premium: "educator or team leader",
+      },
     },
-    certificates: {
-      title: "GIFT CERTIFICATES",
-      subtitle: "A sharp gift with zero guesswork — digital delivery in 2 minutes or physical card in-studio.",
-      cta: "Choose certificate",
+    gift: {
+      title: "Gift card",
+      text: "For any service at any of our three barbershops. Digital or physical, valid for 12\u00a0months.",
+      amounts: "Gift card amount in PLN",
+      order: "Order by email",
+      design: "choose a card design",
+      subject: "Gift card",
+      visit: "or buy one in person",
     },
-    promos: {
-      title: "ACTIVATE DISCOUNT",
-      copyCode: "Code:",
-    },
-    academyStrip: {
-      kicker: "SIMPLE ACADEMY · KATOWICKA 55B",
-      title: "SIMPLE ACADEMY",
-      cta: "Explore courses",
+    promos: { title: "Discounts" },
+    academy: {
+      text: "Barber courses at Katowicka 55B: barbering from scratch, skin fades, beard and razor. Practice on live models.",
+      cta: "See courses",
+      imageAlt: "A SIMPLE Academy class: an instructor shows a cut to two students",
     },
     branches: {
-      title: "STUDIOS NEARBY",
-      searchPlaceholder: "Search district or street",
-      noResults: "No studios match your search.",
-      cityLabel: "POZNAŃ",
-      listToggle: "LIST",
-      mapToggle: "MAP",
-      openBranch: "View studio",
-      book: "Book now",
+      title: "Our barbershops",
+      searchPlaceholder: "Enter a district or street",
+      noResults: "We don't have a barbershop there.",
+      showAll: "Show all barbershops",
+      cityLabel: "Poznań",
+      view: "Barbershop view",
+      list: "List",
+      map: "Map",
+      choose: "Choose a barbershop",
+      mapLabel: "Map of SIMPLE barbershops in Poznań",
+      mapHint: "Click a point to choose a barbershop",
+      openBranch: "More info",
       directions: "Directions",
-      river: "WARTA",
-      mapHint: "Select a pin to inspect studio",
+      phone: "Phone",
+      hours: "Hours",
+      rating: "Rating",
     },
     footer: {
-      topCertificates: "GIFT CARDS",
-      topFeedback: "CONTACT",
-      topVacancies: "CAREERS",
-      hours: "daily 09:00 – 21:00",
-      writeOwner: "message the owner",
-      qualityControl: "quality control",
-      offer: "terms",
+      contact: "Contact",
+      hours: "daily 09:00–21:00",
+      follow: "Follow us",
+      terms: "terms",
       privacy: "privacy policy",
-      credit: "SIMPLE Barbershop Poznań",
     },
     booking: {
-      title: "Online Booking",
-      subtitle: "Choose a Poznań studio to open live Booksy availability.",
-      close: "Close",
-      forBarber: "Selected specialist:",
-      chooseBranch: "Select studio",
-      goToBooksy: "Open Booksy calendar",
-      callPrefix: "Or call:",
+      title: "Choose a barbershop",
+      subtitle: "Free times are in the Booksy calendar.",
+      close: "close",
+      call: "Prefer to call?",
     },
   },
 } as const;

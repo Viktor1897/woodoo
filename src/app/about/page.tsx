@@ -1,137 +1,101 @@
 "use client";
 
-import Image from "next/image";
-import { BARBERS } from "@/data/simple";
-import { Button, Heading } from "@/components/ui";
+import { BARBERS, COPY } from "@/data/simple";
+import { Button, Heading, RuledList, Section } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
+import { PageHero } from "@/components/PageHero";
+import { People } from "@/components/People";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import styles from "@/components/subpages.module.css";
 
-const TIMELINE = [
-  { year: "2019", pl: "Pierwszy salon przy ul. Bukowskiej 78", en: "First studio opened at Bukowska 78" },
-  { year: "2021", pl: "Otwarcie studia Marcelin przy Business Garden", en: "Marcelin studio launched near Business Garden" },
-  { year: "2023", pl: "Flagowy salon Katowicka 55B + SIMPLE Academy", en: "Flagship Katowicka 55B + SIMPLE Academy" },
-  { year: "2026", pl: "14 700+ zweryfikowanych opinii 5.0 ★ w Poznaniu", en: "14,700+ verified 5.0 ★ reviews in Poznań" },
-];
+const TEXT = {
+  pl: {
+    title: "O nas",
+    lead: "Strzyżemy w\u00a0Poznaniu od 2019 roku. Dziś to trzy salony, jeden standard pracy i\u00a0własna akademia barberska.",
+    imageAlt: "Wnętrze salonu: fotele barberskie przy betonowej ścianie",
+    facts: "SIMPLE w\u00a0liczbach",
+    factItems: [
+      { figure: "3", title: "Salony w\u00a0Poznaniu", text: "Bukowska 78, Świerzawska 4, Katowicka 55B" },
+      { figure: "5,0", title: "Średnia ocena", text: "Ponad 14 700 opinii o\u00a0trzech salonach" },
+      { figure: "2019", title: "Rok założenia", text: "Pierwszy salon otworzyliśmy przy Bukowskiej" },
+    ],
+    team: "Zespół",
+    history: "Historia",
+    historyItems: [
+      { figure: "2019", title: "Pierwszy salon przy ul.\u00a0Bukowskiej 78" },
+      { figure: "2021", title: "Salon Marcelin obok Business Garden" },
+      { figure: "2023", title: "Salon przy Katowickiej 55B i\u00a0SIMPLE Academy" },
+      { figure: "2026", title: "Ponad 14 700 opinii ze średnią 5,0" },
+    ],
+  },
+  en: {
+    title: "About us",
+    lead: "We have been cutting hair in Poznań since 2019. Today that means three barbershops, one way of working and our own barber academy.",
+    imageAlt: "Barbershop interior: barber chairs by a concrete wall",
+    facts: "SIMPLE in numbers",
+    factItems: [
+      { figure: "3", title: "Barbershops in Poznań", text: "Bukowska 78, Świerzawska 4, Katowicka 55B" },
+      { figure: "5.0", title: "Average rating", text: "Over 14,700 reviews across three barbershops" },
+      { figure: "2019", title: "Founded", text: "We opened the first barbershop on Bukowska" },
+    ],
+    team: "The team",
+    history: "Our story",
+    historyItems: [
+      { figure: "2019", title: "The first barbershop at Bukowska 78" },
+      { figure: "2021", title: "Marcelin, next to Business Garden" },
+      { figure: "2023", title: "Katowicka 55B and SIMPLE Academy" },
+      { figure: "2026", title: "Over 14,700 reviews with a 5.0 average" },
+    ],
+  },
+};
 
 export default function AboutPage() {
   const { locale, openBooking } = useSimpleContext();
-  const isPl = locale === "pl";
+  const t = TEXT[locale];
 
   return (
-    <div className={styles.page}>
+    <>
       <SiteHeader />
 
       <main>
-        <section className={styles.photoHero}>
-          <Image
-            src="/assets/images/editorial/gallery-interior.jpg"
-            alt="SIMPLE Barbershop team and studio"
-            fill
-            priority
-            sizes="100vw"
-            className={styles.photoHeroImg}
-          />
-          <div className={styles.photoHeroScrim} aria-hidden="true" />
-          <div className={styles.photoHeroInner}>
-            <div>
-              <p className={styles.eyebrow}>POZNAŃ · EST. 2019</p>
-              <Heading as="h1" size="display">
-                {isPl ? "SIMPLE W TWARZACH" : "THE PEOPLE OF SIMPLE"}
-              </Heading>
-            </div>
-            <Button bracketed onClick={() => openBooking()}>
-              {isPl ? "Umów wizytę" : "Book a visit"}
+        <PageHero
+          title={t.title}
+          text={<p>{t.lead}</p>}
+          action={
+            <Button bracketed onClick={openBooking}>
+              {COPY[locale].book}
             </Button>
-          </div>
-        </section>
+          }
+          image={{
+            src: "/assets/images/editorial/gallery-interior.jpg",
+            alt: t.imageAlt,
+          }}
+        />
 
-        {/* Oversized Light-Gray Stats */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.grid3}>
-              <div className={styles.card}>
-                <p className={styles.statBig}>3</p>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "STUDIA W POZNANIU" : "POZNAŃ STUDIOS"}
-                </h2>
-                <p className={styles.cardText}>Bukowska 78 · Świerzawska 4 · Katowicka 55B</p>
-              </div>
-              <div className={styles.card}>
-                <p className={styles.statBig}>5.0★</p>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "14 700+ OPINII" : "14,700+ REVIEWS"}
-                </h2>
-                <p className={styles.cardText}>
-                  {isPl ? "Najwyżej oceniana sieć w mieście" : "Highest-rated barbershop network in the city"}
-                </p>
-              </div>
-              <div className={styles.card}>
-                <p className={styles.statBig}>7+</p>
-                <h2 className={styles.cardTitle}>
-                  {isPl ? "LAT DOŚWIADCZENIA" : "YEARS OF CRAFT"}
-                </h2>
-                <p className={styles.cardText}>
-                  {isPl ? "Własna akademia i standard cięcia" : "In-house academy and cutting architecture"}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Section aria-labelledby="facts-heading">
+          <Heading id="facts-heading" className={styles.title}>
+            {t.facts}
+          </Heading>
+          <RuledList items={t.factItems} />
+        </Section>
 
-        {/* Team Grid */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "ZESPÓŁ SIMPLE" : "MEET THE TEAM"}
-            </Heading>
-            <div className={styles.grid4}>
-              {BARBERS.map((barber) => (
-                <article key={barber.id} className={styles.portraitCard}>
-                  <Image
-                    src={barber.image}
-                    alt={barber.imageAlt[locale]}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 25vw"
-                    className={styles.portraitImg}
-                  />
-                  <div className={styles.portraitOverlay}>
-                    <span className={styles.cardIndex}>{barber.tier}</span>
-                    <h3 className={styles.cardTitle} style={{ fontSize: "1.15rem" }}>
-                      {barber.name}
-                    </h3>
-                    <p style={{ margin: 0, fontSize: "0.8125rem", opacity: 0.82 }}>
-                      {barber.branchName}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Section aria-labelledby="team-heading">
+          <Heading id="team-heading" className={styles.title}>
+            {t.team}
+          </Heading>
+          <People barbers={BARBERS} locale={locale} showBranch />
+        </Section>
 
-        {/* Growth Timeline */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "ŚCIEŻKA WZROSTU" : "GROWTH TIMELINE"}
-            </Heading>
-            <div className={styles.grid4}>
-              {TIMELINE.map((item) => (
-                <article key={item.year} className={styles.card}>
-                  <span className={styles.cardIndex}>{item.year}</span>
-                  <p className={styles.cardText} style={{ fontWeight: 600, color: "var(--color-text)" }}>
-                    {isPl ? item.pl : item.en}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Section tone="muted" aria-labelledby="history-heading">
+          <Heading id="history-heading" className={styles.title}>
+            {t.history}
+          </Heading>
+          <RuledList items={t.historyItems} />
+        </Section>
       </main>
 
       <SiteFooter />
-    </div>
+    </>
   );
 }

@@ -1,19 +1,7 @@
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
   margin: 0;
   color: var(--color-text-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-micro);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-micro);
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   font-variant-numeric: tabular-nums;
-}
-
-.index {
-  font-family: var(--font-number);
-  color: var(--color-accent);
 }

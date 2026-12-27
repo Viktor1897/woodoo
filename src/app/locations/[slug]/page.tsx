@@ -17,8 +17,8 @@ export async function generateMetadata({
   if (!location) return {};
 
   return pageMetadata({
-    title: `Barbershop ${location.name.pl}`,
-    description: `SIMPLE Barbershop, ${location.address}. ${location.hours.pl}. ${location.note.pl}. Tel. ${location.phone}.`,
+    title: `Barbershop ${location.name}`,
+    description: `SIMPLE Barbershop, ${location.address}. Otwarte ${location.hours.pl}. ${location.note.pl}. Tel. ${location.phone}.`,
     path: `/locations/${location.id}`,
   });
 }

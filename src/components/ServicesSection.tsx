@@ -6,201 +6,106 @@ import {
   COPY,
   SERVICES,
   SERVICE_TABS,
-  type LocationItem,
+  type BarberLevel,
   type ServiceCategory,
 } from "@/data/simple";
-import { Heading } from "@/components/ui";
+import { Heading, Section } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import styles from "./services-section.module.css";
 
-interface ServicesSectionProps {
-  branchId?: LocationItem["id"];
-  titleOverride?: string;
-}
+const LEVELS: { id: BarberLevel; name: string }[] = [
+  { id: "barber", name: "Barber" },
+  { id: "top", name: "Top Barber" },
+  { id: "premium", name: "Premium Barber" },
+];
 
-export function ServicesSection({ titleOverride }: ServicesSectionProps) {
+export function ServicesSection() {
   const { locale } = useSimpleContext();
-  const [activeTab, setActiveTab] = useState<ServiceCategory>("haircuts");
-  const [expandedServiceId, setExpandedServiceId] = useState<string | null>("haircut");
-  const [activeTooltip, setActiveTooltip] = useState<"barber" | "top" | "premium" | null>(
-    null
-  );
-  const t = COPY[locale];
-
-  const filtered = SERVICES.filter((s) => s.category === activeTab);
+  const [category, setCategory] = useState<ServiceCategory>("haircuts");
+  const [level, setLevel] = useState<BarberLevel>("barber");
+  const t = COPY[locale].services;
+  const services = SERVICES.filter((service) => service.category === category);
 
   return (
-    <section id="services" className={styles.section} aria-labelledby="services-heading">
-      <div className={styles.inner}>
-        <Heading id="services-heading" className={styles.sectionTitle}>
-          {titleOverride ?? t.services.title}
-        </Heading>
+    <Section id="services" aria-labelledby="services-heading">
+      <Heading id="services-heading" className={styles.title}>
+        {t.title}
+      </Heading>
 
-        <div className={styles.regionTabs}>
-          <span className={styles.regionTab} data-active="true">
-            {t.services.regionActive}
-          </span>
-          <span className={styles.regionTab} data-active="false">
-            {t.services.regionSecond}
-          </span>
-        </div>
-
-        {/* Numbered expanding image-tab cards */}
-        <div className={styles.tabsStrip} role="tablist" aria-label={t.services.title}>
-          {SERVICE_TABS.map((tab) => {
-            const isActive = tab.id === activeTab;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={styles.tabCard}
-                data-active={isActive ? "true" : "false"}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  const first = SERVICES.find((s) => s.category === tab.id);
-                  setExpandedServiceId(first ? first.id : null);
-                }}
-              >
-                <Image
-                  src={tab.image}
-                  alt={tab.title[locale]}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className={styles.tabCardImg}
-                />
-                <span className={styles.tabCardScrim} aria-hidden="true" />
-                <span className={styles.tabCardContent}>
-                  <span className={styles.tabIndex}>{tab.index}</span>
-                  <span className={styles.tabName}>{tab.title[locale]}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 3-tier price table + expandable accordion rows */}
-        <div className={styles.priceTableWrap} role="tabpanel">
-          <div className={styles.tableHead}>
-            <span className={styles.tableHeadService}>
-              {locale === "pl" ? "Usługa" : "Service"}
+      <div className={styles.layout} data-category={category}>
+        {SERVICE_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={styles.category}
+            aria-pressed={tab.id === category}
+            onClick={() => setCategory(tab.id)}
+          >
+            <span className={styles.index}>{tab.index}</span>
+            <span className={styles.picture}>
+              <Image
+                src={tab.image}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 25vw, 34vw"
+                style={{ objectPosition: tab.imagePosition }}
+              />
             </span>
-            <div className={styles.tierHeadCell}>
-              <span>{t.services.tierBarber}</span>
+            <span className={styles.categoryName}>{tab.title[locale]}</span>
+          </button>
+        ))}
+
+        <div className={styles.prices}>
+          <div className={styles.levels} role="group" aria-label={t.levels}>
+            {LEVELS.map((item) => (
               <button
+                key={item.id}
                 type="button"
-                className={styles.qBadge}
-                aria-label={t.services.tooltipBarber}
-                onClick={() =>
-                  setActiveTooltip((prev) => (prev === "barber" ? null : "barber"))
-                }
+                aria-pressed={item.id === level}
+                onClick={() => setLevel(item.id)}
               >
-                ?
+                {item.name}
               </button>
-            </div>
-            <div className={styles.tierHeadCell}>
-              <span>{t.services.tierTop}</span>
-              <button
-                type="button"
-                className={styles.qBadge}
-                aria-label={t.services.tooltipTop}
-                onClick={() => setActiveTooltip((prev) => (prev === "top" ? null : "top"))}
-              >
-                ?
-              </button>
-            </div>
-            <div className={styles.tierHeadCell}>
-              <span>{t.services.tierPremium}</span>
-              <button
-                type="button"
-                className={styles.qBadge}
-                aria-label={t.services.tooltipPremium}
-                onClick={() =>
-                  setActiveTooltip((prev) => (prev === "premium" ? null : "premium"))
-                }
-              >
-                ?
-              </button>
-            </div>
+            ))}
           </div>
+          <p className={styles.levelNote}>
+            {t.levelNotes[level]}. {t.priceHeader}.
+          </p>
 
-          {activeTooltip ? (
-            <div className={styles.tooltipBanner} role="status">
-              <span>
-                {activeTooltip === "barber"
-                  ? `${t.services.tierBarber}: ${t.services.tooltipBarber}`
-                  : activeTooltip === "top"
-                    ? `${t.services.tierTop}: ${t.services.tooltipTop}`
-                    : `${t.services.tierPremium}: ${t.services.tooltipPremium}`}
-              </span>
-              <button
-                type="button"
-                className={styles.tooltipClose}
-                onClick={() => setActiveTooltip(null)}
-              >
-                ×
-              </button>
-            </div>
-          ) : null}
-
-          <div className={styles.rows}>
-            {filtered.map((service) => {
-              const isOpen = expandedServiceId === service.id;
-              return (
-                <div
-                  key={service.id}
-                  className={styles.rowItem}
-                  data-open={isOpen ? "true" : "false"}
-                >
-                  <button
-                    type="button"
-                    className={styles.rowTrigger}
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setExpandedServiceId((prev) =>
-                        prev === service.id ? null : service.id
-                      )
-                    }
-                  >
-                    <span className={styles.rowNameCell}>
-                      <span className={styles.plusIcon} aria-hidden="true">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                      <span className={styles.rowName}>{service.name[locale]}</span>
+          <table className={styles.table} data-level={level}>
+            <thead>
+              <tr>
+                <th scope="col">{t.priceHeader}</th>
+                {LEVELS.map((item) => (
+                  <th key={item.id} scope="col">
+                    {item.name}
+                    <span className={styles.small}>{t.levelNotes[item.id]}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {services.map((service) => (
+                <tr key={service.id}>
+                  <th scope="row">
+                    {service.name[locale]}
+                    <span className={styles.small}>
+                      {service.duration} · {service.note[locale]}
                     </span>
-
-                    {service.prices.flat !== undefined ? (
-                      <span className={styles.flatPrice} data-colspan="3">
-                        {service.prices.flat} PLN
-                      </span>
-                    ) : (
-                      <>
-                        <span className={styles.priceCell}>
-                          {service.prices.barber} PLN
-                        </span>
-                        <span className={styles.priceCell}>{service.prices.top} PLN</span>
-                        <span className={styles.priceCell}>
-                          {service.prices.premium} PLN
-                        </span>
-                      </>
-                    )}
-                  </button>
-
-                  {isOpen ? (
-                    <div className={styles.rowDetails}>
-                      <div className={styles.rowDetailsMeta}>
-                        <span className={styles.durationBadge}>{service.duration}</span>
-                        <p className={styles.rowNote}>{service.note[locale]}</p>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
+                  </th>
+                  {LEVELS.map((item) => (
+                    <td key={item.id} data-level={item.id}>
+                      {typeof service.prices === "number"
+                        ? service.prices
+                        : service.prices[item.id]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

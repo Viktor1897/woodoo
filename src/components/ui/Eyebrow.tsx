@@ -8,8 +8,8 @@ type EyebrowProps = ComponentPropsWithoutRef<"p"> & {
 export function Eyebrow({ index, className, children, ...props }: EyebrowProps) {
   return (
     <p {...props} className={[styles.eyebrow, className].filter(Boolean).join(" ")}>
-      {index ? <span className={styles.index}>{index}</span> : null}
-      <span>{children}</span>
+      {index ? `${index} / ` : null}
+      {children}
     </p>
   );
 }

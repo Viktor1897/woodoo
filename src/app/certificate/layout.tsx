@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Karty podarunkowe",
   description:
-    "Karta podarunkowa do SIMPLE Barbershop w Poznaniu. Wybierz design i nominał, a następnie zamów telefonicznie, e-mailem lub w salonie.",
+    "Karta podarunkowa do SIMPLE Barbershop w Poznaniu. Wybierz wygląd i kwotę, a potem zamów telefonicznie, e-mailem lub w salonie.",
   path: "/certificate",
 });
 

@@ -1,37 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Syncopate, Unbounded } from "next/font/google";
+import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { BASE_OPEN_GRAPH } from "@/lib/metadata";
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const syncopate = Syncopate({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-syncopate",
-  display: "swap",
-});
-
-const unbounded = Unbounded({
-  subsets: ["latin", "latin-ext"],
-  weight: ["700", "800"],
-  variable: "--font-unbounded",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 const description =
-  "SIMPLE Barbershop Poznań — precyzyjne strzyżenie męskie i brody. 3 lokalizacje w Poznaniu (Bukowska, Marcelin, Katowicka), 5.0 ★ (14 700+ opinii), otwarte Pon–Nd 09:00–21:00.";
+  "Strzyżenie męskie i strzyżenie brody w Poznaniu. Trzy salony: Bukowska, Marcelin i Katowicka, otwarte codziennie 09:00–21:00. Ocena 5,0 na podstawie ponad 14 700 opinii.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://simplebarber.pl"),
-  title: "SIMPLE — Barbershop Poznań | Bukowska · Marcelin · Katowicka",
+  title: "SIMPLE Barbershop Poznań | Bukowska, Marcelin, Katowicka",
   description,
   keywords: [
     "barbershop Poznań",
@@ -43,7 +29,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     ...BASE_OPEN_GRAPH,
-    title: "SIMPLE — Barbershop Poznań",
+    title: "SIMPLE Barbershop Poznań",
     description,
     url: "https://simplebarber.pl/",
   },
@@ -59,10 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="pl"
-      className={`${inter.variable} ${syncopate.variable} ${unbounded.variable}`}
-    >
+    <html lang="pl" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         <LocaleProvider>{children}</LocaleProvider>
       </body>

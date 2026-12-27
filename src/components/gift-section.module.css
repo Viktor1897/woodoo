@@ -1,0 +1,101 @@
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-20);
+  align-items: center;
+}
+
+/* Three offset cards, the front one shows the chosen amount */
+.stack {
+  position: relative;
+  inline-size: min(100%, 35rem);
+  aspect-ratio: 1;
+}
+
+.stack > div {
+  position: absolute;
+  inline-size: 76%;
+  aspect-ratio: 1;
+}
+
+.back,
+.middle {
+  padding: 5%;
+  text-align: end;
+}
+
+.stack .back span,
+.stack .middle span {
+  font-size: 1.5rem;
+}
+
+.back {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  background: var(--color-taupe);
+  color: var(--color-white);
+}
+
+.middle {
+  inset-block-start: 12%;
+  inset-inline-end: 12%;
+  background: var(--color-white);
+}
+
+.front {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+
+.front img {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+.strip {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 1.125rem 5%;
+  background: var(--color-graphite);
+  color: var(--color-white);
+}
+
+.stack .strip span {
+  font-size: clamp(1.125rem, 1.8vw, 1.625rem);
+}
+
+.amount {
+  font-stretch: var(--width-wide);
+  font-weight: var(--weight-wide);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.content {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.text {
+  max-inline-size: 46ch;
+  margin: 0;
+  font-size: var(--text-lead);
+}
+
+.actions {
+  column-gap: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+}

@@ -1,170 +1,98 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { BARBERS, COPY, type LocationItem } from "@/data/simple";
-import { Button, Heading } from "@/components/ui";
+import { ButtonLink, Heading, Section } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
-import { PoznanMap } from "@/components/PoznanMap";
+import { PageHero } from "@/components/PageHero";
+import { People } from "@/components/People";
+import { SalonDetails } from "@/components/SalonDetails";
+import { SalonMap } from "@/components/SalonMap";
 import { ServicesSection } from "@/components/ServicesSection";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import expStyles from "@/components/simple-experience.module.css";
+import salonStyles from "@/components/salons.module.css";
 import styles from "@/components/subpages.module.css";
 
+const TEXT = {
+  pl: { about: "O\u00a0salonie", team: "Zespół", contact: "Jak do nas trafić" },
+  en: { about: "About this barbershop", team: "The team", contact: "How to find us" },
+};
+
 export function BranchDetailClient({ location }: { location: LocationItem }) {
-  const { locale, openBooking } = useSimpleContext();
-  const [activeMapBranch, setActiveMapBranch] = useState(location.id);
-  const isPl = locale === "pl";
-  const t = COPY[locale];
-  const branchBarbers = BARBERS.filter((b) => b.branchId === location.id);
-  const team = branchBarbers.length > 0 ? branchBarbers : BARBERS.slice(0, 2);
+  const { locale } = useSimpleContext();
+  const t = TEXT[locale];
+  const team = BARBERS.filter((barber) => barber.branchId === location.id);
 
   return (
-    <div className={styles.page}>
+    <>
       <SiteHeader />
 
       <main>
-        {/* Full-bleed branch hero */}
-        <section className={styles.photoHero}>
-          <Image
-            src={location.heroImage}
-            alt={location.name[locale]}
-            fill
-            priority
-            sizes="100vw"
-            className={styles.photoHeroImg}
-          />
-          <div className={styles.photoHeroScrim} aria-hidden="true" />
-          <div className={styles.photoHeroInner}>
-            <div>
-              <p className={styles.eyebrow}>
-                {location.index} · {location.district} · {location.rating}
-              </p>
-              <Heading as="h1" size="display">
-                BARBERSHOP {location.name[locale]}
-              </Heading>
-              <p className={styles.lead} style={{ color: "rgba(255,255,255,0.88)", marginInline: 0 }}>
-                {location.address} · {location.hours[locale]}
-              </p>
-            </div>
-            <Button bracketed onClick={() => openBooking({ branchId: location.id })}>
-              {t.branches.book}
-            </Button>
-          </div>
-        </section>
+        <PageHero
+          wide
+          title={location.name}
+          text={
+            <>
+              <p>{location.address}</p>
+              <p>{location.hours[locale]}</p>
+            </>
+          }
+          action={
+            <ButtonLink
+              href={location.booksyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              bracketed
+            >
+              {COPY[locale].book}
+            </ButtonLink>
+          }
+          image={{ src: location.heroImage, alt: location.heroImageAlt[locale] }}
+        />
 
-        {/* Reusable Services Section */}
-        <ServicesSection branchId={location.id} />
+        <ServicesSection />
 
-        {/* Interior Lounge + Floating 01 Card */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.grid2} style={{ alignItems: "center" }}>
-              <div
-                style={{
-                  position: "relative",
-                  aspectRatio: "16 / 10",
-                  borderRadius: "15px",
-                  overflow: "hidden",
-                }}
-              >
-                <Image
-                  src={location.loungeImage}
-                  alt={location.name[locale]}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 50vw"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-
-              <div className={styles.card}>
-                <span className={styles.cardIndex}>01 · STUDIO</span>
-                <h2 className={styles.cardTitle}>{location.name[locale]}</h2>
-                <p className={styles.cardText}>{location.loungeNote[locale]}</p>
-                <p className={styles.cardText}>
-                  <a href={location.phoneHref}>
-                    <strong>{location.phone}</strong>
-                  </a> · {location.hours[locale]}
-                </p>
-                <Button
-                  size="compact"
-                  bracketed
-                  onClick={() => openBooking({ branchId: location.id })}
-                >
-                  {t.branches.book}
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Team at this branch */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "NASZ ZESPÓŁ" : "STUDIO TEAM"}
-            </Heading>
-            <div className={styles.grid3}>
-              {team.map((barber) => (
-                <article key={barber.id} className={styles.portraitCard}>
-                  <Image
-                    src={barber.image}
-                    alt={barber.imageAlt[locale]}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                    className={styles.portraitImg}
-                  />
-                  <div className={styles.portraitOverlay}>
-                    <span className={styles.cardIndex}>{barber.tier}</span>
-                    <h3 className={styles.cardTitle}>{barber.name}</h3>
-                    <p style={{ margin: 0, fontSize: "0.875rem", opacity: 0.85 }}>
-                      {barber.specialty[locale]}
-                    </p>
-                    <div style={{ marginTop: "0.65rem" }}>
-                      <Button
-                        size="compact"
-                        bracketed
-                        onClick={() =>
-                          openBooking({
-                            branchId: location.id,
-                            barberName: barber.name,
-                          })
-                        }
-                      >
-                        {t.branches.book}
-                      </Button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Zoomed Branch Map */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {location.name[locale]}
-            </Heading>
-            <div className={expStyles.sectionInner} style={{ paddingInline: 0 }}>
-              <PoznanMap
-                locale={locale}
-                activeId={activeMapBranch}
-                onSelect={setActiveMapBranch}
-                onBook={(branchId) => openBooking({ branchId })}
-                hint={t.branches.mapHint}
-                riverLabel={t.branches.river}
-                bookLabel={t.branches.book}
-                directionsLabel={t.branches.directions}
+        <Section aria-labelledby="about-heading">
+          <div className={styles.split}>
+            <div className={styles.photo}>
+              <Image
+                src={location.loungeImage}
+                alt={location.loungeImageAlt[locale]}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
               />
             </div>
+            <div className={styles.content}>
+              <Heading id="about-heading">{t.about}</Heading>
+              <p className={styles.lead}>{location.loungeNote[locale]}</p>
+            </div>
           </div>
-        </section>
+        </Section>
+
+        <Section aria-labelledby="team-heading">
+          <Heading id="team-heading" className={styles.title}>
+            {t.team}
+          </Heading>
+          <People barbers={team} locale={locale} />
+        </Section>
+
+        <Section aria-labelledby="contact-heading">
+          <Heading id="contact-heading" className={styles.title}>
+            {t.contact}
+          </Heading>
+          <div className={salonStyles.split}>
+            <SalonMap locale={locale} locations={[location]} activeId={location.id} />
+            <div className={salonStyles.panel} data-theme="dark">
+              <div className={salonStyles.panelBody}>
+                <SalonDetails location={location} locale={locale} showPageLink={false} />
+              </div>
+            </div>
+          </div>
+        </Section>
       </main>
 
       <SiteFooter />
-    </div>
+    </>
   );
 }

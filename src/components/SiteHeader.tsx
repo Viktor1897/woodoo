@@ -1,296 +1,155 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COPY, LOCATIONS, SOCIAL_LINKS } from "@/data/simple";
-import { Button } from "@/components/ui";
+import { COPY } from "@/data/simple";
+import { Button, Wordmark } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
-import styles from "./site-chrome.module.css";
+import { ModalDialog } from "./ModalDialog";
+import styles from "./site-header.module.css";
 
-const BRANCH_COLORS: Record<string, string> = {
-  bukowska: "#F95D09",
-  marcelin: "#141414",
-  katowicka: "#674E47",
+type SiteHeaderProps = {
+  /** The look at the top of the page: overlay lies on the first photo, the others are solid */
+  tone?: "overlay" | "dark" | "academy";
 };
 
-export function SiteHeader() {
-  const pathname = usePathname();
+export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
   const { locale, setLocale, openBooking } = useSimpleContext();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [branchesOpen, setBranchesOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const t = COPY[locale];
+  const otherLocale = locale === "pl" ? "en" : "pl";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!branchesOpen && !mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setBranchesOpen(false);
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [branchesOpen, mobileOpen]);
+  const theme = tone === "academy" ? "academy" : "dark";
 
-  const filteredBranches = LOCATIONS.filter((loc) => {
-    const hay = `${loc.name[locale]} ${loc.district} ${loc.address}`.toLowerCase();
-    return hay.includes(query.trim().toLowerCase());
-  });
-
-  const isLightHeader = scrolled || branchesOpen || mobileOpen || pathname !== "/";
+  const primary = [
+    { href: "/#locations", label: t.nav.branches },
+    { href: "/#services", label: t.nav.services },
+    { href: "/certificate", label: t.nav.certificates },
+  ];
+  const secondary = [
+    { href: "/academy", label: t.nav.academy },
+    { href: "/vacancies", label: t.nav.vacancies },
+    { href: "/about", label: t.nav.about },
+  ];
 
   return (
-    <>
-      <header
-        className={styles.header}
-        data-scrolled={isLightHeader ? "true" : "false"}
+    <header
+      className={styles.header}
+      data-tone={tone}
+      data-theme={tone === "overlay" ? undefined : theme}
+    >
+      <div
+        className={styles.strip}
+        data-scrolled={scrolled ? "true" : "false"}
+        data-theme={scrolled ? undefined : theme}
       >
-        <div className={styles.headerInner}>
-          <nav className={styles.navLeft} aria-label="Primary navigation">
-            <button
-              type="button"
-              className={styles.navTrigger}
-              data-active={branchesOpen ? "true" : "false"}
-              aria-expanded={branchesOpen}
-              onClick={() => {
-                setMobileOpen(false);
-                setBranchesOpen((prev) => !prev);
-              }}
-            >
-              {t.nav.branches}
-            </button>
-            <Link
-              href="/certificate"
-              className={styles.navLink}
-              data-active={pathname === "/certificate" ? "true" : "false"}
-            >
-              {t.nav.certificates}
-            </Link>
+        <div className={styles.inner}>
+          <nav className={styles.nav} aria-label={t.nav.primary}>
+            {primary.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <Link href="/" className={styles.wordmark} aria-label="SIMPLE Barbershop">
-            <span className={styles.wordmarkMain}>SIMPLE.</span>
-            <span className={styles.wordmarkSub}>POZNAŃ</span>
+          <Link href="/" className={styles.logo} aria-label={t.nav.home}>
+            <Wordmark />
           </Link>
 
-          <div className={styles.headerRight}>
-            <nav className={styles.navRight} aria-label="Secondary navigation">
-              <Link
-                href="/academy"
-                className={styles.navLink}
-                data-active={pathname === "/academy" ? "true" : "false"}
-              >
-                {t.nav.academy}
-              </Link>
-              <Link
-                href="/vacancies"
-                className={styles.navLink}
-                data-active={pathname?.startsWith("/vacancies") ? "true" : "false"}
-              >
-                {t.nav.vacancies}
-              </Link>
-              <Link
-                href="/about"
-                className={styles.navLink}
-                data-active={pathname === "/about" ? "true" : "false"}
-              >
-                {t.nav.about}
-              </Link>
+          <div className={styles.navEnd}>
+            <nav className={styles.nav} aria-label={t.nav.secondary}>
+              {secondary.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
             </nav>
-
-            <div className={styles.langSwitch} role="group" aria-label="Language switcher">
-              <button
-                type="button"
-                className={styles.langBtn}
-                data-active={locale === "pl" ? "true" : "false"}
-                onClick={() => setLocale("pl")}
-                aria-pressed={locale === "pl"}
-              >
-                PL
-              </button>
-              <span className={styles.langDivider} aria-hidden="true">
-                /
-              </span>
-              <button
-                type="button"
-                className={styles.langBtn}
-                data-active={locale === "en" ? "true" : "false"}
-                onClick={() => setLocale("en")}
-                aria-pressed={locale === "en"}
-              >
-                EN
-              </button>
-            </div>
-
             <button
               type="button"
-              className={styles.menuToggle}
-              onClick={() => {
-                setBranchesOpen(false);
-                setMobileOpen((prev) => !prev);
-              }}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-drawer"
+              className={styles.textButton}
+              lang={otherLocale}
+              aria-label={t.nav.switchLocale}
+              onClick={() => setLocale(otherLocale)}
             >
-              [ {mobileOpen ? t.nav.menuClose : t.nav.menuOpen} ]
+              {otherLocale.toUpperCase()}
             </button>
           </div>
-        </div>
-      </header>
 
-      {/* Betone-style Full-Screen Branches Overlay */}
-      {branchesOpen ? (
-        <div
-          className={styles.branchesOverlay}
-          role="dialog"
-          aria-label={t.nav.branches}
-        >
-          <div className={styles.branchesOverlayInner}>
-            <div className={styles.branchesOverlayLeft}>
-              <div className={styles.branchesSearchWrap}>
-                <input
-                  type="search"
-                  className={styles.branchesSearch}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.branches.searchPlaceholder}
-                  aria-label={t.branches.searchPlaceholder}
-                />
-              </div>
-
-              <div className={styles.branchesList}>
-                {filteredBranches.length === 0 ? (
-                  <p role="status">{t.branches.noResults}</p>
-                ) : null}
-                {filteredBranches.map((loc) => (
-                  <Link
-                    key={loc.id}
-                    href={`/locations/${loc.id}`}
-                    className={styles.branchesListItem}
-                    onClick={() => setBranchesOpen(false)}
-                  >
-                    <span
-                      className={styles.branchDot}
-                      style={{ backgroundColor: BRANCH_COLORS[loc.id] ?? "#F95D09" }}
-                      aria-hidden="true"
-                    />
-                    <span className={styles.branchListText}>
-                      <strong>{loc.name[locale]}</strong>
-                      <span>{loc.address}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.branchesOverlayRight}>
-              <div className={styles.branchesOverlayHeader}>
-                <p className={styles.branchesCityTitle}>{t.branches.cityLabel}</p>
-                <Button
-                  size="compact"
-                  bracketed
-                  onClick={() => {
-                    setBranchesOpen(false);
-                    openBooking();
-                  }}
-                >
-                  {t.nav.bookOnline}
-                </Button>
-              </div>
-
-              <div className={styles.districtCollage}>
-                {LOCATIONS.map((loc) => (
-                  <Link
-                    key={loc.id}
-                    href={`/locations/${loc.id}`}
-                    className={styles.districtCard}
-                    onClick={() => setBranchesOpen(false)}
-                  >
-                    <Image
-                      src={loc.heroImage}
-                      alt={loc.name[locale]}
-                      fill
-                      sizes="(max-width: 900px) 100vw, 24vw"
-                      className={styles.districtCardImg}
-                    />
-                    <span className={styles.districtCardScrim} aria-hidden="true" />
-                    <span className={styles.districtCardLabel}>
-                      <small>{loc.index}</small>
-                      <strong>{loc.district}</strong>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Mobile Full-Screen Drawer */}
-      {mobileOpen ? (
-        <div id="mobile-drawer" className={styles.mobileDrawer}>
-          <nav
-            className={styles.mobileNav}
-            aria-label="Mobile navigation"
-            onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a")) {
-                setMobileOpen(false);
-              }
-            }}
+          <button
+            type="button"
+            className={styles.menuToggle}
+            aria-haspopup="dialog"
+            onClick={() => setMenuOpen(true)}
           >
-            <Link href="/" className={styles.mobileNavLink}>
-              home
-            </Link>
-            <Link href="/#locations" className={styles.mobileNavLink}>
-              {t.nav.branches} (01–03)
-            </Link>
-            <Link href="/certificate" className={styles.mobileNavLink}>
-              {t.nav.certificates}
-            </Link>
-            <Link href="/academy" className={styles.mobileNavLink}>
-              {t.nav.academy}
-            </Link>
-            <Link href="/vacancies" className={styles.mobileNavLink}>
-              {t.nav.vacancies}
-            </Link>
-            <Link href="/about" className={styles.mobileNavLink}>
-              {t.nav.about}
-            </Link>
+            [ {t.nav.menuOpen} ]
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? (
+        <ModalDialog
+          className={styles.menu}
+          data-theme="dark"
+          aria-label={t.nav.primary}
+          onDismiss={() => setMenuOpen(false)}
+        >
+          <div className={styles.menuTop}>
+            <Wordmark />
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={() => setMenuOpen(false)}
+            >
+              [ {t.nav.menuClose} ]
+            </button>
+          </div>
+
+          <nav className={styles.menuNav} aria-label={t.nav.primary}>
+            {[...primary, ...secondary].map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <div className={styles.mobileDrawerFoot}>
+          <div className={styles.menuFoot}>
+            <div className={styles.menuMeta}>
+              <span>{t.footer.hours}</span>
+              <span className={styles.menuLocales}>
+                {(["pl", "en"] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={styles.textButton}
+                    lang={item}
+                    aria-pressed={locale === item}
+                    onClick={() => setLocale(item)}
+                  >
+                    {item.toUpperCase()}
+                  </button>
+                ))}
+              </span>
+            </div>
             <Button
               bracketed
               onClick={() => {
-                setMobileOpen(false);
+                setMenuOpen(false);
                 openBooking();
               }}
             >
-              {t.nav.bookOnline}
+              {t.book}
             </Button>
-            <p className={styles.mobileHours}>{t.footer.hours}</p>
-            <div className={styles.mobileSocials}>
-              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
-                instagram
-              </a>
-              <a href={SOCIAL_LINKS.booksy} target="_blank" rel="noopener noreferrer">
-                booksy
-              </a>
-            </div>
           </div>
-        </div>
+        </ModalDialog>
       ) : null}
-    </>
+    </header>
   );
 }

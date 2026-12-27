@@ -7,7 +7,7 @@ export const BASE_OPEN_GRAPH = {
   type: "website",
   locale: "pl_PL",
   alternateLocale: ["en_US"],
-  images: ["/assets/images/editorial/hero-craft.jpg"],
+  images: ["/assets/images/background.jpg"],
 } satisfies Metadata["openGraph"];
 
 export function pageMetadata({

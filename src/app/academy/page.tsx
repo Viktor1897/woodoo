@@ -1,108 +1,123 @@
 "use client";
 
 import Image from "next/image";
-import { ACADEMY_COURSES, BARBERS, mailtoHref } from "@/data/simple";
-import { ButtonLink, Heading } from "@/components/ui";
+import { ACADEMY_COURSES, BARBERS, COPY, mailtoHref } from "@/data/simple";
+import { ButtonLink, Card, Eyebrow, Heading, Section, SpecList } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
+import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import styles from "@/components/subpages.module.css";
 
+const TEXT = {
+  pl: {
+    lead: "Uczymy barberów przy Katowickiej 55B w\u00a0Poznaniu, w\u00a0salonie, który pracuje każdego dnia.",
+    cta: "Zapisz się na kurs",
+    courses: "Kursy",
+    duration: "Czas trwania",
+    price: "Cena",
+    ask: "Zapytaj o\u00a0miejsce",
+    practice: "Praktyka na żywych modelach",
+    practiceText:
+      "80% czasu spędzasz przy fotelu. Najlepsi absolwenci mają gwarancję stażu i\u00a0pracy w\u00a0salonach SIMPLE w\u00a0Poznaniu.",
+    educator: "Główny edukator",
+  },
+  en: {
+    lead: "We train barbers at Katowicka 55B in Poznań, inside a barbershop that is open every day.",
+    cta: "Apply for a course",
+    courses: "Courses",
+    duration: "Duration",
+    price: "Price",
+    ask: "Ask about a place",
+    practice: "Practice on live models",
+    practiceText:
+      "You spend 80% of the time behind the chair. The best graduates are guaranteed an internship and a job at SIMPLE barbershops in Poznań.",
+    educator: "Lead educator",
+  },
+};
+
 export default function AcademyPage() {
   const { locale } = useSimpleContext();
-  const isPl = locale === "pl";
-  const leadMentor = BARBERS[0];
+  const t = TEXT[locale];
+  const educator = BARBERS[0];
+  const priceFormat = new Intl.NumberFormat(locale === "pl" ? "pl-PL" : "en-GB", {
+    // Polish leaves four-digit numbers ungrouped by default, the rest of the site groups them
+    useGrouping: "always",
+  });
 
   return (
-    <div className={styles.page}>
-      <SiteHeader />
+    <>
+      <SiteHeader tone="academy" />
 
       <main>
-        <section className={styles.photoHero}>
-          <Image
-            src="/assets/images/editorial/academy-session.jpg"
-            alt="SIMPLE Academy Poznań"
-            fill
-            priority
-            sizes="100vw"
-            className={styles.photoHeroImg}
-          />
-          <div className={styles.photoHeroScrim} aria-hidden="true" />
-          <div className={styles.photoHeroInner}>
-            <div>
-              <p className={styles.eyebrow}>KATOWICKA 55B · POZNAŃ</p>
-              <Heading as="h1" size="display">
-                SIMPLE ACADEMY
-              </Heading>
-            </div>
-            <ButtonLink bracketed href={mailtoHref("SIMPLE Academy")}>
-              {isPl ? "Zapisz się na kurs" : "Apply for training"}
+        <PageHero
+          tone="academy"
+          wide
+          title="SIMPLE ACADEMY"
+          text={<p>{t.lead}</p>}
+          action={
+            <ButtonLink variant="secondary" bracketed href={mailtoHref("SIMPLE Academy")}>
+              {t.cta}
             </ButtonLink>
-          </div>
-        </section>
+          }
+          image={{
+            src: "/assets/images/editorial/academy-session.jpg",
+            alt: COPY[locale].academy.imageAlt,
+            position: "62% 50%",
+          }}
+        />
 
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <Heading className={styles.sectionTitleCenter}>
-              {isPl ? "PROGRAMY SZKOLENIOWE" : "TRAINING PROGRAMS"}
-            </Heading>
-            <div className={styles.grid3}>
-              {ACADEMY_COURSES.map((course) => (
-                <article key={course.id} className={styles.card}>
-                  <span className={styles.cardIndex}>
-                    {course.index} · {course.duration[locale]}
-                  </span>
-                  <h2 className={styles.cardTitle}>{course.title[locale]}</h2>
-                  <p className={styles.cardText}>{course.summary[locale]}</p>
-                  <p style={{ margin: "0.5rem 0 0", fontFamily: "var(--font-number)", fontWeight: 700 }}>
-                    {course.price}
-                  </p>
-                  <ButtonLink
-                    size="compact"
-                    bracketed
-                    href={mailtoHref(`SIMPLE Academy: ${course.title[locale]}`)}
-                  >
-                    {isPl ? "Zapytaj o miejsce" : "Ask about a seat"}
-                  </ButtonLink>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.sectionDark}>
-          <div className={styles.container}>
-            <div className={styles.grid2} style={{ alignItems: "center" }}>
-              <div className={styles.portraitCard}>
-                <Image
-                  src={leadMentor.image}
-                  alt={leadMentor.imageAlt[locale]}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 40vw"
-                  className={styles.portraitImg}
-                />
-                <div className={styles.portraitOverlay}>
-                  <span className={styles.cardIndex}>{leadMentor.tier}</span>
-                  <h3 className={styles.cardTitle}>{leadMentor.name}</h3>
+        <Section aria-labelledby="courses-heading">
+          <Heading id="courses-heading" className={styles.title}>
+            {t.courses}
+          </Heading>
+          <div className={styles.courses}>
+            {ACADEMY_COURSES.map((course) => (
+              <Card key={course.id}>
+                <div>
+                  <Eyebrow>{course.index}</Eyebrow>
+                  <Heading as="h3" size="title">
+                    {course.title[locale]}
+                  </Heading>
+                  <p>{course.summary[locale]}</p>
                 </div>
-              </div>
-              <div>
-                <p className={styles.eyebrow}>{isPl ? "GŁÓWNY EDUKATOR" : "LEAD EDUCATOR"}</p>
-                <Heading as="h2">
-                  {isPl ? "PRAKTYKA NA ŻYWYCH MODELACH" : "HANDS-ON LIVE MODEL PRACTICE"}
-                </Heading>
-                <p className={styles.lead} style={{ color: "rgba(255,255,255,0.78)", marginInline: 0 }}>
-                  {isPl
-                    ? "80% czasu spędzasz przy fotelu. Najlepsi absolwenci otrzymują gwarancję stażu i pracy w salonach SIMPLE w Poznaniu."
-                    : "80% of your hours are spent behind the chair. Top graduates receive guaranteed placement across SIMPLE studios in Poznań."}
-                </p>
-              </div>
+                <SpecList
+                  items={[
+                    { term: t.duration, value: course.duration[locale] },
+                    { term: t.price, value: `${priceFormat.format(course.price)} PLN` },
+                  ]}
+                />
+                <ButtonLink
+                  variant="dark"
+                  href={mailtoHref(`SIMPLE Academy: ${course.title[locale]}`)}
+                >
+                  {t.ask}
+                </ButtonLink>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        <Section aria-labelledby="practice-heading">
+          <div className={styles.split}>
+            <div className={styles.photo} data-shape="portrait">
+              <Image
+                src={educator.image}
+                alt={educator.imageAlt[locale]}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+              />
+            </div>
+            <div className={styles.content}>
+              <Heading id="practice-heading">{t.practice}</Heading>
+              <p className={styles.lead}>{t.practiceText}</p>
+              <SpecList items={[{ term: t.educator, value: educator.name }]} />
             </div>
           </div>
-        </section>
+        </Section>
       </main>
 
       <SiteFooter />
-    </div>
+    </>
   );
 }

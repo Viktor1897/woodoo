@@ -7,7 +7,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Anchors stop below the fixed header */
+  scroll-padding-block-start: var(--header-height-compact);
   background: var(--color-canvas);
 }
 
@@ -41,6 +42,12 @@ a {
 }
 
 ::selection {
-  background: var(--color-brand-dark);
-  color: var(--color-text-on-dark);
+  background: var(--color-graphite);
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

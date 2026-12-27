@@ -1,0 +1,18 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+.input {
+  inline-size: 100%;
+  min-block-size: var(--control-size);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: var(--weight-regular);
+}

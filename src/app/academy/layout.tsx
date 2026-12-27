@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "SIMPLE Academy — kursy barberskie",
+  title: "SIMPLE Academy, kursy barberskie",
   description:
-    "Kursy barberskie w Poznaniu przy ul. Katowickiej 55B: barber od zera, skin fade oraz broda i brzytwa. Praktyka na żywych modelach.",
+    "Kursy barberskie w Poznaniu przy ul. Katowickiej 55B: barber od zera, skin fade broda i brzytwa. Praktyka na żywych modelach.",
   path: "/academy",
 });
 

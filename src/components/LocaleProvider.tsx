@@ -7,21 +7,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { COPY, LOCATIONS, type Locale, type LocationItem } from "@/data/simple";
-import { ButtonLink } from "@/components/ui";
-import { ModalDialog } from "./ModalDialog";
-import styles from "./site-chrome.module.css";
-
-export interface BookingContextData {
-  branchId?: LocationItem["id"];
-  barberName?: string;
-}
+import type { Locale } from "@/data/simple";
+import { BookingDialog } from "./BookingDialog";
 
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  openBooking: (ctx?: BookingContextData) => void;
-  closeBooking: () => void;
+  openBooking: () => void;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -36,94 +28,24 @@ export function useSimpleContext() {
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("pl");
-  const [booking, setBooking] = useState<BookingContextData | null>(null);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
-
-  const t = COPY[locale];
 
   return (
     <LocaleContext.Provider
       value={{
         locale,
         setLocale,
-        openBooking: (ctx = {}) => setBooking(ctx),
-        closeBooking: () => setBooking(null),
+        openBooking: () => setBookingOpen(true),
       }}
     >
       {children}
 
-      {booking ? (
-        <ModalDialog
-          className={styles.modalBackdrop}
-          onDismiss={() => setBooking(null)}
-          aria-labelledby="booking-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setBooking(null);
-          }}
-        >
-          <div className={styles.modalCard}>
-            <div className={styles.modalHeader}>
-              <div>
-                <p className={styles.modalEyebrow}>SIMPLE · POZNAŃ</p>
-                <h2 id="booking-modal-title" className={styles.modalTitle}>
-                  {t.booking.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                className={styles.modalClose}
-                onClick={() => setBooking(null)}
-                aria-label={t.booking.close}
-              >
-                [ {t.booking.close} ]
-              </button>
-            </div>
-
-            {booking.barberName ? (
-              <p className={styles.modalSelected}>
-                {t.booking.forBarber} <strong>{booking.barberName}</strong>
-              </p>
-            ) : null}
-
-            <p className={styles.modalSubtitle}>{t.booking.subtitle}</p>
-
-            <div className={styles.modalBranchList}>
-              {LOCATIONS.map((loc) => {
-                const isPreferred = booking.branchId === loc.id;
-                return (
-                  <div
-                    key={loc.id}
-                    className={styles.modalBranchRow}
-                    data-preferred={isPreferred ? "true" : "false"}
-                  >
-                    <div>
-                      <p className={styles.modalBranchName}>
-                        <span>{loc.index}</span> · {loc.name[locale]}
-                      </p>
-                      <p className={styles.modalBranchAddr}>{loc.address}</p>
-                      <p className={styles.modalBranchPhone}>
-                        {t.booking.callPrefix}{" "}
-                        <a href={loc.phoneHref}>{loc.phone}</a>
-                      </p>
-                    </div>
-                    <ButtonLink
-                      href={loc.booksyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="compact"
-                      bracketed
-                    >
-                      {t.booking.goToBooksy}
-                    </ButtonLink>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </ModalDialog>
+      {bookingOpen ? (
+        <BookingDialog locale={locale} onClose={() => setBookingOpen(false)} />
       ) : null}
     </LocaleContext.Provider>
   );
