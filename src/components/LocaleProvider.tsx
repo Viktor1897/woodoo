@@ -8,12 +8,10 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale } from "@/data/simple";
-import { BookingDialog } from "./BookingDialog";
 
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  openBooking: () => void;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -28,25 +26,12 @@ export function useSimpleContext() {
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("pl");
-  const [bookingOpen, setBookingOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
   return (
-    <LocaleContext.Provider
-      value={{
-        locale,
-        setLocale,
-        openBooking: () => setBookingOpen(true),
-      }}
-    >
-      {children}
-
-      {bookingOpen ? (
-        <BookingDialog locale={locale} onClose={() => setBookingOpen(false)} />
-      ) : null}
-    </LocaleContext.Provider>
+    <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>
   );
 }

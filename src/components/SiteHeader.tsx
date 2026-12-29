@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ACADEMY_URL, COPY } from "@/data/simple";
-import { Button, Wordmark } from "@/components/ui";
+import { ACADEMY_URL, COPY, SOCIAL_LINKS } from "@/data/simple";
+import { ButtonLink, Wordmark } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import { ModalDialog } from "./ModalDialog";
 import styles from "./site-header.module.css";
@@ -28,7 +28,7 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
-  const { locale, setLocale, openBooking } = useSimpleContext();
+  const { locale, setLocale } = useSimpleContext();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = COPY[locale];
@@ -144,15 +144,15 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
                 ))}
               </span>
             </div>
-            <Button
+            <ButtonLink
               bracketed
-              onClick={() => {
-                setMenuOpen(false);
-                openBooking();
-              }}
+              href={SOCIAL_LINKS.booksy}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
             >
               {t.book}
-            </Button>
+            </ButtonLink>
           </div>
         </ModalDialog>
       ) : null}

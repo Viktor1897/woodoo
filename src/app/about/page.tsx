@@ -1,7 +1,7 @@
 "use client";
 
-import { COPY, TEAM } from "@/data/simple";
-import { Button, Heading, RuledList, Section } from "@/components/ui";
+import { COPY, SOCIAL_LINKS, TEAM } from "@/data/simple";
+import { ButtonLink, Heading, RuledList, Section } from "@/components/ui";
 import { useSimpleContext } from "@/components/LocaleProvider";
 import { PageHero } from "@/components/PageHero";
 import { People } from "@/components/People";
@@ -56,7 +56,7 @@ const TEXT = {
 };
 
 export default function AboutPage() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const t = TEXT[locale];
 
   return (
@@ -68,9 +68,14 @@ export default function AboutPage() {
           title={t.title}
           text={<p>{t.lead}</p>}
           action={
-            <Button bracketed onClick={openBooking}>
+            <ButtonLink
+              bracketed
+              href={SOCIAL_LINKS.booksy}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {COPY[locale].book}
-            </Button>
+            </ButtonLink>
           }
           image={{
             src: "/assets/images/photos/neon-sign.jpg",

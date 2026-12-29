@@ -1,7 +1,7 @@
 "use client";
 
-import { ACADEMY_URL, COPY } from "@/data/simple";
-import { Button, ButtonLink, Container, Heading } from "@/components/ui";
+import { ACADEMY_URL, COPY, SOCIAL_LINKS } from "@/data/simple";
+import { ButtonLink, Container, Heading } from "@/components/ui";
 import { GiftSection } from "./GiftSection";
 import { useSimpleContext } from "./LocaleProvider";
 import { PageHero } from "./PageHero";
@@ -13,7 +13,7 @@ import { SiteImage } from "./SiteImage";
 import styles from "./simple-experience.module.css";
 
 export function SimpleExperience() {
-  const { locale, openBooking } = useSimpleContext();
+  const { locale } = useSimpleContext();
   const t = COPY[locale];
 
   return (
@@ -43,9 +43,14 @@ export function SimpleExperience() {
                 <br />
                 {t.hero.subtitle} <span className={styles.hours}>09:00–21:00</span>
               </p>
-              <Button bracketed onClick={openBooking}>
+              <ButtonLink
+                bracketed
+                href={SOCIAL_LINKS.booksy}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t.book}
-              </Button>
+              </ButtonLink>
             </div>
           </Container>
         </section>

@@ -557,12 +557,6 @@ export const COPY = {
       hours: "codziennie 09:00–21:00",
       follow: "Obserwuj",
     },
-    booking: {
-      title: "Wybierz salon",
-      subtitle: "Wolne terminy zobaczysz w\u00a0kalendarzu Booksy.",
-      close: "zamknij",
-      call: "Wolisz zadzwonić?",
-    },
   },
   en: {
     nav: {
@@ -636,12 +630,6 @@ export const COPY = {
       contact: "Contact",
       hours: "daily 09:00–21:00",
       follow: "Follow us",
-    },
-    booking: {
-      title: "Choose a barbershop",
-      subtitle: "Free times are in the Booksy calendar.",
-      close: "close",
-      call: "Prefer to call?",
     },
   },
 } as const;
