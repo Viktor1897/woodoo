@@ -17,40 +17,21 @@
     border-radius: var(--radius-bar);
     background: var(--color-glass);
     backdrop-filter: blur(24px);
-    visibility: hidden;
-    opacity: 0;
-    translate: 0 var(--space-4);
-    transition:
-      opacity var(--transition-fast),
-      translate var(--transition-fast),
-      visibility var(--transition-fast);
   }
 
-  .bar[data-visible="true"] {
-    visibility: visible;
-    opacity: 1;
-    translate: none;
-  }
-
-  .bar a,
-  .bar button {
+  .bar a {
     display: inline-flex;
     align-items: center;
     min-block-size: 3.25rem;
-    padding: 0;
-    border: 0;
-    background: none;
     color: inherit;
-    font: inherit;
     font-size: 0.875rem;
     font-weight: var(--weight-semibold);
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
-    cursor: pointer;
   }
 
-  .bar button {
+  .bar a:last-child {
     justify-self: end;
   }
 
@@ -64,8 +45,7 @@
     padding-inline: var(--space-3);
   }
 
-  .bar a,
-  .bar button {
+  .bar a {
     font-size: var(--text-micro);
   }
 }

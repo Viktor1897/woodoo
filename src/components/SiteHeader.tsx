@@ -2,15 +2,29 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { COPY } from "@/data/simple";
+import { ACADEMY_URL, COPY } from "@/data/simple";
 import { Button, Wordmark } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import { ModalDialog } from "./ModalDialog";
 import styles from "./site-header.module.css";
 
+type NavItem = { href: string; label: string; external?: boolean };
+
+function NavLink({ item, onClick }: { item: NavItem; onClick?: () => void }) {
+  return item.external ? (
+    <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+      {item.label}
+    </a>
+  ) : (
+    <Link href={item.href} onClick={onClick}>
+      {item.label}
+    </Link>
+  );
+}
+
 type SiteHeaderProps = {
-  /** The look at the top of the page: overlay lies on the first photo, the others are solid */
-  tone?: "overlay" | "dark" | "academy";
+  /** The look at the top of the page: overlay lies on the first photo, dark is solid */
+  tone?: "overlay" | "dark";
 };
 
 export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
@@ -27,15 +41,13 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const theme = tone === "academy" ? "academy" : "dark";
-
-  const primary = [
+  const primary: NavItem[] = [
     { href: "/#locations", label: t.nav.branches },
     { href: "/#services", label: t.nav.services },
     { href: "/certificate", label: t.nav.certificates },
   ];
-  const secondary = [
-    { href: "/academy", label: t.nav.academy },
+  const secondary: NavItem[] = [
+    { href: ACADEMY_URL, label: t.nav.academy, external: true },
     { href: "/vacancies", label: t.nav.vacancies },
     { href: "/about", label: t.nav.about },
   ];
@@ -44,19 +56,17 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
     <header
       className={styles.header}
       data-tone={tone}
-      data-theme={tone === "overlay" ? undefined : theme}
+      data-theme={tone === "overlay" ? undefined : "dark"}
     >
       <div
         className={styles.strip}
         data-scrolled={scrolled ? "true" : "false"}
-        data-theme={scrolled ? undefined : theme}
+        data-theme={scrolled ? undefined : "dark"}
       >
         <div className={styles.inner}>
           <nav className={styles.nav} aria-label={t.nav.primary}>
             {primary.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
+              <NavLink key={item.href} item={item} />
             ))}
           </nav>
 
@@ -67,9 +77,7 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
           <div className={styles.navEnd}>
             <nav className={styles.nav} aria-label={t.nav.secondary}>
               {secondary.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
+                <NavLink key={item.href} item={item} />
               ))}
             </nav>
             <button
@@ -114,9 +122,7 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
 
           <nav className={styles.menuNav} aria-label={t.nav.primary}>
             {[...primary, ...secondary].map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-                {item.label}
-              </Link>
+              <NavLink key={item.href} item={item} onClick={() => setMenuOpen(false)} />
             ))}
           </nav>
 

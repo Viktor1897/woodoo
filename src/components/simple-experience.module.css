@@ -39,14 +39,6 @@
   white-space: nowrap;
 }
 
-.heroAction .promo {
-  font-size: var(--text-small);
-}
-
-.sectionTitle {
-  margin-block-end: var(--space-10);
-}
-
 /* On wide screens the photo stops growing one gutter outside the content,
    so the menu lying on it does not touch its edges */
 @media (min-width: 1520px) {
@@ -67,10 +59,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
     padding-block: 1.75rem var(--space-8);
-  }
-
-  .sectionTitle {
-    margin-block-end: var(--space-6);
   }
 }
 

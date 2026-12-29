@@ -8,7 +8,7 @@ type RuledListProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {
   titleAs?: "h2" | "h3" | "p";
 };
 
-/** Rows led by a large figure: discounts, facts, conditions */
+/** Rows led by a large figure: facts, conditions */
 export function RuledList({
   items,
   size = "default",

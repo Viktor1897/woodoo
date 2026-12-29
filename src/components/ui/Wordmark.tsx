@@ -1,11 +1,20 @@
 import type { ComponentPropsWithoutRef } from "react";
 import styles from "./wordmark.module.css";
 
-/** The typeset logo. Set the font size from the place that uses it. */
-export function Wordmark({ className, ...props }: Omit<ComponentPropsWithoutRef<"span">, "children">) {
+/** The logo, in the current text color. Set the font size from the place that uses it. */
+export function Wordmark({ className, ...props }: Omit<ComponentPropsWithoutRef<"svg">, "children">) {
   return (
-    <span {...props} className={[styles.wordmark, className].filter(Boolean).join(" ")}>
-      SIMPLE.
-    </span>
+    <svg
+      role="img"
+      aria-label="SIMPLE"
+      {...props}
+      viewBox="0.32 0.64 182.7 27.95"
+      className={[styles.wordmark, className].filter(Boolean).join(" ")}
+    >
+      <path
+        fill="currentColor"
+        d="M20.078 20.818c0 4.794-3.367 7.764-10.26 7.764a39.885 39.885 0 0 1-9.494-1.217l1.325-4.111c1.702.418 5.078 1.141 8.09 1.141 3.717 0 5.298-1.294 5.298-3.88v-.885c0-2.817-1.161-3.463-4.144-3.463h-3.32c-5.079 0-7.006-2.854-7.006-7.23v-.801C.567 3.268 3.658.64 8.774.64h.929c3.215.042 6.422.309 9.6.799l-.928 4.077c-2.87-.42-6.39-.723-8.246-.723H9.122c-2.671 0-3.6 1.217-3.6 3.319v.685c0 1.788.543 2.777 2.98 2.777h3.64c5.264 0 7.936 2.133 7.936 7.46v1.784ZM36.513 4.651l.357.221c1.344.8 2.687 1.603 4.03 2.41v-2.65c-1.462.011-2.924.018-4.387.02ZM40.899 21.732v-3.54c-1.494-.854-2.986-1.712-4.477-2.574l-1.817-1.057v3.567a632.328 632.328 0 0 1 6.294 3.604ZM39.482 24.632a887.824 887.824 0 0 1-4.88-2.794v2.8c1.634-.005 3.26-.007 4.88-.006ZM36.302 11.789c1.534.873 3.066 1.753 4.597 2.64V10.98a5932.793 5932.793 0 0 1-6.294-3.648v3.469l1.658.958.04.029ZM75.376.649l-7.604 17.52L60.132.65h-4.71c.64 1.402 1.278 2.804 1.914 4.203 1.273 2.803 2.534 5.612 3.782 8.428l4.941 10.956H69.3l7.308-16.118v20.408h4.659V.65h-5.89ZM95.585 28.526V.65h10.836c6.654 0 8.937 1.752 8.937 7.593v2.876c0 5.14-2.552 7.242-8.705 7.242h-6.076v10.166h-4.992Zm14.744-20.284c0-2.655-.543-3.505-4.18-3.505h-5.572v9.538h5.581c3.559 0 4.18-.738 4.18-3.23l-.009-2.803ZM129.364 28.526V.65h5.853V24.36h14.018v4.166h-19.871ZM183.014.649h-19.87v4.217h19.87V.649ZM183.014 12.543h-19.87v4.164h19.87v-4.164ZM183.014 24.367h-19.87v4.16h19.87v-4.16ZM41.513.649h-7.527v4.035h7.527V.65ZM41.513 24.614h-7.527v3.91h7.527v-3.91Z"
+      />
+    </svg>
   );
 }

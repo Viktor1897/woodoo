@@ -1,7 +1,7 @@
 "use client";
 
-import { COPY, PROMOS } from "@/data/simple";
-import { Button, ButtonLink, Container, Heading, RuledList, Section } from "@/components/ui";
+import { ACADEMY_URL, COPY } from "@/data/simple";
+import { Button, ButtonLink, Container, Heading } from "@/components/ui";
 import { GiftSection } from "./GiftSection";
 import { useSimpleContext } from "./LocaleProvider";
 import { PageHero } from "./PageHero";
@@ -43,12 +43,9 @@ export function SimpleExperience() {
                 <br />
                 {t.hero.subtitle} <span className={styles.hours}>09:00–21:00</span>
               </p>
-              <Button bracketed onClick={openBooking} data-hero-action="">
+              <Button bracketed onClick={openBooking}>
                 {t.book}
               </Button>
-              <p className={styles.promo}>
-                {t.hero.promoBefore} <strong>−20%</strong> {t.hero.promoAfter}
-              </p>
             </div>
           </Container>
         </section>
@@ -57,19 +54,6 @@ export function SimpleExperience() {
         <SalonsSection />
         <GiftSection />
 
-        <Section tone="muted" aria-labelledby="promos-heading">
-          <Heading id="promos-heading" className={styles.sectionTitle}>
-            {t.promos.title}
-          </Heading>
-          <RuledList
-            items={PROMOS.map((promo) => ({
-              figure: promo.value,
-              title: promo.title[locale],
-              text: promo.terms[locale],
-            }))}
-          />
-        </Section>
-
         <PageHero
           as="h2"
           tone="academy"
@@ -77,7 +61,13 @@ export function SimpleExperience() {
           title="SIMPLE ACADEMY"
           text={<p>{t.academy.text}</p>}
           action={
-            <ButtonLink href="/academy" variant="secondary" bracketed>
+            <ButtonLink
+              variant="secondary"
+              bracketed
+              href={ACADEMY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t.academy.cta}
             </ButtonLink>
           }

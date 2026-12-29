@@ -1,8 +1,8 @@
 :where(.wordmark) {
+  display: block;
+  flex: none;
+  inline-size: auto;
+  block-size: 0.76em;
+  aspect-ratio: 182.7 / 27.95;
   font-size: 1.75rem;
-  font-stretch: var(--width-wide);
-  font-weight: var(--weight-wide);
-  letter-spacing: var(--tracking-heading);
-  line-height: 1;
-  white-space: nowrap;
 }

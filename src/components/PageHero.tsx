@@ -36,9 +36,7 @@ export function PageHero({
           <div className={styles.foot}>
             <div className={styles.text}>{text}</div>
             {action ? (
-              <div className={styles.action} data-hero-action={as === "h1" ? "" : undefined}>
-                {action}
-              </div>
+              <div className={styles.action}>{action}</div>
             ) : null}
           </div>
         </div>

@@ -9,21 +9,6 @@
   gap: var(--space-8) var(--space-4);
 }
 
-/* Graduates */
-.graduates {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.graduates .portrait {
-  aspect-ratio: 3 / 4;
-  margin: 0;
-}
-
 .portrait {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -76,25 +61,6 @@
   font-size: var(--text-lead);
 }
 
-/* Courses */
-.courses {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.courses h3 {
-  margin-block: 0.625rem 0.875rem;
-}
-
-.courses p {
-  margin: 0;
-}
-
-.courses dl {
-  margin-block-start: auto;
-}
-
 /* Open roles */
 .roles {
   margin: 0;
@@ -130,20 +96,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 1180px) {
-  .courses {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 900px) {
   .title {
     margin-block-end: var(--space-6);
-  }
-
-  .graduates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-2);
   }
 
   .split {

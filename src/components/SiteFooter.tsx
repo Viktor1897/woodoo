@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CONTACT_EMAIL, COPY, SOCIAL_LINKS } from "@/data/simple";
+import { ACADEMY_URL, CONTACT_EMAIL, COPY, SOCIAL_LINKS } from "@/data/simple";
 import { Container, Wordmark } from "@/components/ui";
 import { FloatingBar } from "./FloatingBar";
 import { useSimpleContext } from "./LocaleProvider";
@@ -26,7 +26,9 @@ export function SiteFooter() {
             <div className={styles.column}>
               <p className={styles.title}>SIMPLE</p>
               <Link href="/certificate">{t.nav.certificates}</Link>
-              <Link href="/academy">{t.nav.academy}</Link>
+              <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">
+                {t.nav.academy}
+              </a>
               <Link href="/vacancies">{t.nav.vacancies}</Link>
               <Link href="/about">{t.nav.about}</Link>
             </div>

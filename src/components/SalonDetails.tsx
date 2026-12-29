@@ -1,5 +1,5 @@
 import { COPY, type Locale, type LocationItem } from "@/data/simple";
-import { ButtonLink, Eyebrow, Heading, SpecList } from "@/components/ui";
+import { ButtonLink, Heading, SpecList } from "@/components/ui";
 import styles from "./salons.module.css";
 
 type SalonDetailsProps = {
@@ -22,7 +22,6 @@ export function SalonDetails({
   return (
     <>
       <div>
-        <Eyebrow index={location.index}>{location.district}</Eyebrow>
         <Heading as="h3" size="name" className={styles.name}>
           {location.name}
         </Heading>

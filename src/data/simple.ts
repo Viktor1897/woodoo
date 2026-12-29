@@ -56,7 +56,6 @@ export interface TeamMember {
 
 export interface LocationItem {
   id: "bukowska" | "marcelin" | "katowicka";
-  index: string;
   name: string;
   district: string;
   address: string;
@@ -76,13 +75,6 @@ export interface LocationItem {
   loungeNote: Localized;
   /** Position on poznan-map.svg, in percent of its width and height */
   mapCoord: { x: number; y: number; label: "right" | "below" };
-}
-
-export interface PromoItem {
-  id: string;
-  value: string;
-  title: Localized;
-  terms: Localized;
 }
 
 export const SERVICE_TABS: ServiceTabMeta[] = [
@@ -271,7 +263,6 @@ export const TEAM: TeamMember[] = [
 export const LOCATIONS: LocationItem[] = [
   {
     id: "bukowska",
-    index: "01",
     name: "Bukowska",
     district: "Grunwald / Jeżyce",
     address: "ul. Bukowska 78, 60-396 Poznań",
@@ -302,7 +293,6 @@ export const LOCATIONS: LocationItem[] = [
   },
   {
     id: "marcelin",
-    index: "02",
     name: "Marcelin",
     district: "Marcelin",
     address: "ul. Świerzawska 4, 60-321 Poznań",
@@ -333,7 +323,6 @@ export const LOCATIONS: LocationItem[] = [
   },
   {
     id: "katowicka",
-    index: "03",
     name: "Katowicka",
     district: "Rataje / Malta",
     address: "ul. Katowicka 55B, 61-131 Poznań",
@@ -362,84 +351,6 @@ export const LOCATIONS: LocationItem[] = [
     mapCoord: { x: 80.01, y: 54.41, label: "below" },
   },
 ];
-
-export const PROMOS: PromoItem[] = [
-  {
-    id: "first-cut",
-    value: "−20%",
-    title: { pl: "Pierwsza wizyta", en: "First visit" },
-    terms: {
-      pl: "Dla nowych gości, z kodem SIMPLE20",
-      en: "For new guests, with code SIMPLE20",
-    },
-  },
-  {
-    id: "first-care",
-    value: "−20%",
-    title: { pl: "Pierwszy zabieg pielęgnacji twarzy", en: "First facial treatment" },
-    terms: {
-      pl: "Jako dodatek do strzyżenia włosów lub brody",
-      en: "When added to a haircut or beard trim",
-    },
-  },
-  {
-    id: "birthday",
-    value: "−15%",
-    title: { pl: "Tydzień urodzin", en: "Birthday week" },
-    terms: {
-      pl: "3 dni przed urodzinami i 3 dni po, z dokumentem",
-      en: "3 days before and after your birthday, with ID",
-    },
-  },
-  {
-    id: "student",
-    value: "−15%",
-    title: { pl: "Studenci", en: "Students" },
-    terms: {
-      pl: "Strzyżenie pn.–czw. 09:00–15:00, z ważną legitymacją",
-      en: "Haircuts Mon–Thu 09:00–15:00, with a valid student ID",
-    },
-  },
-];
-
-export const ACADEMY_COURSES = [
-  {
-    id: "from-scratch",
-    index: "01",
-    duration: { pl: "75 h w\u00a030 dni", en: "75 h in 30 days" },
-    group: { pl: "do 3 osób", en: "up to 3 people" },
-    price: 4500,
-    title: { pl: "Barber od zera", en: "Barbering from scratch" },
-    summary: {
-      pl: "Dla początkujących i\u00a0tych, którzy chcą uporządkować podstawy. Zajęcia we wtorki, czwartki i\u00a0niedziele, 90% to praktyka.",
-      en: "For beginners and anyone who wants to put the basics in order. Classes on Tuesdays, Thursdays and Sundays, 90% practice.",
-    },
-  },
-  {
-    id: "from-scratch-individual",
-    index: "02",
-    duration: { pl: "75 h", en: "75 h" },
-    group: { pl: "indywidualnie", en: "one to one" },
-    price: 7000,
-    title: { pl: "Barber od zera, indywidualnie", en: "Barbering from scratch, one to one" },
-    summary: {
-      pl: "Ten sam zakres godzin, ale program i\u00a0harmonogram układamy pod Ciebie. 90% zajęć to praktyka.",
-      en: "The same number of hours, with a programme and schedule built around you. 90% of it is practice.",
-    },
-  },
-  {
-    id: "level-up",
-    index: "03",
-    duration: { pl: "12 h", en: "12 h" },
-    group: { pl: "indywidualnie", en: "one to one" },
-    price: 3000,
-    title: { pl: "Level up", en: "Level up" },
-    summary: {
-      pl: "Dla pracujących barberów. Sam wybierasz tematy: fade, dłuższe fryzury, serwis, broda i\u00a0inne.",
-      en: "For working barbers. You choose the topics: fades, longer cuts, service, beards and more.",
-    },
-  },
-] as const;
 
 export interface VacancyRole {
   id: "barber" | "administrator";
@@ -598,8 +509,6 @@ export const COPY = {
         "Salon SIMPLE przy Katowickiej 55B wieczorem: podświetlony szyld i widok na stanowiska przez witrynę",
       places: "Bukowska, Marcelin, Katowicka.",
       subtitle: "3 salony w\u00a0Poznaniu, codziennie",
-      promoBefore: "Pierwsza wizyta",
-      promoAfter: "z\u00a0kodem SIMPLE20",
     },
     services: {
       title: "Usługi i\u00a0ceny",
@@ -620,10 +529,9 @@ export const COPY = {
       subject: "Karta podarunkowa",
       visit: "Kartę kupisz też od ręki w\u00a0każdym salonie.",
     },
-    promos: { title: "Zniżki" },
     academy: {
       text: "Kursy barberskie przy Katowickiej 55B: od zera i\u00a0dla pracujących barberów. 90% zajęć to praktyka, grupy do 3 osób.",
-      cta: "Zobacz kursy",
+      cta: "Przejdź na stronę akademii",
       imageAlt: "Zajęcia w SIMPLE Academy: barber pokazuje kursantowi strzyżenie maszynką",
     },
     branches: {
@@ -681,8 +589,6 @@ export const COPY = {
         "The SIMPLE barbershop at Katowicka 55B in the evening: a lit sign and the chairs seen through the window",
       places: "Bukowska, Marcelin, Katowicka.",
       subtitle: "3 barbershops in Poznań, open daily",
-      promoBefore: "First visit",
-      promoAfter: "with code SIMPLE20",
     },
     services: {
       title: "Services and prices",
@@ -703,10 +609,9 @@ export const COPY = {
       subject: "Gift card",
       visit: "You can also buy a card at any of our barbershops.",
     },
-    promos: { title: "Discounts" },
     academy: {
       text: "Barber courses at Katowicka 55B, for beginners and working barbers. 90% practice, groups of up to 3.",
-      cta: "See courses",
+      cta: "Visit the academy website",
       imageAlt: "A SIMPLE Academy class: a barber shows a student how to cut with clippers",
     },
     branches: {

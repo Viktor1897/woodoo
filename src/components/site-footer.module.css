@@ -46,10 +46,8 @@
 }
 
 .wordmark {
-  margin-inline-start: -0.05em;
-  font-size: clamp(3.5rem, 19.4vw, 18.75rem);
-  letter-spacing: -0.05em;
-  line-height: 0.8;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 @media (max-width: 900px) {
@@ -59,10 +57,6 @@
 
   .columns > :first-child {
     grid-column: 1 / -1;
-  }
-
-  .wordmark {
-    font-size: 18vw;
   }
 
   /* Room for the floating bar */

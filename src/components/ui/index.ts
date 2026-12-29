@@ -1,7 +1,6 @@
 export { Button, ButtonLink } from "./Action";
 export { Card } from "./Card";
 export { Choice, ChoiceGroup } from "./Choice";
-export { Eyebrow } from "./Eyebrow";
 export { Heading } from "./Heading";
 export { ActionGroup, Container, Grid, Section } from "./Layout";
 export { RuledList } from "./RuledList";

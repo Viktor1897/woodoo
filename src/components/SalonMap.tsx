@@ -47,8 +47,8 @@ export function SalonMap({ locale, locations, activeId, onSelect }: SalonMapProp
           };
           const content = (
             <>
-              <span className={styles.pinIndex} aria-hidden="true">
-                {loc.index}
+              <span className={styles.pinLetter} aria-hidden="true">
+                S
               </span>
               <span className={styles.pinName}>{loc.name}</span>
             </>

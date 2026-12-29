@@ -6,7 +6,6 @@ import {
   Card,
   Choice,
   ChoiceGroup,
-  Eyebrow,
   Grid,
   Heading,
   RuledList,
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 
 const COLORS = [
   { token: "--color-canvas", use: "Page background" },
-  { token: "--color-section-muted", use: "Discounts, cards" },
+  { token: "--color-section-muted", use: "Muted sections, cards" },
   { token: "--color-graphite", use: "Text, buttons, dark panels" },
   { token: "--color-text-muted", use: "Secondary text" },
   { token: "--color-taupe", use: "Academy only" },
@@ -73,7 +72,6 @@ export default function DesignSystemPreview() {
             Strzyżenie męskie
           </Heading>
           <p>title: rows, cards and people</p>
-          <Eyebrow index="01">Grunwald / Jeżyce</Eyebrow>
         </div>
       </Section>
 
@@ -126,8 +124,8 @@ export default function DesignSystemPreview() {
           <Heading id="lists-title">Lists and cards</Heading>
           <RuledList
             items={[
-              { figure: "−20%", title: "First visit", text: "For new guests" },
-              { figure: "−15%", title: "Students", text: "Mon–Thu 09:00–15:00" },
+              { figure: "3", title: "Barbershops", text: "Bukowska, Marcelin, Katowicka" },
+              { figure: "2016", title: "In the trade since", text: "With our own academy" },
             ]}
           />
           <RuledList
