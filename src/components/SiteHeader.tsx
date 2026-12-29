@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ACADEMY_URL, COPY, SOCIAL_LINKS } from "@/data/simple";
 import { ButtonLink, Wordmark } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
 import { ModalDialog } from "./ModalDialog";
+import { NavigationLink } from "./NavigationLink";
 import styles from "./site-header.module.css";
 
 type NavItem = { href: string; label: string; external?: boolean };
@@ -16,9 +16,9 @@ function NavLink({ item, onClick }: { item: NavItem; onClick?: () => void }) {
       {item.label}
     </a>
   ) : (
-    <Link href={item.href} onClick={onClick}>
+    <NavigationLink href={item.href} onClick={onClick}>
       {item.label}
-    </Link>
+    </NavigationLink>
   );
 }
 
@@ -70,9 +70,9 @@ export function SiteHeader({ tone = "dark" }: SiteHeaderProps) {
             ))}
           </nav>
 
-          <Link href="/" className={styles.logo} aria-label={t.nav.home}>
+          <NavigationLink href="/" className={styles.logo} aria-label={t.nav.home}>
             <Wordmark />
-          </Link>
+          </NavigationLink>
 
           <div className={styles.navEnd}>
             <nav className={styles.nav} aria-label={t.nav.secondary}>

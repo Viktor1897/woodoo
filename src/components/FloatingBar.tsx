@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { COPY, SOCIAL_LINKS } from "@/data/simple";
 import { Wordmark } from "@/components/ui";
 import { useSimpleContext } from "./LocaleProvider";
+import { NavigationLink } from "./NavigationLink";
 import styles from "./floating-bar.module.css";
 
 /** Bar fixed to the bottom of the screen on phones and tablets */
@@ -13,10 +13,10 @@ export function FloatingBar() {
 
   return (
     <nav className={styles.bar} aria-label={t.nav.quickAccess}>
-      <Link href="/#locations">[ {t.nav.quickBranches} ]</Link>
-      <Link href="/" aria-label={t.nav.home}>
+      <NavigationLink href="/#locations">[ {t.nav.quickBranches} ]</NavigationLink>
+      <NavigationLink href="/" aria-label={t.nav.home}>
         <Wordmark className={styles.logo} />
-      </Link>
+      </NavigationLink>
       <a href={SOCIAL_LINKS.booksy} target="_blank" rel="noopener noreferrer">
         [ {t.nav.quickBook} ]
       </a>
